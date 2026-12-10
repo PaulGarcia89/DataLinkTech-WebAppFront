@@ -5,7 +5,7 @@ import { EditorialOverview } from "@/components/home/editorial-sections";
 import { MethodSection } from "@/components/home/sections";
 import { CTA } from "@/components/footer";
 import { CaseStudies } from "@/components/case-studies";
-import { LeadMagnet } from "@/components/lead-magnet";
+import { LeadMagnet } from "@/components/client/lead-magnet";
 export default function Home() {
   return (
     <>

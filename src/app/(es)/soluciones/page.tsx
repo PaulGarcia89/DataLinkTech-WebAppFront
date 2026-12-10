@@ -9,7 +9,7 @@ import {
 } from "@/components/home/sections";
 import { CTA } from "@/components/footer";
 import { TestimonialsStrip } from "@/components/testimonials";
-import { LeadMagnet } from "@/components/lead-magnet";
+import { LeadMagnet } from "@/components/client/lead-magnet";
 
 export const metadata = pageMetadata(
   "Soluciones tecnológicas conectadas en Miami",

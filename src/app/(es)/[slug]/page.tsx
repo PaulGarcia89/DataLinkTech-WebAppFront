@@ -113,11 +113,9 @@ export default async function ServicePage({
                   <h2>{service.promise}</h2>
                   <RevealGroup variant="fade-up" staggerDelay={80} as="ul">
                     {service.capabilities.map((c) => (
-                      <Reveal key={c.title} variant="fade-up">
-                        <li>
+                      <Reveal key={c.title} variant="fade-up" as="li">
                           <Check size={16} />
                           {c.title}
-                        </li>
                       </Reveal>
                     ))}
                   </RevealGroup>
@@ -293,11 +291,9 @@ export default async function ServicePage({
               </Reveal>
               <RevealGroup variant="fade-up" staggerDelay={80} as="ul" className="not-for-you">
                 {service.notForYou.map((item, i) => (
-                  <Reveal key={i} variant="fade-up">
-                    <li>
+                  <Reveal key={i} variant="fade-up" as="li">
                       <AlertCircle size={20} aria-hidden="true" />
                       {item}
-                    </li>
                   </Reveal>
                 ))}
               </RevealGroup>

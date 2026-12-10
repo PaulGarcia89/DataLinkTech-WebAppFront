@@ -61,7 +61,9 @@ for path in pages:
     if page.switch != (spanish if english else '/en' + spanish):
         errors.append((str(path), 'Language switch loses current page'))
     for href in page.links:
-        if href.startswith('/') and href != page.switch and href.startswith('/en/') != english:
+        if (href.startswith('/') and href != page.switch
+                and (Path('out') / urlparse(href).path.lstrip('/') / 'index.html').is_file()
+                and href.startswith('/en/') != english):
             errors.append((str(path), href, 'Navigation changes language'))
     for href in page.links + page.assets:
         url = urlparse(href)

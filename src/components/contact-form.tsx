@@ -6,7 +6,7 @@ import { z } from "zod";
 import { ArrowUpRight } from "lucide-react";
 import { trackContact } from "@/i18n/contact-events";
 import { useToast } from "@/components/toast";
-import { services } from "@/lib/content";
+import { contact, services } from "@/lib/content";
 
 const contactSchema = z.object({
   name: z.string().min(1, "El nombre es obligatorio").max(100),
@@ -31,7 +31,6 @@ export function ContactForm() {
   const {
     register,
     handleSubmit,
-    reset,
     formState: { errors, isSubmitting },
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
@@ -45,34 +44,15 @@ export function ContactForm() {
     },
   });
 
-  const onSubmit = async (data: ContactFormData) => {
-    // Honeypot check
-    if (data._gotcha) {
-      console.log("[ContactForm] Honeypot triggered");
-      return;
-    }
-
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-
-      const result = await response.json();
-
-      if (!response.ok || !result.ok) {
-        const errorMsg = result.message || "Error al enviar la consulta";
-        showToast(errorMsg, "error");
-        return;
-      }
-
-      showToast("Recibimos tu consulta. Nos pondremos en contacto contigo por correo.", "success");
-      trackContact("contact_form_success");
-      reset();
-    } catch {
-      showToast("No pudimos enviar la consulta. Inténtalo de nuevo o escríbenos por WhatsApp.", "error");
-    }
+  const onSubmit = (data: ContactFormData) => {
+    if (data._gotcha) return;
+    const recipient = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || contact.email;
+    const subject = "Consulta web: " + data.service;
+    const body = "Nombre: " + data.name + "\nCorreo: " + data.email
+      + "\nEmpresa: " + (data.company || "—") + "\nInterés: " + data.service + "\n\n" + data.message;
+    window.location.assign(`mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+    trackContact("contact_email_click");
+    showToast("Se solicitó abrir tu aplicación de correo. Revisa el mensaje y envíalo desde allí; el sitio no lo ha enviado.", "info");
   };
 
   return (
@@ -170,11 +150,11 @@ export function ContactForm() {
       </label>
 
       <p className="form-note">
-        Usaremos tus datos para responder a esta consulta. El envío se procesa de forma segura. No incluyas contraseñas ni información sensible.
+        Prepararemos el mensaje en tu aplicación de correo para que lo revises y lo envíes tú.
       </p>
 
       <button className="btn btn-signal" type="submit" disabled={isSubmitting}>
-        {isSubmitting ? "Enviando…" : "Enviar consulta"}
+        {isSubmitting ? "Preparando…" : "Abrir correo para enviar"}
         <ArrowUpRight size={18} aria-hidden="true" />
       </button>
     </form>

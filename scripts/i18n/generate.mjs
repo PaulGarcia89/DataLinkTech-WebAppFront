@@ -44,7 +44,7 @@ function literal(text) {
   if (routes.has(text)) return "/en" + text;
   return translate(text);
 }
-const printer = ts.createPrinter({ newLine: ts.NewLineKind.LineFeed });
+const printer = ts.createPrinter({ newLine: ts.NewLineKind.LineFeed, removeComments: false });
 function generate(source, destination) {
   for (const entry of fs.readdirSync(source, { withFileTypes: true })) {
     const from = path.join(source, entry.name),
@@ -85,8 +85,9 @@ function generate(source, destination) {
         return (root) => ts.visitNode(root, visit);
       },
     ]);
+    const output = printer.printFile(result.transformed[0]);
     fs.mkdirSync(path.dirname(to), { recursive: true });
-    fs.writeFileSync(to, printer.printFile(result.transformed[0]));
+    fs.writeFileSync(to, output);
     result.dispose();
   }
 }

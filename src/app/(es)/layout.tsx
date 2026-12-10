@@ -55,12 +55,13 @@ export default function RootLayout({
         <a className="skip-link" href="#contenido">
           Saltar al contenido
         </a>
-        <Header />
-        <main id="contenido">{children}</main>
-        <Footer />
-        <ContactEvents />
-        <AnalyticsConsent />
-        <ToastProvider />
+        <ToastProvider>
+          <Header />
+          <main id="contenido">{children}</main>
+          <Footer />
+          <ContactEvents />
+          <AnalyticsConsent />
+        </ToastProvider>
       </body>
     </html>
   );

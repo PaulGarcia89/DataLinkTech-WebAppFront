@@ -19,9 +19,9 @@ export function Hero() {
             </p>
             <div className="operations-actions">
               <BookingLink className="btn btn-primary" />
-              <a className="btn btn-hero-secondary" href="/plataforma/">
+              <Link className="btn btn-hero-secondary" href="/plataforma/">
                 Explorar la plataforma
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -62,24 +62,24 @@ export function Hero() {
             <h2 id="platform-preview-heading">Una base tecnologica para operaciones reales.</h2>
             <p>Integramos datos, software, infraestructura e inteligencia para que todas las partes de tu operacion trabajen de forma coordinada.
             </p>
-            <a className="link-arrow" href="/plataforma/">Conocer la plataforma</a>
+            <Link className="link-arrow" href="/plataforma/">Conocer la plataforma</Link>
           </div>
           <div className="platform-preview-cards">
             <article className="platform-preview-card">
               <span className="platform-card-index">01</span>
-              <img src="/images/restaurant.webp" alt="" loading="lazy" />
+              <Image src="/images/restaurant.webp" alt="" width={800} height={450} />
               <div><h3>Datos y analitica</h3><p>Camaras, sensores y sistemas de operacion en una misma vista.
               </p></div>
             </article>
             <article className="platform-preview-card">
               <span className="platform-card-index">02</span>
-              <img src="/images/warehouse.webp" alt="" loading="lazy" />
+              <Image src="/images/warehouse.webp" alt="" width={800} height={450} />
               <div><h3>Infraestructura confiable</h3><p>Redes, seguridad y entornos escalables para operar sin interrupciones.
               </p></div>
             </article>
             <article className="platform-preview-card">
               <span className="platform-card-index">03</span>
-              <img src="/images/productivity-cafe.webp" alt="" loading="lazy" />
+              <Image src="/images/productivity-cafe.webp" alt="" width={800} height={450} />
               <div><h3>Productividad con IA</h3><p>Visibilidad operativa para tomar decisiones y ejecutar mejoras.
               </p></div>
             </article>
