@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Building, Warehouse, UtensilsCrossed } from "lucide-react";
+import { Reveal } from "@/components/reveal";
 
 interface CaseStudy {
   id: string;
@@ -82,58 +83,66 @@ function IndustryIcon({ icon }: { icon: CaseStudy["industryIcon"] }) {
 }
 
 export function CaseStudies() {
-  return (
-    <section className="case-studies plane plane-paper" aria-labelledby="case-studies-title">
-      <div className="container">
-        <div className="case-studies__head">
-          <p className="eyebrow">CASOS REALES</p>
-          <h2 id="case-studies-title">
-            Resultados que hablan
-            <br />
-            por sí solos.
-          </h2>
-          <p className="case-studies__lead">
-            Tres negocios de Miami que conectaron su operación con DataLink.
-            Cada caso empezó con un diagnóstico y terminó con métricas claras.
-          </p>
+  const caseStudyCards = caseStudies.map((c, idx) => (
+    <Reveal key={c.id} variant="fade-up" delay={idx * 120}>
+      <article className="case-study">
+        <div className="case-study__header">
+          <IndustryIcon icon={c.industryIcon} />
+          <span className="case-study__industry">{c.industry}</span>
+        </div>
+        <h3 className="case-study__title">{c.title}</h3>
+
+        <div className="case-study__challenge">
+          <span className="case-study__label">Reto</span>
+          <p>{c.challenge}</p>
         </div>
 
-        <div className="case-studies__grid">
-          {caseStudies.map((c) => (
-            <article key={c.id} className="case-study">
-              <div className="case-study__header">
-                <IndustryIcon icon={c.industryIcon} />
-                <span className="case-study__industry">{c.industry}</span>
-              </div>
-              <h3 className="case-study__title">{c.title}</h3>
+        <div className="case-study__solution">
+          <span className="case-study__label">Solución</span>
+          <p>{c.solution}</p>
+        </div>
 
-              <div className="case-study__challenge">
-                <span className="case-study__label">Reto</span>
-                <p>{c.challenge}</p>
-              </div>
-
-              <div className="case-study__solution">
-                <span className="case-study__label">Solución</span>
-                <p>{c.solution}</p>
-              </div>
-
-              <ul className="case-study__results" aria-label="Resultados obtenidos">
-                {c.results.map((r, i) => (
-                  <li key={i}>
-                    <span className="case-study__result-bullet" aria-hidden="true" />
-                    {r}
-                  </li>
-                ))}
-              </ul>
-
-              <Link href={c.ctaHref} className="case-study__cta">
-                {c.ctaText}
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </Link>
-            </article>
+        <ul className="case-study__results" aria-label="Resultados obtenidos">
+          {c.results.map((r, i) => (
+            <li key={i}>
+              <span className="case-study__result-bullet" aria-hidden="true" />
+              {r}
+            </li>
           ))}
+        </ul>
+
+        <Link href={c.ctaHref} className="case-study__cta">
+          {c.ctaText}
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </Link>
+      </article>
+    </Reveal>
+  ));
+
+  return (
+    <Reveal variant="fade-up">
+      <section className="case-studies plane plane-paper" aria-labelledby="case-studies-title">
+        <div className="container">
+          <Reveal variant="fade-left" delay={100}>
+            <div className="case-studies__head">
+              <p className="eyebrow">CASOS REALES</p>
+              <h2 id="case-studies-title">
+                Resultados que hablan
+                <br />
+                por sí solos.
+              </h2>
+              <p className="case-studies__lead">
+                Tres negocios de Miami que conectaron su operación con DataLink.
+                Cada caso empezó con un diagnóstico y terminó con métricas claras.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="reveal-group case-studies__grid">
+            {caseStudyCards}
         </div>
       </div>
     </section>
+  </Reveal>
   );
 }

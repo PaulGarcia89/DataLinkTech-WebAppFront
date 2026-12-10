@@ -69,9 +69,8 @@ export function LeadMagnet() {
   };
 
   const triggerDownload = () => {
-    // En producción: generar PDF o servir archivo estático
     const link = document.createElement("a");
-    link.href = "/assets/checklist-automatizacion.pdf"; // Placeholder
+    link.href = "/assets/checklist-automatizacion.pdf";
     link.download = "Checklist-10-senales-automatizacion.pdf";
     link.click();
   };
@@ -81,7 +80,7 @@ export function LeadMagnet() {
       <section className="lead-magnet plane plane-navy" aria-labelledby="lead-magnet-title">
         <div className="container">
           <div className="lead-magnet__success">
-            <CheckCircle className="lead-magnet__success-icon" size={48} aria-hidden="true" />
+            <svg className="lead-magnet__success-icon" size={48} aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
             <h2 id="lead-magnet-title">¡Listo! Tu checklist está en camino.</h2>
             <p>Hemos enviado el <strong>Checklist: 10 señales de que tu negocio necesita automatización</strong> a tu correo electrónico.</p>
             <button
@@ -89,7 +88,7 @@ export function LeadMagnet() {
               onClick={triggerDownload}
               className="btn btn-primary lead-magnet__download-btn"
             >
-              <Download size={18} aria-hidden="true" />
+              <svg className="lead-magnet__download-icon" size={18} aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/></svg>
               Descargar también aquí
             </button>
             <p className="lead-magnet__note">
@@ -99,8 +98,7 @@ export function LeadMagnet() {
               </Link>
             </p>
           </div>
-        </div>
-      </section>
+        </section>
     );
   }
 
@@ -123,7 +121,7 @@ export function LeadMagnet() {
             <ul className="lead-magnet__preview" aria-label="Vista previa del checklist">
               {CHECKLIST_ITEMS.slice(0, 5).map((item, i) => (
                 <li key={i}>
-                  <CheckCircle size={16} aria-hidden="true" />
+                  <svg size={16} aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                   {item}
                 </li>
               ))}
@@ -138,7 +136,7 @@ export function LeadMagnet() {
                 onClick={() => setShowForm(true)}
                 className="btn btn-primary lead-magnet__trigger"
               >
-                <Mail size={18} aria-hidden="true" />
+                <svg size={18} aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2zm0 4v12h16V4H4z"/></svg>
                 Recibir checklist por email
               </button>
             ) : (
@@ -189,7 +187,7 @@ export function LeadMagnet() {
 
                 <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
                   {isSubmitting ? "Enviando…" : "Enviar y descargar"}
-                  <Download size={18} aria-hidden="true" />
+                  <svg size={18} aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/></svg>
                 </button>
 
                 <p className="lead-magnet__privacy">
@@ -203,7 +201,7 @@ export function LeadMagnet() {
                   className="lead-magnet__cancel"
                   aria-label="Cancelar y volver"
                 >
-                  <X size={16} aria-hidden="true" />
+                  <svg size={16} aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                   Volver
                 </button>
               </form>
@@ -234,7 +232,7 @@ export function LeadMagnet() {
             </div>
           </aside>
         </div>
-      </div>
-    </section>
-  );
+      </section>
+    );
+  }
 }

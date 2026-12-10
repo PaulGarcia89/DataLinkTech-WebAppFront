@@ -2300,20 +2300,144 @@ main:focus {
 }
 
 /* ============================================================
-   18. REVELADO AL DESPLAZAR
+   18. REVELADO AL DESPLAZAR — ANIMACIONES MÚLTIPLES
    ============================================================ */
 
+/* Estado base para todas las variantes */
 .reveal {
   opacity: 0;
-  transform: translateY(22px);
   transition:
     opacity 700ms var(--ease),
     transform 700ms var(--ease);
 }
 
+/* Estado visible */
 .reveal[data-shown="true"] {
   opacity: 1;
   transform: none;
+}
+
+/* ===== VARIANTES DE ANIMACIÓN ===== */
+
+/* Fade Up (por defecto) */
+.reveal--fade-up {
+  transform: translateY(30px);
+}
+
+/* Fade Down */
+.reveal--fade-down {
+  transform: translateY(-30px);
+}
+
+/* Fade Left */
+.reveal--fade-left {
+  transform: translateX(30px);
+}
+
+/* Fade Right */
+.reveal--fade-right {
+  transform: translateX(-30px);
+}
+
+/* Scale Up */
+.reveal--scale-up {
+  transform: scale(0.9);
+}
+
+/* Scale Down */
+.reveal--scale-down {
+  transform: scale(1.1);
+}
+
+/* Flip Up */
+.reveal--flip-up {
+  transform: perspective(1000px) rotateX(15deg) translateY(20px);
+  transform-origin: bottom center;
+}
+
+/* Slide Up (más suave) */
+.reveal--slide-up {
+  transform: translateY(20px);
+}
+
+/* Slide Down */
+.reveal--slide-down {
+  transform: translateY(-20px);
+}
+
+/* Sin animación */
+.reveal--none {
+  opacity: 1;
+  transform: none;
+}
+
+/* Estados visibles para cada variante */
+.reveal--fade-up[data-shown="true"],
+.reveal--fade-down[data-shown="true"],
+.reveal--fade-left[data-shown="true"],
+.reveal--fade-right[data-shown="true"],
+.reveal--scale-up[data-shown="true"],
+.reveal--scale-down[data-shown="true"],
+.reveal--flip-up[data-shown="true"],
+.reveal--slide-up[data-shown="true"],
+.reveal--slide-down[data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ===== GRUPO DE REVEAL CON STAGGER ===== */
+.reveal-group {
+  display: contents;
+}
+
+.reveal-group > * {
+  opacity: 0;
+  transition:
+    opacity 700ms var(--ease),
+    transform 700ms var(--ease);
+}
+
+.reveal-group[data-shown="true"] > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* Stagger automático para hijos de reveal-group */
+.reveal-group > *:nth-child(1) { transition-delay: 0ms; }
+.reveal-group > *:nth-child(2) { transition-delay: 80ms; }
+.reveal-group > *:nth-child(3) { transition-delay: 160ms; }
+.reveal-group > *:nth-child(4) { transition-delay: 240ms; }
+.reveal-group > *:nth-child(5) { transition-delay: 320ms; }
+.reveal-group > *:nth-child(6) { transition-delay: 400ms; }
+.reveal-group > *:nth-child(7) { transition-delay: 480ms; }
+.reveal-group > *:nth-child(8) { transition-delay: 560ms; }
+
+/* Dirección inversa */
+.reveal-group[data-stagger="backward"] > *:nth-child(1) { transition-delay: 560ms; }
+.reveal-group[data-stagger="backward"] > *:nth-child(2) { transition-delay: 480ms; }
+.reveal-group[data-stagger="backward"] > *:nth-child(3) { transition-delay: 400ms; }
+.reveal-group[data-stagger="backward"] > *:nth-child(4) { transition-delay: 320ms; }
+.reveal-group[data-stagger="backward"] > *:nth-child(5) { transition-delay: 240ms; }
+.reveal-group[data-stagger="backward"] > *:nth-child(6) { transition-delay: 160ms; }
+.reveal-group[data-stagger="backward"] > *:nth-child(7) { transition-delay: 80ms; }
+.reveal-group[data-stagger="backward"] > *:nth-child(8) { transition-delay: 0ms; }
+
+/* Desde el centro */
+.reveal-group[data-stagger="center"] > *:nth-child(1) { transition-delay: 240ms; }
+.reveal-group[data-stagger="center"] > *:nth-child(2) { transition-delay: 160ms; }
+.reveal-group[data-stagger="center"] > *:nth-child(3) { transition-delay: 80ms; }
+.reveal-group[data-stagger="center"] > *:nth-child(4) { transition-delay: 0ms; }
+.reveal-group[data-stagger="center"] > *:nth-child(5) { transition-delay: 80ms; }
+.reveal-group[data-stagger="center"] > *:nth-child(6) { transition-delay: 160ms; }
+
+/* Respetar prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-group > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 /* ============================================================
