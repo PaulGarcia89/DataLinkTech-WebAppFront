@@ -3,8 +3,8 @@ import { BookingLink } from "./booking-link";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { useRef, useState, useEffect } from "react";
+import { Menu, X, ChevronRight } from "lucide-react";
 import { LanguageSwitch } from "@/i18n/language-switch";
 import { BrandLogo } from "./brand-logo";
 import { navigation, services } from "@/lib/content";
@@ -12,7 +12,22 @@ import { navigation, services } from "@/lib/content";
 export function Header() {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
+  const mobileNav = useRef<HTMLElement>(null);
   const pathname = usePathname();
+
+  const mainPages = [{ href: "/", label: "Inicio" }, ...navigation];
+
+  // Focus management for mobile nav
+  useEffect(() => {
+    if (open && mobileNav.current) {
+      const firstFocusable = mobileNav.current.querySelector<HTMLElement>(
+        'a[href], button, [tabindex]:not([tabindex="-1"])'
+      );
+      firstFocusable?.focus();
+    } else if (!open) {
+      toggle.current?.focus();
+    }
+  }, [open]);
 
   return (
     <header
@@ -62,41 +77,52 @@ export function Header() {
       </div>
 
       <nav
+        ref={mobileNav}
         id="nav-mobile"
         className="nav-mobile"
         data-open={open ? "true" : "false"}
         aria-label="Navegación móvil"
         hidden={!open}
       >
-        {[{ href: "/", label: "Inicio" }, ...navigation].map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            aria-current={
-              pathname.replace(/\/$/, "") === item.href.replace(/\/$/, "")
-                ? "page"
-                : undefined
-            }
-            onClick={() => setOpen(false)}
-          >
-            {item.label}
-            <ArrowUpRight size={18} />
-          </Link>
-        ))}
-        {services.map((s) => (
-          <Link
-            key={s.slug}
-            href={`/${s.slug}/`}
-            onClick={() => setOpen(false)}
-          >
-            {s.name}
-            <ArrowUpRight size={18} />
-          </Link>
-        ))}
-        <BookingLink className="btn btn-signal" />
-        <Link href="/diseno-web/" onClick={() => setOpen(false)}>
-          Diseño web
-        </Link>
+        <div className="nav-mobile-section">
+          <h3 className="nav-mobile-section-title">Páginas principales</h3>
+          {mainPages.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="nav-mobile-link"
+              aria-current={
+                pathname.replace(/\/$/, "") === item.href.replace(/\/$/, "")
+                  ? "page"
+                  : undefined
+              }
+              onClick={() => setOpen(false)}
+            >
+              {item.label}
+              <ChevronRight size={18} aria-hidden="true" />
+            </Link>
+          ))}
+        </div>
+
+        <div className="nav-mobile-section">
+          <h3 className="nav-mobile-section-title">Servicios</h3>
+          {services.map((s) => (
+            <Link
+              key={s.slug}
+              href={`/${s.slug}/`}
+              className="nav-mobile-link"
+              onClick={() => setOpen(false)}
+            >
+              {s.name}
+              <ChevronRight size={18} aria-hidden="true" />
+            </Link>
+          ))}
+        </div>
+
+        <div className="nav-mobile-section nav-mobile-actions">
+          <BookingLink className="btn btn-signal" />
+          <LanguageSwitch locale="es" />
+        </div>
       </nav>
     </header>
   );

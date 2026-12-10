@@ -8,6 +8,8 @@ import {
   ServicesGrid,
 } from "@/components/home/sections";
 import { CTA } from "@/components/footer";
+import { TestimonialsStrip } from "@/components/testimonials";
+import { LeadMagnet } from "@/components/lead-magnet";
 
 export const metadata = pageMetadata(
   "Soluciones tecnológicas conectadas en Miami",
@@ -85,6 +87,8 @@ export default function Solutions() {
       <ChainSection />
       <MethodSection />
       <PillarsSection />
+      <TestimonialsStrip />
+      <LeadMagnet />
       <CTA />
     </>
   );

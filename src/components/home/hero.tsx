@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { BookingLink } from "../booking-link";
 import { IndustryCarousel } from "./industry-carousel";
 import {
@@ -36,6 +37,12 @@ const operationalSteps = [
   },
 ] as const;
 
+// Blur placeholders (20x20 blurred base64)
+const BLUR_PRODUCTION = "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACQAwCdASoUABQAPm0okUWyIiGb+qwBIAbEtIAAJ1OhKDXyx9wAAP7N6n0uJbrxJ5mCLPBIakwQrnE21nUgH5qOPYJF8unWRwS3tIAA";
+const BLUR_WAREHOUSE = "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAAAQAwCdASoUABQAPm0ylUgkIqIhKAgAgA2JZwC7ABfqe0AA/tJ9m+9nAi8N4MtUqCToO97Z5CfgNuEwAAA";
+const BLUR_RESTAURANT = "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAwCdASoUABQAPm0wkkckIqGhKAqogA2JZwDDNBXmYJQA/uNA/+KbfrZr/daL8GyQcnOVorKX316JUwQrnEx4pd2u9BHKJHJmNvWXBtN6zYZAAAA=";
+const BLUR_CAFE = "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACwAwCdASoUABQAPm0wk0ckIqGhKAqogA2JZQCsABdzrX2Lf73zIAD+74RqJ4T93pXKVGLDd308xANY4wu+lwTOwQ/3rUSaoROu1vBEYZ1lqZMRxZ9LJJwAAAA=";
+
 export function Hero() {
   return (
     <>
@@ -51,21 +58,37 @@ export function Hero() {
               tu negocio opere con más claridad, seguridad y capacidad de crecer.
             </p>
             <div className="operations-actions">
-              <Link className="btn btn-primary" href="/plataforma/">
+              <BookingLink className="btn btn-primary" />
+              <Link className="btn btn-hero-secondary" href="/plataforma/">
                 Explorar la plataforma <ArrowRight size={18} aria-hidden="true" />
               </Link>
-              <BookingLink className="btn btn-hero-secondary" />
             </div>
           </div>
 
           <div className="operations-hero-art" aria-label="Flujo de una operación conectada">
             <div className="operations-art-image operations-art-image-main">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/productivity-production.webp" alt="Línea de producción conectada" />
+              <Image
+                src="/images/productivity-production.webp"
+                alt="Línea de producción conectada"
+                fill
+                priority
+                sizes="(max-width: 1100px) 100vw, 50vw"
+                placeholder="blur"
+                blurDataURL={BLUR_PRODUCTION}
+                className="operations-hero-img"
+              />
             </div>
             <div className="operations-art-image operations-art-image-secondary">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/warehouse.webp" alt="Operación de warehouse" />
+              <Image
+                src="/images/warehouse.webp"
+                alt="Operación de warehouse"
+                fill
+                priority
+                sizes="(max-width: 1100px) 50vw, 38%"
+                placeholder="blur"
+                blurDataURL={BLUR_WAREHOUSE}
+                className="operations-hero-img"
+              />
             </div>
             <div className="operations-art-glow" aria-hidden="true" />
             <ol className="operations-flow" aria-label="Cómo conectamos tu operación">
@@ -100,14 +123,22 @@ export function Hero() {
           </div>
           <div className="platform-preview-cards">
             {[
-              ["/images/restaurant.webp", "Datos y analítica", "Cámaras, sensores y sistemas de operación en una misma vista."],
-              ["/images/warehouse.webp", "Infraestructura confiable", "Redes, seguridad y entornos escalables para operar sin interrupciones."],
-              ["/images/productivity-cafe.webp", "Productividad con IA", "Visibilidad operativa para tomar decisiones y ejecutar mejoras."],
-            ].map(([image, title, copy], index) => (
+              ["/images/restaurant.webp", "Datos y analítica", "Cámaras, sensores y sistemas de operación en una misma vista.", BLUR_RESTAURANT],
+              ["/images/warehouse.webp", "Infraestructura confiable", "Redes, seguridad y entornos escalables para operar sin interrupciones.", BLUR_WAREHOUSE],
+              ["/images/productivity-cafe.webp", "Productividad con IA", "Visibilidad operativa para tomar decisiones y ejecutar mejoras.", BLUR_CAFE],
+            ].map(([image, title, copy, blur], index) => (
               <article key={title} className="platform-preview-card">
                 <span className="platform-card-index">0{index + 1}</span>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={image} alt="" loading="lazy" />
+                <Image
+                  src={image}
+                  alt=""
+                  fill
+                  sizes="(max-width: 640px) 100vw, 33vw"
+                  loading="lazy"
+                  placeholder="blur"
+                  blurDataURL={blur}
+                  className="platform-preview-img"
+                />
                 <div><h3>{title}</h3><p>{copy}</p></div>
               </article>
             ))}

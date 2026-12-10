@@ -77,6 +77,17 @@ export function Thesis() {
   );
 }
 
+/* ---------- CTA contextual por servicio ---------- */
+
+const serviceCTA: Record<string, string> = {
+  "ia-y-automatizacion": "Automatiza tus consultas",
+  "marketing-digital": "Hazte visible",
+  "software-a-medida": "Desarrolla tu herramienta",
+  "redes-e-infraestructura": "Conecta tu local",
+  "seguridad-y-control": "Protege tu operación",
+  "soporte-it": "Ten un aliado IT",
+};
+
 /* ---------- 02 · Los seis servicios ---------- */
 
 export function ServicesGrid() {
@@ -97,28 +108,78 @@ export function ServicesGrid() {
           lead="Cada servicio resuelve por sí solo. Juntos hacen algo que ningún proveedor aislado puede: conectar toda tu operación bajo un mismo criterio."
         />
 
+        {/* Tabla comparativa - Solo desktop */}
+        <div className="services-comparison" role="region" aria-label="Comparativa de servicios">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Servicio</th>
+                <th scope="col">Antes</th>
+                <th scope="col">Después</th>
+              </tr>
+            </thead>
+            <tbody>
+              {services.map((s) => (
+                <tr key={s.slug}>
+                  <td>
+                    <span className="service-card__index">{s.index}</span>
+                    <Glyph name={s.icon} size={18} />
+                    {s.name}
+                  </td>
+                  <td>{s.shifts[0][0]}</td>
+                  <td>{s.shifts[0][1]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {/* Grid de tarjetas - Accordion en móvil, cards en desktop */}
         <Reveal className="services">
           {services.map((s) => (
-            <Link key={s.slug} href={`/${s.slug}/`} className="service-card">
-              <div className="service-card__top">
-                <span className="service-card__index">{s.index}</span>
-                <span className="service-card__glyph">
-                  <Glyph name={s.icon} size={23} />
+            <details key={s.slug} className="service-card">
+              <summary className="service-card__summary">
+                <div className="service-card__top">
+                  <span className="service-card__index">{s.index}</span>
+                  <span className="service-card__glyph">
+                    <Glyph name={s.icon} size={23} />
+                  </span>
+                </div>
+                <h3>{s.name}</h3>
+                <span className="service-card__expand" aria-hidden="true">
+                  <ArrowRight size={18} />
                 </span>
+              </summary>
+              <div className="service-card__content">
+                <Link href={`/${s.slug}/`} className="service-card__link">
+                  <p className="service-card__promise">{s.promise}</p>
+                  <p>{s.description}</p>
+                  <ul className="service-card__items">
+                    {s.capabilities.map((c) => (
+                      <li key={c.title}>{c.title}</li>
+                    ))}
+                  </ul>
+                  <span className="service-card__cta">
+                    {serviceCTA[s.slug] || "Ver solución"}
+                    <ArrowUpRight size={15} />
+                  </span>
+                </Link>
+
+                {/* Shifts (antes/después) - visible en accordion expandido */}
+                <div className="service-card__shifts">
+                  <p className="service-card__shifts-label">Qué cambia:</p>
+                  <ul>
+                    {s.shifts.map((shift, idx) => (
+                      <li key={idx}>
+                        <span className="service-card__shift-from">{shift[0]}</span>
+                        <ArrowRight size={14} aria-hidden="true" />
+                        <span className="service-card__shift-to">{shift[1]}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-              <h3>{s.name}</h3>
-              <p className="service-card__promise">{s.promise}</p>
-              <p>{s.description}</p>
-              <ul className="service-card__items">
-                {s.capabilities.map((c) => (
-                  <li key={c.title}>{c.title}</li>
-                ))}
-              </ul>
-              <span className="service-card__cta">
-                Ver solución
-                <ArrowUpRight size={15} />
-              </span>
-            </Link>
+            </details>
           ))}
         </Reveal>
       </div>

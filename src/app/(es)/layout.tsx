@@ -1,5 +1,6 @@
 import { AnalyticsConsent } from "@/components/analytics-consent";
 import { ContactEvents } from "@/components/contact-events";
+import { ToastProvider } from "@/components/toast";
 import type { Metadata } from "next";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
@@ -59,6 +60,7 @@ export default function RootLayout({
         <Footer />
         <ContactEvents />
         <AnalyticsConsent />
+        <ToastProvider />
       </body>
     </html>
   );

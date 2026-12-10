@@ -3,6 +3,8 @@ import { pageMetadata } from "@/lib/seo";
 import { SectionHead } from "@/components/home/sections";
 import { VenueMap } from "@/components/visuals/venue-map";
 import { CTA } from "@/components/footer";
+import { TestimonialsStrip } from "@/components/testimonials";
+import { LeadMagnet } from "@/components/lead-magnet";
 
 export const metadata = pageMetadata(
   "Tecnología para restaurantes y empresas en Miami",
@@ -53,6 +55,8 @@ export default function Industries() {
         </div>
       </section>
 
+      <TestimonialsStrip />
+      <LeadMagnet />
       <CTA
         title={
           <>

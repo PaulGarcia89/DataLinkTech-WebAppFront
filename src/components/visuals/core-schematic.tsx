@@ -83,8 +83,25 @@ export function CoreSchematic() {
   }, [reduced]);
 
   return (
-    <div className="core" ref={ref} aria-hidden="true">
-      <svg viewBox="38 30 544 560" role="presentation">
+    <div className="core" ref={ref}>
+      {/* Accessible description for screen readers */}
+      <div className="sr-only" aria-live="polite" aria-atomic="true">
+        <h2>Ecosistema DataLink: 6 soluciones conectadas</h2>
+        <ul>
+          {NODES.map((node) => (
+            <li key={node.label}>{node.full}</li>
+          ))}
+        </ul>
+        <p>Servicio activo: {NODES[active].full}</p>
+      </div>
+
+      <svg viewBox="38 30 544 560" aria-labelledby="core-title core-desc" role="img">
+        <title id="core-title">Ecosistema DataLink Tech Corp</title>
+        <desc id="core-desc">
+          Diagrama esquemático que muestra el núcleo central de DataLink conectado a 6 servicios:
+          IA y Automatización, Marketing Digital, Software a Medida, Redes e Infraestructura,
+          Seguridad y Control, y Soporte IT. El servicio activo se destaca visualmente.
+        </desc>
         <defs>
           <radialGradient id="hubGlow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#00d1ff" stopOpacity="0.32" />
@@ -193,15 +210,20 @@ export function CoreSchematic() {
         {ANGLES.map((angle, i) => {
           const p = point(angle, R_NODE);
           const node = NODES[i];
+          const isActive = active === i;
           return (
             <g
               key={node.label}
-              className={`core-node${active === i ? " is-live" : ""}`}
+              className={`core-node${isActive ? " is-live" : ""}`}
+              role="group"
+              aria-roledescription="servicio"
+              aria-label={isActive ? `${node.full} (activo)` : node.full}
             >
               <rect x={p.x - 64} y={p.y - 46} width="128" height="92" rx="10" />
               <g
                 className="core-icon"
                 transform={`translate(${p.x - 12}, ${p.y - 30})`}
+                aria-hidden="true"
               >
                 <GlyphPaths name={node.icon} />
               </g>
@@ -213,8 +235,8 @@ export function CoreSchematic() {
         })}
       </svg>
 
-      <p className="core-caption">
-        <span className="node-dot" />
+      <p className="core-caption" aria-live="polite" aria-atomic="true">
+        <span className="node-dot" aria-hidden="true" />
         {NODES[active].full}
       </p>
     </div>

@@ -2,7 +2,7 @@ import { CommercialDemo } from "@/components/commercial-demo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, AlertCircle, DollarSign } from "lucide-react";
 import { method, services, siteUrl } from "@/lib/content";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { Glyph } from "@/components/icons";
@@ -195,6 +195,91 @@ export default async function ServicePage({
               lead="Cada capa se planifica junto a las demás. Explora el plano para ver cómo encaja este servicio con el resto de la operación."
             />
             <VenueMap initialLayer={layer} />
+          </div>
+        </section>
+      )}
+
+      {/* --- Inversión típica --- */}
+      {service.pricing && (
+        <section className="plane plane-paper plane-grid">
+          <span className="plane-index">INVERSIÓN TÍPICA</span>
+          <div className="container">
+            <SectionHead
+              eyebrow="INVERSIÓN TÍPICA"
+              title={
+                <>
+                  Costos claros.
+                  <br />
+                  <em>Sin sorpresas.</em>
+                </>
+              }
+              lead={service.pricing.note}
+            />
+            <Reveal className="pricing-grid">
+              <div className="pricing-card">
+                <DollarSign className="pricing-icon" size={28} aria-hidden="true" />
+                <h3>Setup inicial</h3>
+                <p className="pricing-value">{service.pricing.setup}</p>
+                <p className="pricing-label">Configuración y puesta en marcha</p>
+              </div>
+              <div className="pricing-card">
+                <DollarSign className="pricing-icon" size={28} aria-hidden="true" />
+                <h3>Mensual</h3>
+                <p className="pricing-value">{service.pricing.monthly}</p>
+                <p className="pricing-label">Soporte, mantenimiento y evoluciones</p>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      )}
+
+      {/* --- No es para ti si --- */}
+      {service.notForYou && service.notForYou.length > 0 && (
+        <section className="plane plane-deep plane-grid">
+          <span className="plane-index">NO ES PARA TI SI</span>
+          <div className="container-narrow">
+            <SectionHead
+              eyebrow="NO ES PARA TI SI"
+              title={
+                <>
+                  Honestidad ante todo.
+                  <br />
+                  <em>AHORRAMOS TIEMPO A AMBOS.</em>
+                </>
+              }
+            />
+            <Reveal className="not-for-you">
+              <ul>
+                {service.notForYou.map((item, i) => (
+                  <li key={i}>
+                    <AlertCircle size={20} aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+        </section>
+      )}
+
+      {/* --- Testimonio --- */}
+      {service.testimonial && (
+        <section className="plane plane-white plane-grid">
+          <span className="plane-index">CASO REAL</span>
+          <div className="container-narrow">
+            <SectionHead
+              eyebrow="CASO REAL"
+              title="Resultados que hablan por sí solos."
+            />
+            <Reveal className="testimonial-card">
+              <blockquote>
+                <p>&ldquo;{service.testimonial.quote}&rdquo;</p>
+                <footer>
+                  <cite>{service.testimonial.author}</cite>
+                  <span className="testimonial-metric">{service.testimonial.metric}</span>
+                </footer>
+              </blockquote>
+            </Reveal>
           </div>
         </section>
       )}
