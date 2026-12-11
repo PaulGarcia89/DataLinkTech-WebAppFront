@@ -35,9 +35,10 @@ em {
   color: inherit;
 }
 .site-header {
-  background: #f7f7f2f5;
-  backdrop-filter: blur(12px);
-  border-color: #d4dbe055;
+  background: #fff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-color: #d4dbe0;
 }
 .header-inner {
   min-height: 96px;
@@ -656,27 +657,27 @@ body:has(.operations-hero) .site-header {
   position: absolute;
   inset: 0 0 auto;
   width: 100%;
-  background: transparent;
-  border-bottom-color: transparent;
-  color: #fff;
+  background: #fff;
+  border-bottom-color: #d4dbe0;
+  color: #102942;
 }
 
 body:has(.operations-hero) .site-header .brand-type b,
 body:has(.operations-hero) .site-header .brand-type small,
 body:has(.operations-hero) .site-header .nav-link,
 body:has(.operations-hero) .site-header .menu-btn {
-  color: #fff;
+  color: #102942;
 }
 
 body:has(.operations-hero) .header-cta {
-  background: #087ff5;
-  border-color: #087ff5;
+  background: #2458e5;
+  border-color: #2458e5;
   color: #fff;
 }
 
 body:has(.operations-hero) .language-switch {
-  color: #fff;
-  border-color: #ffffff66;
+  color: #102942;
+  border-color: #aab9c7;
 }
 
 .operations-hero {
@@ -2350,3 +2351,20 @@ body:has(.operations-hero) .language-switch {
 .web-deliverables h3 { margin: 18px 0; }
 .web-service-link { padding-block: 50px; }
 @media(max-width: 700px) { .web-deliverables { grid-template-columns: 1fr; } }
+
+/* Brand header: preserve comfortable controls while the full navigation fits. */
+@media (max-width: 1280px) {
+  .site-header .nav-desktop,
+  .site-header .header-cta { display: none; }
+  .site-header .menu-btn { display: inline-flex; min-width: 44px; min-height: 44px; justify-content: center; }
+}
+.site-header .header-cta {
+  background: #2458e5;
+  border-color: #2458e5;
+  color: #fff;
+}
+.site-header .header-cta:hover {
+  background: #183fa9;
+  border-color: #183fa9;
+  color: #fff;
+}

@@ -1,11 +1,12 @@
 import { CommercialDemo } from "@/components/commercial-demo";
+import { ServiceHero } from "@/components/service-landing/service-hero";
+import { landingPages, type LandingKey } from "@/lib/service-landing";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, AlertCircle, DollarSign } from "lucide-react";
+import { ArrowRight, AlertCircle, DollarSign } from "lucide-react";
 import { method, services, siteUrl } from "@/lib/content";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
-import { Glyph } from "@/components/icons";
 import { Reveal, RevealGroup } from "@/components/reveal";
 import { SectionHead } from "@/components/home/sections";
 import { StructuredData } from "@/components/structured-data";
@@ -76,60 +77,7 @@ export default async function ServicePage({
         }}
       />
 
-      {/* --- Portada del servicio --- */}
-      <Reveal variant="fade-up">
-        <section className="page-hero">
-          <div className="container">
-            <Reveal variant="fade-left" delay={100}>
-              <nav className="breadcrumb" aria-label="Ruta de navegación">
-                <Link href="/soluciones/">Soluciones</Link>
-                <span aria-hidden="true">/</span>
-                <b>{service.name}</b>
-              </nav>
-            </Reveal>
-
-            <div className="page-hero-grid">
-              <Reveal variant="fade-left" delay={100}>
-                <div>
-                  <p className="eyebrow">
-                    {service.index} · {service.tag}
-                  </p>
-                  <h1 style={{ marginTop: "var(--s-5)" }}>{service.name}</h1>
-                  <p className="lead">{service.description}</p>
-                  <Reveal variant="scale-up" delay={200}>
-                    <div className="btn-row" style={{ marginTop: "var(--s-6)" }}>
-                      <Link className="btn btn-primary" href="/contacto/">
-                        Conversemos sobre tu negocio
-                        <ArrowUpRight size={18} />
-                      </Link>
-                    </div>
-                  </Reveal>
-                </div>
-              </Reveal>
-
-              <Reveal variant="fade-right" delay={200}>
-                <div className="svc-hero-panel">
-                  <span className="mono">EL PUNTO DE PARTIDA</span>
-                  <h2>{service.promise}</h2>
-                  <RevealGroup variant="fade-up" staggerDelay={80} as="ul">
-                    {service.capabilities.map((c) => (
-                      <Reveal key={c.title} variant="fade-up" as="li">
-                          <Check size={16} />
-                          {c.title}
-                      </Reveal>
-                    ))}
-                  </RevealGroup>
-                  <Reveal variant="scale-up" delay={200}>
-                    <span className="service-card__glyph">
-                      <Glyph name={service.icon} size={23} />
-                    </span>
-                  </Reveal>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </section>
-      </Reveal>
+      {slug in landingPages && <ServiceHero slug={slug as LandingKey} />}
 
       {/* --- Qué incluye --- */}
       <Reveal variant="fade-up">

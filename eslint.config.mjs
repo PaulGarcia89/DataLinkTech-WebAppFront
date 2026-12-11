@@ -9,6 +9,7 @@ export default defineConfig([
     "src/app/en/**",
     "out/**",
     ".next/**",
+    "design-lab/.next/**",
     "next-env.d.ts",
   ]),
 ]);

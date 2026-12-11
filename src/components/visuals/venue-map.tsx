@@ -83,9 +83,10 @@ const ZONES = [
   { x: 170, y: 200, label: "Entrada / Terraza" },
 ];
 
-export function VenueMap({ initialLayer = 0 }: { initialLayer?: number }) {
+export function VenueMap({ initialLayer = 0, posConditional = false }: { initialLayer?: number; posConditional?: boolean }) {
   const [active, setActive] = useState(initialLayer);
   const layer = LAYERS[active];
+  const caption = posConditional && layer.id === "pos" ? "Revisamos la conectividad de puntos de venta e impresoras; cualquier integración con inventario depende de la compatibilidad y del alcance acordado." : layer.caption;
 
   return (
     <div className="venue">
@@ -175,7 +176,7 @@ export function VenueMap({ initialLayer = 0 }: { initialLayer?: number }) {
           </svg>
         </div>
         <p className="venue-caption" role="status">
-          {layer.caption}
+          {caption}
         </p>
       </div>
     </div>

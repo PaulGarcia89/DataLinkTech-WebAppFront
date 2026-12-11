@@ -1,7 +1,7 @@
 import { CommercialPreview } from "@/components/commercial-preview";
-import { IndustrySolutionsHome } from "@/components/industry-solutions";
+import { IndustryShowcase } from "@/components/industry/industry-showcase";
 import { Hero } from "@/components/home/hero";
-import { EditorialOverview } from "@/components/home/editorial-sections";
+import { ServicesShowcase } from "@/components/home/showcase/services-showcase";
 import { MethodSection } from "@/components/home/sections";
 import { CTA } from "@/components/footer";
 import { CaseStudies } from "@/components/case-studies";
@@ -10,8 +10,8 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <EditorialOverview />
-      <IndustrySolutionsHome />
+      <ServicesShowcase />
+      <IndustryShowcase />
       <CommercialPreview />
       <CaseStudies />
       <LeadMagnet />

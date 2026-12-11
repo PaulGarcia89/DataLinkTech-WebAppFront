@@ -1,4 +1,5 @@
 import { IndustrySolutions } from "@/components/industry-solutions";
+import { IndustryShowcase } from "@/components/industry/industry-showcase";
 import { pageMetadata } from "@/lib/seo";
 import { SectionHead } from "@/components/home/sections";
 import { VenueMap } from "@/components/visuals/venue-map";
@@ -36,6 +37,7 @@ export default function Industries() {
         </div>
       </section>
 
+      <IndustryShowcase />
       <section className="plane plane-navy plane-grid">
         <span className="plane-index">PLANO / EL LOCAL CONECTADO</span>
         <div className="container">

@@ -1,4 +1,4 @@
-import { BookingLink } from "@/components/booking-link";
+import { ServiceHero } from "@/components/service-landing/service-hero";
 import { CTA } from "@/components/footer";
 import { StructuredData } from "@/components/structured-data";
 import { pageMetadata, breadcrumbSchema } from "@/lib/seo";
@@ -47,18 +47,7 @@ export default function WebDesign() {
           areaServed: "Florida",
         }}
       />
-      <section className="page-hero">
-        <div className="container">
-          <p className="eyebrow">DISEÑO WEB / DATALINK</p>
-          <h1>Una web que explica tu negocio y facilita el siguiente paso.</h1>
-          <p className="lead">{description}</p>
-          <BookingLink />
-          <p className="coverage-note">
-            Con base en Miami. Atención remota y visitas coordinadas a clientes
-            en Florida; sin local abierto al público.
-          </p>
-        </div>
-      </section>
+      <ServiceHero slug="diseno-web" />
       <section className="plane">
         <div className="container">
           <h2>Qué podemos incluir</h2>

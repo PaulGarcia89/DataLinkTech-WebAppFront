@@ -1,59 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
-import { BookingLink } from "../booking-link";
+import { InfrastructureHero } from "./infrastructure-hero";
 import { IndustryCarousel } from "./industry-carousel";
 
 export function Hero() {
   return (
     <>
-      <section className="operations-hero" aria-labelledby="home-heading">
-        <div className="container operations-hero-grid">
-          <div className="operations-hero-copy">
-            <p className="operations-kicker">TECNOLOGIA QUE CONECTA OPERACIONES</p>
-            <h1 id="home-heading">
-              De datos dispersos a <em>operaciones conectadas.</em>
-            </h1>
-            <p className="operations-lead">
-              Conectamos software, equipos, camaras, redes y procesos para que
-              tu negocio opere con mas claridad, seguridad y capacidad de crecer.
-            </p>
-            <div className="operations-actions">
-              <BookingLink className="btn btn-primary" />
-              <Link className="btn btn-hero-secondary" href="/plataforma/">
-                Explorar la plataforma
-              </Link>
-            </div>
-          </div>
-
-          <div className="operations-hero-art" aria-label="Flujo de una operacion conectada">
-            <div className="operations-art-image operations-art-image-main">
-              <Image
-                src="/images/productivity-production.webp"
-                alt="Linea de produccion conectada"
-                fill
-                priority
-                sizes="(max-width: 1100px) 100vw, 50vw"
-                placeholder="blur"
-                blurDataURL="data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACQAwCdASoUABQAPm0okUWyIiGb+qwBIAbEtIAAJ1OhKDXyx9wAAP7N6n0uJbrxJ5mCLPBIakwQrnE21nUgH5qOPYJF8unWRwS3tIAA"
-                className="operations-hero-img"
-              />
-            </div>
-            <div className="operations-art-image operations-art-image-secondary">
-              <Image
-                src="/images/warehouse.webp"
-                alt="Operacion de warehouse"
-                fill
-                priority
-                sizes="(max-width: 1100px) 50vw, 38%"
-                placeholder="blur"
-                blurDataURL="data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAAAQAwCdASoUABQAPm0ylUgkIqIhKAgAgA2JZwC7ABfqe0AA/tJ9m+9nAi8N4MtUqCToO97Z5CfgNuEwAAA"
-                className="operations-hero-img"
-              />
-            </div>
-            <div className="operations-art-glow" aria-hidden="true" />
-          </div>
-        </div>
-      </section>
+      <InfrastructureHero />
 
       <section className="platform-preview" aria-labelledby="platform-preview-heading">
         <div className="container">

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  ArrowDown,
   ArrowUpRight,
   BriefcaseBusiness,
   Users,
@@ -12,6 +11,7 @@ import {
   Building2,
 } from "lucide-react";
 import { BookingLink } from "@/components/booking-link";
+import { PlatformProductIntro } from "@/components/platform-product-intro";
 import { CTA } from "@/components/footer";
 import { PlatformExplorer } from "@/components/platform-explorer";
 import { StructuredData } from "@/components/structured-data";
@@ -41,49 +41,8 @@ export default function PlatformPage() {
       <StructuredData
         data={breadcrumbSchema([{ name: "Plataforma", path: "/plataforma/" }])}
       />
-      <section className={styles.hero}>
-        <div className={`container ${styles.heroGrid}`}>
-          <div>
-            <p className={styles.kicker}>PLATAFORMA / DATALINK</p>
-            <h1>
-              Tu operación.
-              <br />
-              <em>Cada módulo en su lugar.</em>
-            </h1>
-            <p className={styles.intro}>
-              Personas, procesos y recursos en una propuesta modular. Explora
-              las áreas que necesitas y conversemos sobre su implementación.
-            </p>
-            <div className="btn-row">
-              <BookingLink />
-              <a className={styles.heroLink} href="#modulos">
-                Explorar los módulos <ArrowDown size={18} aria-hidden="true" />
-              </a>
-            </div>
-            <p className={styles.heroNote}>
-              Conoce los módulos en una consulta de 30 minutos.
-            </p>
-          </div>
-          <div className={styles.constellation}>
-            <div className={styles.core}>
-              <span>DATALINK</span>
-              <small>PERSONAS + PROCESOS + RECURSOS</small>
-            </div>
-            <div className={styles.orbitModules}>
-              {platformModules.map((item) => {
-                const Icon = icons[item.icon];
-                return (
-                  <a key={item.id} href={`#${item.id}`}>
-                    <Icon size={23} aria-hidden="true" />
-                    <span>{item.name}</span>
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
+      <PlatformProductIntro />
+      <p className={styles.validationNotice}>Las áreas y funciones descritas son propuestas sujetas a validación; su disponibilidad y alcance se confirman durante la consulta.</p>
       <PlatformExplorer />
       <section
         className={`container ${styles.catalog}`}
@@ -119,7 +78,7 @@ export default function PlatformPage() {
           })}
         </div>
       </section>
-      <section className={styles.implementation}>
+      <section className={styles.implementation} id="como-funciona">
         <div className="container">
           <p className={styles.kicker}>IMPLEMENTACIÓN CON CONTEXTO</p>
           <h2>Primero tu proceso. Después la configuración.</h2>
@@ -137,7 +96,7 @@ export default function PlatformPage() {
               <p>Comprobamos el flujo acordado antes de ponerlo en uso.</p>
             </div>
           </div>
-          <div className={styles.faq}>
+          <div className={styles.faq} id="preguntas">
             <h2>Antes de empezar</h2>
             <details>
               <summary>¿Puedo empezar con un solo módulo?</summary>

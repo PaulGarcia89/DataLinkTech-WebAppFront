@@ -1,10 +1,9 @@
-import Link from "next/link";
+import { ServiceHero } from "@/components/service-landing/service-hero";
 import {
   Camera,
   ScanLine,
   ChartNoAxesCombined,
   CheckCircle2,
-  ArrowUpRight,
 } from "lucide-react";
 import { pageMetadata, breadcrumbSchema } from "@/lib/seo";
 import { siteUrl } from "@/lib/content";
@@ -60,19 +59,7 @@ export default function ProductivityPage() {
           areaServed: "Miami · Florida",
         }}
       />
-      <section className="page-hero">
-        <div className="container">
-          <p className="eyebrow">VISIÓN ARTIFICIAL PARA TU OPERACIÓN</p>
-          <h1>Medición de productividad con IA.</h1>
-          <p className="lead">
-            Entiende dónde fluye el trabajo y dónde se acumula. Conectamos
-            cámaras, eventos e indicadores para revisar tus procesos con datos.
-          </p>
-          <Link className="btn btn-primary" href="/contacto/">
-            Solicitar evaluación de mi operación <ArrowUpRight size={18} />
-          </Link>
-        </div>
-      </section>
+      <ServiceHero slug="medicion-de-productividad" />
       <section className="container productivity-overview">
         <div>
           <h2>De una imagen a una decisión informada.</h2>

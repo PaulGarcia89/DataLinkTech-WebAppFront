@@ -511,3 +511,5 @@
     transform: none;
   }
 }
+
+.validationNotice { margin: 0; padding: 20px var(--gutter); background: #e7edf5; color: #27394d; text-align: center; font-size: 14px; line-height: 1.5; }

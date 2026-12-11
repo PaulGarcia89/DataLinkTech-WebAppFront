@@ -1,3 +1,6 @@
+import { RestaurantPaths } from "@/components/industry/restaurant-paths";
+import { RestaurantIntro } from "@/components/industry/restaurant-intro";
+import { RestaurantMap } from "@/components/industry/restaurant-map";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
@@ -26,7 +29,7 @@ const SHIFTS: [string, string][] = [
   ],
   [
     "POS aislado del resto del negocio",
-    "Ventas integradas con inventario e informes",
+    "Evaluación de compatibilidad con inventario e informes",
   ],
   ["Cámaras que nadie revisa", "Monitoreo con acceso remoto"],
   ["Un proveedor distinto por cada falla", "Un solo número al que llamar"],
@@ -57,34 +60,8 @@ export default function Restaurants() {
         }}
       />
 
-      <section className="page-hero">
-        <div className="container">
-          <nav className="breadcrumb" aria-label="Ruta de navegación">
-            <Link href="/industrias/">Industrias</Link>
-            <span aria-hidden="true">/</span>
-            <b>Restaurantes</b>
-          </nav>
-
-          <h1>
-            Un restaurante tiene
-            <br />
-            más tecnología de la
-            <br />
-            que <em>parece.</em>
-          </h1>
-          <p className="lead">
-            Punto de venta, comandas, reservas, Wi-Fi de salón, cámaras, música,
-            redes sociales y el teléfono que no deja de sonar. Cuando cada pieza
-            depende de un proveedor distinto, el problema siempre es de otro.
-          </p>
-          <div className="btn-row" style={{ marginTop: "var(--s-6)" }}>
-            <Link className="btn btn-primary" href="/contacto/">
-              Hablemos de tu local
-              <ArrowUpRight size={18} />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <RestaurantIntro />
+      <div id="restaurante-plano"><RestaurantMap /></div>
 
       <section className="plane plane-navy plane-grid">
         <span className="plane-index">PLANO / TU LOCAL</span>
@@ -101,7 +78,7 @@ export default function Restaurants() {
             }
             lead="Primero la base física, después el cobro, luego la seguridad y por último la automatización. Explora cada capa del plano."
           />
-          <VenueMap />
+          <VenueMap posConditional />
         </div>
       </section>
 
@@ -169,6 +146,7 @@ export default function Restaurants() {
         </div>
       </section>
 
+      <RestaurantPaths />
       <CTA
         title={
           <>

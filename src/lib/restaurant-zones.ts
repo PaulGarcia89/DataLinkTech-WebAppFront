@@ -1,0 +1,9 @@
+export const restaurantZones = [
+ {id:"reception", name:"Recepción", title:"Atención desde el primer contacto", description:"Organiza consultas y reservas según los canales que usa tu restaurante.", service:"IA y automatización", href:"/ia-y-automatizacion/", product:"Contratación y personal"},
+ {id:"checkout", name:"Caja", title:"Una base conectada para el cobro", description:"Revisamos la red y la compatibilidad de los sistemas de punto de venta existentes.", service:"Redes e infraestructura", href:"/redes-e-infraestructura/", product:"Inventario de restaurantes"},
+ {id:"dining", name:"Comedor", title:"Conectividad para el servicio", description:"Planificamos cobertura Wi-Fi para equipos, operación y visitantes.", service:"Redes y conectividad", href:"/redes-e-infraestructura/", product:"Gestión de empleados"},
+ {id:"kitchen", name:"Cocina", title:"Información entre cocina y operación", description:"Exploramos cómo conectar herramientas y procesos según tus equipos actuales.", service:"Software a medida", href:"/software-a-medida/", product:"Ingredientes y recetas"},
+ {id:"storage", name:"Almacén", title:"Recursos e inventario con contexto", description:"Revisamos procesos de registro y necesidades de información para tu operación.", service:"Software a medida", href:"/software-a-medida/", product:"Inventario y activos"},
+ {id:"admin", name:"Administración", title:"Seguimiento para tu equipo", description:"Conectamos herramientas de trabajo y evaluamos tareas que se pueden automatizar.", service:"IA y automatización", href:"/ia-y-automatizacion/", product:"Personal y capacitación"},
+ {id:"security", name:"Seguridad", title:"Visibilidad y control del local", description:"Planificamos cámaras y control de acceso según las características del espacio.", service:"Seguridad electrónica", href:"/seguridad-y-control/", product:"Documentación y personal"},
+] as const;
