@@ -6,17 +6,19 @@ import { MethodSection } from "@/components/home/sections";
 import { CTA } from "@/components/footer";
 import { CaseStudies } from "@/components/case-studies";
 import { LeadMagnet } from "@/components/client/lead-magnet";
+import styles from "@/styles/home-scroll.module.css";
+import { Reveal } from "@/components/reveal";
 export default function Home() {
   return (
-    <>
+    <div className={styles.home}>
       <Hero />
       <ServicesShowcase />
-      <IndustryShowcase />
+      <Reveal variant="fade-up"><IndustryShowcase /></Reveal>
       <CommercialPreview />
       <CaseStudies />
-      <LeadMagnet />
+      <Reveal variant="fade-up"><LeadMagnet /></Reveal>
       <MethodSection />
-      <CTA />
-    </>
+      <Reveal variant="fade-up"><CTA /></Reveal>
+    </div>
   );
 }

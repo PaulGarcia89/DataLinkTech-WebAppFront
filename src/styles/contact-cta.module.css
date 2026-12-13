@@ -1,9 +1,9 @@
 /* Shared contact section: one style source, no decorative device imagery. */
 .section {
-  --cta-surface: #0c2844;
+  --cta-surface: var(--brand-navy);
   --cta-strong: #fff;
   --cta-muted: #bfcedc;
-  --cta-accent: #78dcf2;
+  --cta-accent: var(--brand-cyan);
   --cta-line: #ffffff24;
   padding-block: clamp(40px, 5vw, 72px);
   background: var(--paper);

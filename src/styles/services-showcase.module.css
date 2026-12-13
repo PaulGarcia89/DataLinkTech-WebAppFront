@@ -2,3 +2,108 @@
 
 .flowSteps>button[aria-pressed=true]{background:#2458e5;border-color:#a9c0ff}.flowSteps>button:hover{border-color:#a9c0ff}.flow p+p{margin-top:8px}.automation :focus-visible{outline-color:#a9c0ff}
 @keyframes selectionSignal{from{box-shadow:0 0 0 3px #9ab7ff}to{box-shadow:0 0 0 0 transparent}}.flowSteps>button[aria-pressed=true]{animation:selectionSignal .6s ease-out}.networkLine>div:hover,.networkBranches>div:hover{color:#fff}.networkLine>div:hover svg,.networkBranches>div:hover svg{border-color:#a9c0ff}
+
+/* Keep editorial copy padded and readable beside the dark illustrations. */
+.software .copy{padding-left:clamp(28px,4vw,56px)}
+.moreItem.security,.moreItem.productivity{background:#fff;color:#111820}
+.moreItem.security .copy p,.moreItem.productivity .copy p{color:#46515e}
+.moreItem.security .copy .benefit,.moreItem.productivity .copy .benefit{color:#111820}
+.moreItem.security .eyebrow,.moreItem.productivity .eyebrow{color:#52606d}
+.moreItem.security .copy a,.moreItem.productivity .copy a{color:#1e4bc4}
+@media(max-width:600px){.software .copy{padding-left:24px}}
+
+/* Alternate readable white copy with the same corporate navy for visual panels. */
+.showcase{--ink:#102338;--muted:#40546a;--paper:var(--brand-paper);--cobalt:var(--brand-cobalt)}
+.automation{background:#fff;color:#102338}
+.automation .copy p{color:#40546a}
+.automation .copy .benefit{color:#102338}
+.automation .eyebrow{color:#52697f}
+.automation .copy a{color:#1e4bc4}
+.automation .flow{background:var(--brand-navy);color:#fff;border-color:#afc0d1}
+.automation .flow .graphLabel{color:#c6d7e9}
+.automation .flow p{color:#d0deeb}
+.networkFeature{background:#fff;color:#102338}
+.network{background:var(--brand-navy);color:#fff}
+.moreItem.security,.moreItem.productivity{background:#fff;color:#102338}
+.more{background:#c0cedc;border-color:#c0cedc}
+.automation :focus-visible{outline-color:#2458e5}
+.automation .flow :focus-visible{outline-color:#b9ceff}
+
+/* The three featured rows use the same white and blue-gray surfaces. */
+.automation .flow,.network{background:#e7ecf2;color:#102338}
+.automation .flow{border-color:#b7c2cc}
+.automation .flow .graphLabel,.network .graphLabel{color:#52606d}
+.automation .flow p{color:#40546a}
+.networkLine i{color:#3159a8}
+.networkBranches{border-color:#9bafc4}
+.networkBranches svg{color:#315b94}
+.networkLine>div:hover,.networkBranches>div:hover{color:#102338}
+.automation .flow :focus-visible{outline-color:#2458e5}
+
+/* Keep the same text-left, illustration-right order as the first two rows. */
+.networkFeature .copy{order:0}
+.networkFeature .network{order:1}
+
+/* Featured services: one consistent, spacious card system. */
+.feature{margin-bottom:20px;border:1px solid #cbd7e3;border-radius:18px;box-shadow:0 8px 24px rgba(16,35,56,.045);background:#fff}
+.feature .copy{padding:clamp(32px,4.5vw,62px)}
+.feature .copy h3{color:#102a48;max-width:14ch}
+.feature .copy>a{gap:14px;color:#174bc9}
+.feature .copy>a svg{transition:transform .2s ease}
+.feature .copy>a:hover svg{transform:translate(3px,-3px)}
+.softwareDemo,.automation .flow,.network{background:#eaf0f6;border-left:1px solid #d1dce8;padding:clamp(28px,4vw,52px);min-width:0}
+.demoTop,.feature .graphLabel{color:#526b85;letter-spacing:.12em}
+.demoControls button{border-color:#a4b8cc;border-radius:8px;color:#193550;background:#f7faff;transition:background .2s,border-color .2s}
+.demoControls button:hover{border-color:#2458e5}
+.demoControls button[aria-pressed=true]{background:#2458e5;color:#fff}
+.network{justify-content:center;position:relative;overflow:hidden}
+.networkLine,.networkBranches{position:relative;z-index:1;justify-content:space-around;gap:8px}
+.networkLine{margin:48px 0 24px}
+.networkLine>div,.networkBranches>div{flex:1;min-width:0;color:#183958;font-size:12px;font-weight:600;text-align:center;gap:10px}
+.networkLine svg,.networkBranches svg{width:58px;height:58px;padding:15px;border:1px solid #abc1d9;border-radius:16px;background:#f8fbff;color:#2458a6;box-shadow:0 6px 0 #cad9e8,0 12px 20px rgba(27,61,97,.09);transition:transform .2s ease,border-color .2s ease}
+.networkLine>div:hover svg,.networkBranches>div:hover svg{transform:translateY(-4px);border-color:#2458e5}
+.networkLine i{color:#7395ba;font-size:18px}
+.networkBranches{border-top:1px solid #b6c9db;padding-top:26px}
+@media(max-width:600px){
+  .feature{margin-bottom:16px;border-radius:14px}
+  .feature .copy{padding:32px 24px}
+  .softwareDemo,.automation .flow,.network{padding:28px 24px;border-left:0;border-top:1px solid #d1dce8}
+  .networkLine{margin:36px 0 22px}
+  .networkLine svg,.networkBranches svg{width:48px;height:48px;padding:12px;border-radius:13px}
+  .networkLine>div,.networkBranches>div{font-size:11px}
+}
+
+/* Additional capabilities use the same card rhythm as the featured services. */
+.moreHeading{padding-bottom:40px}
+.more{gap:20px;background:transparent;border:0}
+.moreItem,.moreItem.security,.moreItem.productivity{min-width:0;overflow:hidden;border:1px solid #cbd7e3;border-radius:18px;background:#fff;color:#102338;box-shadow:0 8px 24px rgba(16,35,56,.045)}
+.moreItem .copy{min-width:0;padding:clamp(28px,3vw,40px)}
+.moreItem .copy h3{font-size:clamp(23px,2vw,29px);line-height:1.15;color:#102a48}
+.moreItem .copy p{color:#40546a;line-height:1.65}
+.moreItem .copy .benefit{color:#102338}
+.moreItem .copy>a{color:#174bc9;gap:14px}
+.moreItem .copy>a svg{transition:transform .2s ease}
+.moreItem .copy>a:hover svg{transform:translate(3px,-3px)}
+@media(max-width:900px){.more{gap:16px}.moreItem{grid-template-columns:1fr}.productivity{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.moreItem,.moreItem.security,.moreItem.productivity{border-radius:14px;grid-template-columns:1fr}.moreItem .copy{padding:30px 24px}.moreHeading{padding-bottom:30px}}
+@media(prefers-reduced-motion:reduce){.feature .copy>a svg,.moreItem .copy>a svg,.networkLine svg,.networkBranches svg{transition:none}}
+
+/* The full-width productivity card has two equally sized halves. */
+.moreItem.productivity{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:600px){.moreItem.productivity{grid-template-columns:1fr}}
+
+/* Shared readable scale for service summaries and section labels. */
+.eyebrow,.graphLabel,.demoTop{font-size:var(--fs-micro)}
+.copy p,.moreItem .copy p{font-size:var(--fs-body-s)}
+.copy .benefit,.moreItem .copy .benefit,.heading>a,.copy>a{font-size:var(--fs-small)}
+.demoNote,.disclaimer{font-size:var(--fs-small)!important;line-height:1.5}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .networkLine,.networkBranches{animation: networkScrollMotion linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+    .networkBranches{animation-direction:reverse}
+  }
+}
+@keyframes networkScrollMotion {
+  from{transform:perspective(700px) translate3d(0,20px,-20px) rotateY(-7deg)}
+  to{transform:perspective(700px) translate3d(0,-20px,10px) rotateY(7deg)}
+}

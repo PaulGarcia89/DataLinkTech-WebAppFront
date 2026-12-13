@@ -1,0 +1,100 @@
+.frame{position:relative;min-width:0;min-height:320px;background:#e6edf4;color:#1a3151;display:flex;flex-direction:column;padding:25px;overflow:hidden;isolation:isolate}.dark{background:#192a40;color:#ecf3ff}.topline,.bottomline{display:flex;justify-content:space-between;gap:10px;color:#506984;font:700 9px/1.4 ui-monospace,monospace;letter-spacing:.09em}.dark .topline,.dark .bottomline{color:#bacce3}.stage{position:relative;flex:1;min-height:225px;display:grid;place-items:center;perspective:700px}.bottomline{font-size:8px}.securityScene,.webScene,.supportScene,.marketingScene,.visionScene{position:relative;width:100%;height:220px;max-width:360px}.securityGrid{position:absolute;inset:17% 12%;border:1px solid #4c6b94;transform:rotateX(55deg) rotateZ(-18deg);background-image:linear-gradient(#3b5677 1px,transparent 1px),linear-gradient(90deg,#3b5677 1px,transparent 1px);background-size:30px 30px}.securityRing{position:absolute;z-index:1;left:50%;top:50%;width:100px;height:100px;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #9cbbf4;background:#274878;box-shadow:0 9px 0 #101d30;display:grid;place-items:center}.securityRing svg{width:42px;height:42px;color:#c9dcff;stroke-width:1.4}.securityNode{position:absolute;z-index:2;top:50%;transform:translateY(-50%);display:flex;align-items:center;flex-direction:column;gap:7px;font-size:10px;color:#dbe8f8}.securityNode svg{width:38px;height:38px;padding:8px;background:#233c5d;border:1px solid #819ec3}.cameraNode{left:3%}.accessNode{right:3%}.lines{position:absolute;inset:0;width:100%;height:100%;stroke:#7897bd;stroke-width:1;fill:none}.webScene{perspective:700px}.webDevice{position:absolute;background:#f9fbff;border:4px solid #34547c;border-radius:4px;box-shadow:6px 8px 0 #98afc8;overflow:hidden}.desktopDevice{width:66%;height:137px;top:18px;left:5%;transform:rotateY(-12deg)}.tabletDevice{width:32%;height:102px;right:12%;top:58px;transform:rotateY(-10deg)}.mobileDevice{width:15%;height:88px;right:4%;top:90px;transform:rotateY(-8deg)}.deviceTop{height:12px;background:#172c4a;display:flex;gap:3px;align-items:center;padding-left:5px}.deviceTop i{width:3px;height:3px;border-radius:50%;background:#a8c0df}.webInside{padding:9px;display:grid;gap:7px}.webInside>i,.webInside>b,.webInside>span{display:block;height:5px;background:#b6c9df}.webInside>b{width:60%;background:#3e67cf}.webInside>div{display:flex;gap:5px}.webInside>div span{width:30%;height:35px;background:#dce7f5;border:1px solid #b9cce3}.deviceLegend{position:absolute;bottom:0;width:100%;display:flex;justify-content:center;gap:13px;color:#506783;font:9px monospace}.deviceLegend span{display:flex;gap:4px;align-items:center}.deviceLegend svg{width:13px;height:13px}.supportDisc{position:absolute;width:105px;height:105px;border-radius:50%;background:#d6e3f4;border:1px solid #9cb5d3;left:50%;top:38%;transform:translate(-50%,-50%);box-shadow:0 9px 0 #b8cbe0;display:grid;place-items:center;color:#355c9c}.supportDisc svg{width:44px;height:44px;stroke-width:1.4}.supportPath{position:absolute;bottom:5px;width:100%;display:flex;align-items:center;justify-content:center;gap:5px}.supportPath span{min-width:65px;display:flex;align-items:center;flex-direction:column;gap:5px;font-size:9px;text-align:center}.supportPath svg{width:28px;height:28px;padding:6px;background:#f9fbff;border:1px solid #a2b6cf}.supportPath i{width:20px;height:1px;background:#7894b7}.marketingPlane{position:absolute;left:15%;top:12%;width:70%;height:140px;background:#f8fbff;border:1px solid #9cb4d2;box-shadow:8px 9px 0 #b9cce2;transform:rotateY(-10deg) rotateX(5deg);padding:20px}.marketingBars{height:80px;display:flex;align-items:end;justify-content:space-around;border-bottom:1px solid #a1b6d0}.marketingBars i{width:12%;height:35%;background:#91ade7}.marketingBars i:nth-child(2){height:55%}.marketingBars i:nth-child(3){height:45%}.marketingBars i:nth-child(4){height:72%;background:#537bdb}.marketingBars i:nth-child(5){height:90%;background:#315bc1}.marketingLine{width:48%;height:5px;background:#bccce0;margin-top:9px}.marketingFlow{position:absolute;bottom:0;width:100%;display:flex;justify-content:center;gap:9px}.marketingFlow span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;color:#405d81}.marketingFlow svg{width:23px;height:23px;padding:4px;background:#f7faff;border:1px solid #a2b6cf}.visionScene{max-width:520px;display:flex;justify-content:center;align-items:center;gap:0}.visionCamera,.visionOutput>div{display:flex;align-items:center;flex-direction:column;gap:8px;font-size:10px;color:#dce9f9}.visionCamera svg,.visionOutput svg{width:38px;height:38px;padding:8px;border:1px solid #7898c2;background:#233e60}.visionConnector{width:clamp(10px,3vw,35px);height:1px;background:#84a3cb}.visionFrame{position:relative;width:44%;height:150px;border:1px solid #8ba9d0;background:#1c3656;box-shadow:8px 8px 0 #0e1c2e;display:grid;place-items:center;overflow:hidden}.visionBox{width:58px;height:70px;border:1px dashed #b5d2ff;display:grid;place-items:center;color:#c1d7ff}.scanIcon{position:absolute;left:9px;top:9px;width:18px;height:18px;color:#b6d1fc}.scanBeam{position:absolute;width:100%;height:2px;top:25%;left:0;background:#93bbff;opacity:.8}.visionFrame small{position:absolute;bottom:7px;font:8px monospace;color:#c2d5ee}.visionOutput{display:flex;flex-direction:column;gap:16px}.visionOutput>div{flex-direction:row;font-size:10px}.visionOutput svg{width:28px;height:28px;padding:5px}.frame[data-visible=true] .securityRing{animation:lift .7s ease-out both}.frame[data-visible=true] .desktopDevice{animation:desktopEnter .65s ease-out both}.frame[data-visible=true] .tabletDevice{animation:tabletEnter .75s ease-out both}.frame[data-visible=true] .mobileDevice{animation:mobileEnter .85s ease-out both}.frame[data-visible=true] .supportDisc{animation:lift .7s ease-out both}.frame[data-visible=true] .marketingBars i{transform-origin:bottom;animation:bars .8s ease-out both}.frame[data-visible=true] .scanBeam{animation:scan 1.4s ease-in-out 2 alternate}.frame[data-visible=true] .marketingPlane{animation:planeEnter .7s ease-out both}@keyframes lift{from{translate:0 12px}to{translate:0 0}}@keyframes desktopEnter{from{opacity:.6;transform:rotateY(-12deg) translateY(14px)}to{opacity:1;transform:rotateY(-12deg) translateY(0)}}@keyframes tabletEnter{from{opacity:.6;transform:rotateY(-10deg) translateY(18px)}to{opacity:1;transform:rotateY(-10deg) translateY(0)}}@keyframes mobileEnter{from{opacity:.6;transform:rotateY(-8deg) translateY(22px)}to{opacity:1;transform:rotateY(-8deg) translateY(0)}}@keyframes planeEnter{from{opacity:.6;transform:rotateY(-10deg) rotateX(5deg) translateY(14px)}to{opacity:1;transform:rotateY(-10deg) rotateX(5deg) translateY(0)}}@keyframes bars{from{transform:scaleY(.3)}to{transform:scaleY(1)}}@keyframes scan{from{transform:translateY(0)}to{transform:translateY(75px)}}@media(max-width:900px){.frame{min-height:240px}.stage{min-height:220px}}@media(max-width:600px){.frame{min-height:250px;padding:20px}.stage{min-height:220px}.securityScene,.webScene,.supportScene,.marketingScene,.visionScene{max-width:320px}.visionFrame{width:42%}.visionConnector{width:12px}.visionOutput>div{font-size:9px}}@media(prefers-reduced-motion:reduce){.frame *,.frame *::before,.frame *::after{animation:none!important;transition:none!important}}
+
+/* One navy surface for all illustrations; light planes retain internal depth. */
+.frame,.dark{background:var(--brand-navy);color:#f3f7ff}
+.topline,.bottomline,.dark .topline,.dark .bottomline{color:#c6d7e9}
+.deviceLegend,.supportPath span,.marketingFlow span{color:#d6e6f5}
+.supportDisc{background:#315886;border-color:#9dbce0;color:#eff6ff;box-shadow:0 9px 0 #193959}
+.supportPath svg,.marketingFlow svg{background:#eff5fc;border-color:#a6c1dd;color:#17395e}
+
+/* A shared navy canvas and consistent details across all five illustrations. */
+.frame,.dark{background:#102d4c;padding:28px;border-left:1px solid #cbd7e3}
+.topline,.bottomline,.dark .topline,.dark .bottomline{color:#c9d9ea;letter-spacing:.08em;gap:14px}
+.topline span:last-child,.bottomline span:last-child{white-space:nowrap}
+.stage{margin:12px 0}
+.securityGrid{border-color:#648bb2;background-image:linear-gradient(#40658d 1px,transparent 1px),linear-gradient(90deg,#40658d 1px,transparent 1px);opacity:.75}
+.securityRing{background:#28548a;border-color:#9fc4f2;box-shadow:0 10px 0 #0a213b,0 18px 28px #07192c55}
+.securityNode svg,.visionCamera svg,.visionOutput svg{border-radius:9px;background:#23466b;border-color:#90b0d3}
+.securityNode,.visionCamera,.visionOutput>div{color:#e2edf9}
+.webDevice{border-radius:9px;border-color:#5279a5;box-shadow:6px 9px 0 #0a223c,0 18px 25px #07192c55}
+.deviceLegend,.supportPath span,.marketingFlow span{color:#e0ecf8}
+.supportDisc{background:#28548a;border-color:#9fc4f2;box-shadow:0 10px 0 #0a213b,0 18px 28px #07192c55}
+.supportPath svg,.marketingFlow svg{border-radius:8px;background:#23466b;border-color:#90b0d3;color:#eef6ff}
+.supportPath i{background:#8db3da}
+.marketingPlane{border-radius:10px;border-color:#9cb8d9;box-shadow:8px 9px 0 #0a223c,0 18px 25px #07192c55}
+.visionFrame{border-radius:10px;background:#1e4269;border-color:#93b5db;box-shadow:8px 8px 0 #0a213b,0 18px 28px #07192c55}
+.visionBox{border-radius:8px}
+.scanBeam{background:#76dcf2}
+@media(max-width:900px){.frame,.dark{border-left:0;border-top:1px solid #cbd7e3}}
+@media(max-width:600px){.frame,.dark{padding:24px}.stage{margin:8px 0}.topline,.bottomline{font-size:9px}}
+
+/* Conceptual camera view connected to operational indicators. */
+.productivityScene{width:min(100%,470px);display:grid;grid-template-columns:minmax(0,1fr) minmax(92px,.38fr);gap:14px;align-items:center}
+.productivityMonitor{min-width:0;border:1px solid #8eb3db;border-radius:12px;overflow:hidden;background:#173c61;box-shadow:8px 9px 0 #091f38,0 20px 32px #061a2e55;transform:perspective(800px) rotateY(3deg)}
+.monitorBar,.monitorFooter{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#d9e9fa;font:600 9px/1.3 ui-monospace,monospace;letter-spacing:.04em}
+.monitorBar{padding:11px 13px;background:#173454;border-bottom:1px solid #557a9d}
+.monitorBar span{display:flex;align-items:center;gap:6px}.monitorBar svg{width:15px;height:15px}.monitorBar i{width:6px;height:6px;border-radius:50%;background:#70d9ee}
+.cameraView{position:relative;height:140px;display:flex;align-items:center;justify-content:space-evenly;overflow:hidden;background:#204b73}
+.cameraGrid{position:absolute;inset:0;background-image:linear-gradient(#82a6ca18 1px,transparent 1px),linear-gradient(90deg,#82a6ca18 1px,transparent 1px);background-size:24px 24px}
+.workstation{position:relative;width:24%;height:70px;display:flex;align-items:center;justify-content:center;border:1px solid #8bd6ed;border-radius:5px;background:#1c4268aa}
+.workstation:before,.workstation:after{content:"";position:absolute;width:8px;height:8px;border-color:#b6eaff;border-style:solid}.workstation:before{top:-2px;left:-2px;border-width:2px 0 0 2px}.workstation:after{bottom:-2px;right:-2px;border-width:0 2px 2px 0}
+.workstation svg{width:23px;height:23px;color:#d8eeff}.workstation span{position:absolute;bottom:-13px;width:85%;height:5px;border-radius:4px;background:#789ab6}
+.cameraScan{position:absolute;left:0;right:0;top:15%;height:1px;background:#7be2f4;box-shadow:0 0 10px #7be2f4;opacity:.8}
+.monitorFooter{padding:9px 13px;color:#c2d8ed}.monitorFooter span:last-child{color:#72dcef}
+.productivityMetrics{display:grid;gap:12px}.metricCard{min-width:0;min-height:85px;padding:12px;border:1px solid #7fa2c4;border-radius:10px;background:#20476c;box-shadow:0 6px 0 #0a213b;color:#e3f0fc;display:grid;grid-template-columns:17px 1fr;gap:6px;align-items:center;font:600 10px system-ui,sans-serif}.metricCard svg{width:16px;height:16px;color:#8adcf1}.metricBars,.metricLines{grid-column:1/-1;height:28px}.metricBars{display:flex;gap:5px;align-items:end;border-bottom:1px solid #799bbd}.metricBars i{flex:1;background:#79b9ed;height:35%;border-radius:2px 2px 0 0}.metricBars i:nth-child(2){height:65%}.metricBars i:nth-child(3){height:48%}.metricBars i:nth-child(4){height:80%}.metricBars i:nth-child(5){height:65%;background:#76d9ee}.metricLines{display:grid;align-content:center;gap:5px}.metricLines i{height:3px;border-radius:3px;background:#8eb2d3}.metricLines i:nth-child(2){width:75%}.metricLines i:nth-child(3){width:50%}
+.frame[data-visible=true] .cameraScan{animation:productivityScan 3s ease-in-out 2 alternate}.frame[data-visible=true] .metricBars i{transform-origin:bottom;animation:bars .8s ease-out both}
+@keyframes productivityScan{from{transform:translateY(0)}to{transform:translateY(96px)}}
+@media(max-width:600px){.productivityScene{gap:9px;grid-template-columns:minmax(0,1fr) minmax(78px,.38fr)}.cameraView{height:112px}.workstation{height:55px}.metricCard{min-height:72px;padding:8px;font-size:9px}.productivityMetrics{gap:9px}}
+@media(prefers-reduced-motion:reduce){.frame[data-visible=true] .cameraScan,.frame[data-visible=true] .metricBars i{animation:none}}
+
+/* A camera observes items on a conveyor; adjacent cards explain the measurements. */
+.productivityScene{grid-template-columns:minmax(0,1fr) minmax(120px,.48fr)}
+.cameraView{height:155px;display:block}
+.overheadCamera{position:absolute;z-index:3;top:10px;left:50%;transform:translateX(-50%);width:32px;height:28px;border:1px solid #a2d7f2;border-radius:7px;background:#123858;display:grid;place-items:center;color:#e4f6ff}
+.overheadCamera svg{width:18px;height:18px}
+.cameraBeam{position:absolute;top:32px;left:24%;width:52%;height:100px;clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);background:linear-gradient(#67d8ed35,#67d8ed08);border-bottom:1px solid #79dced70}
+.conveyor{position:absolute;left:7%;right:7%;bottom:25px;height:23px;border:1px solid #82a5c6;border-radius:5px;background:#123658;display:flex;justify-content:space-around;align-items:center}
+.conveyor i{width:10px;height:10px;border:1px solid #729abe;border-radius:50%}
+.packageTrack{position:absolute;left:12%;right:12%;bottom:46px;display:flex;align-items:end;justify-content:space-between}
+.packageTrack>span{width:30px;height:30px;border-radius:4px;background:#527aa0;display:grid;place-items:center;color:#e4f3ff}
+.packageTrack svg{width:21px;height:21px}
+.packageTrack .detectedPackage{position:relative;background:#2b7294;color:#d8fbff}
+.detectedPackage:after{content:"";position:absolute;inset:-7px;border:1px solid #73e4f4;border-radius:3px;box-shadow:0 0 10px #72dff733}
+.productivityMetrics .metricCard{grid-template-columns:20px 1fr;gap:5px 7px;min-height:99px}
+.productivityMetrics .metricCard span{font-size:10px;line-height:1.25}
+.productivityMetrics .metricCard strong{grid-column:1/-1;color:#fff;font:700 23px/1 system-ui,sans-serif;letter-spacing:-.03em}
+.productivityMetrics .metricCard small{grid-column:1/-1;color:#c2d8ed;font:9px/1.2 system-ui,sans-serif}
+@media(max-width:600px){.productivityScene{grid-template-columns:minmax(0,1fr) minmax(90px,.5fr)}.cameraView{height:130px}.productivityMetrics .metricCard{min-height:87px}.productivityMetrics .metricCard span{font-size:9px}.productivityMetrics .metricCard strong{font-size:19px}}
+
+/* A surveillance monitor and protected entrance form one coherent scene. */
+.securitySceneNew{position:relative;width:min(100%,330px);min-height:200px;display:flex;align-items:center;justify-content:center;gap:18px;perspective:700px}
+.securityDashboard{position:relative;width:60%;max-width:195px;border:1px solid #91b5dc;border-radius:10px;background:#173b60;box-shadow:6px 8px 0 #09203b,0 18px 25px #061a2e55;transform:rotateY(5deg);overflow:hidden}
+.securityDashboardBar{height:29px;padding:0 10px;background:#173454;border-bottom:1px solid #6486a9;display:flex;justify-content:space-between;align-items:center;color:#e3effb;font:600 9px system-ui,sans-serif}
+.securityDashboardBar span{display:flex;align-items:center;gap:6px}.securityDashboardBar svg{width:13px;height:13px}.securityDashboardBar>i{width:6px;height:6px;border-radius:50%;background:#78dbeb}
+.securityFeeds{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:8px}
+.securityFeeds>div{height:54px;position:relative;overflow:hidden;border:1px solid #6d92b8;border-radius:4px;background:linear-gradient(145deg,#29587e 0 55%,#183c5e 55%);color:#cde8fa}
+.securityFeeds>div:after{content:"";position:absolute;left:12%;right:12%;bottom:7px;height:1px;background:#83a8cb;box-shadow:0 -7px 0 #83a8cb50}
+.securityFeeds svg{position:absolute;top:5px;left:5px;width:12px;height:12px}.securityFeeds span{position:absolute;bottom:9px;left:46%;width:9px;height:16px;border:1px solid #87d9ed;border-radius:5px 5px 2px 2px}.securityFeeds i{position:absolute;top:6px;right:6px;width:5px;height:5px;background:#82dce9;border-radius:50%}
+.securityDashboardBase{height:7px;background:#102f4e}
+.securityAccess{display:flex;flex-direction:column;align-items:center;gap:12px;z-index:1}
+.securityDoor{width:70px;height:112px;padding:7px 8px 0;border:1px solid #98b9d9;border-radius:9px 9px 3px 3px;background:#325d83;box-shadow:5px 7px 0 #0a203a,0 14px 22px #061a2e55;position:relative}
+.securityDoorPanel{height:100%;border:1px solid #779dc2;border-bottom:0;border-radius:4px 4px 0 0;background:#20476b;display:grid;place-items:center;color:#c2e5f8}.securityDoorPanel svg{width:30px;height:30px}.securityDoor>i{position:absolute;right:14px;top:57%;width:4px;height:4px;border-radius:50%;background:#83e1f1}
+.securityAccessLabel{display:flex;align-items:center;gap:6px;color:#dfedf9;font:600 10px system-ui,sans-serif}.securityAccessLabel svg{width:15px;height:15px;color:#87ddf0}
+.frame[data-visible=true] .securityFeeds i{animation:securityPulse 2.5s ease-in-out 2}
+@keyframes securityPulse{50%{opacity:.4}}
+@media(max-width:600px){.securitySceneNew{min-height:190px;gap:15px}}
+@media(prefers-reduced-motion:reduce){.frame[data-visible=true] .securityFeeds i{animation:none}}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stage {
+      animation: graphicScrollDrift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@keyframes graphicScrollDrift {
+  from { transform: perspective(850px) translate3d(0, 38px, -35px) rotateX(9deg) rotateY(-9deg); }
+  to { transform: perspective(850px) translate3d(0, -38px, 20px) rotateX(-7deg) rotateY(9deg); }
+}

@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, BrainCircuit, Building2, Code2, Headset, Network, PanelsTopLeft, Pause, Play, ShieldCheck } from "lucide-react";
 import styles from "@/styles/infrastructure-hero.module.css";
 
 const capabilities = [
@@ -17,6 +17,19 @@ const capabilities = [
 
 export function InfrastructureHero() {
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const graphicRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const element = graphicRef.current;
+    if (!element) return;
+    let inView = false;
+    const update = () => setVisible(inView && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; update(); }, { threshold: 0.1 });
+    observer.observe(element);
+    document.addEventListener("visibilitychange", update);
+    return () => { observer.disconnect(); document.removeEventListener("visibilitychange", update); };
+  }, []);
   const item = capabilities[active];
   return (
     <section className={styles.hero} aria-labelledby="home-heading">
@@ -33,16 +46,19 @@ export function InfrastructureHero() {
             <span>SOFTWARE</span><span>INTELIGENCIA</span><span>INFRAESTRUCTURA</span>
           </div>
         </div>
-        <div className={styles.architecture}>
-          <div className={styles.caption}><span>CAPAS CONECTADAS</span><span>DATA / LINK / SYSTEM</span></div>
-          <div className={styles.stack} data-active={item.layer} aria-label="Diagrama conceptual de capas tecnológicas">
-            <div className={`${styles.slab} ${styles.top}`}><span>01 / APLICACIONES</span><b>SOFTWARE</b><small>PROCESOS · PERSONAS</small></div>
-            <div className={styles.connection} />
-            <div className={`${styles.slab} ${styles.middle}`}><span>02 / INTELIGENCIA</span><b>IA + AUTOMATIZACIÓN</b><small>DATOS · FLUJOS</small></div>
-            <div className={styles.connection} />
-            <div className={`${styles.slab} ${styles.bottom}`}><span>03 / BASE</span><b>INFRAESTRUCTURA</b><small>REDES · SEGURIDAD · SOPORTE</small></div>
+        <div ref={graphicRef} className={styles.architecture} data-playing={visible && !paused}>
+          <div className={styles.caption}><span>EMPRESA CONECTADA</span><button type="button" className={styles.motionToggle} onClick={() => setPaused(!paused)} aria-pressed={paused}>{paused ? <Play size={14} aria-hidden="true"/> : <Pause size={14} aria-hidden="true"/>}{paused ? "Activar movimiento" : "Pausar movimiento"}</button></div>
+          <div className={styles.orbit} aria-label="Ecosistema conceptual que conecta una empresa con software, inteligencia artificial, redes, seguridad, soporte y la plataforma SaaS">
+            <svg className={styles.orbitLines} viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="300" cy="200" rx="230" ry="132"/><path d="M300 200 L300 68 M300 200 L500 134 M300 200 L500 266 M300 200 L300 332 M300 200 L100 266 M300 200 L100 134"/><path className={styles.signal} d="M300 200 L300 68 M300 200 L500 134 M300 200 L500 266 M300 200 L300 332 M300 200 L100 266 M300 200 L100 134"/></svg>
+            <div className={styles.orbitHub} aria-hidden="true"><div className={styles.hubTop}><Building2/><strong>TU EMPRESA</strong><small>PERSONAS · OPERACIÓN</small></div><div className={styles.hubFace}/></div>
+            <div className={`${styles.orbitNode} ${styles.orbitOne} ${active === 0 ? styles.orbitActive : ""}`}><Code2 aria-hidden="true"/><span>Software</span></div>
+            <div className={`${styles.orbitNode} ${styles.orbitTwo} ${active === 1 || active === 2 ? styles.orbitActive : ""}`}><BrainCircuit aria-hidden="true"/><span>IA y automatización</span></div>
+            <div className={`${styles.orbitNode} ${styles.orbitThree} ${active === 3 || active === 4 ? styles.orbitActive : ""}`}><Network aria-hidden="true"/><span>Redes e infraestructura</span></div>
+            <div className={`${styles.orbitNode} ${styles.orbitFour} ${active === 5 ? styles.orbitActive : ""}`}><ShieldCheck aria-hidden="true"/><span>Seguridad</span></div>
+            <div className={`${styles.orbitNode} ${styles.orbitFive} ${active === 6 ? styles.orbitActive : ""}`}><Headset aria-hidden="true"/><span>Soporte IT</span></div>
+            <Link className={`${styles.orbitNode} ${styles.orbitSix}`} href="/plataforma/"><PanelsTopLeft aria-hidden="true"/><span>Plataforma SaaS</span></Link>
           </div>
-          <div className={styles.caption}><span>DIAGRAMA CONCEPTUAL</span><span>↗ DATA LINK TECH CORP</span></div>
+          <div className={styles.caption}><span>SERVICIOS + SOFTWARE EMPRESARIAL</span><span>DIAGRAMA CONCEPTUAL</span></div>
         </div>
         <div className={styles.explore}>
           <div><p className={styles.label}>EXPLORA UNA CAPACIDAD</p><div className={styles.controls} role="group" aria-label="Explorar capacidades tecnológicas">
