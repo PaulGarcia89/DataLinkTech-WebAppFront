@@ -21,7 +21,7 @@ export const metadata = pageMetadata(
 const SHIFTS: [string, string][] = [
   [
     "Mensajes sin responder fuera de hora",
-    "Respuesta inmediata a consultas y reservas",
+    "Atención automatizada de consultas y reservas",
   ],
   [
     "Wi-Fi que se cae en hora pico",

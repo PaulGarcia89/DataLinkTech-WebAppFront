@@ -513,3 +513,8 @@
 }
 
 .validationNotice { margin: 0; padding: 20px var(--gutter); background: #e7edf5; color: #27394d; text-align: center; font-size: 14px; line-height: 1.5; }
+.enabledList{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:28px 0;padding:0;list-style:none}
+.enabledList li{padding:16px;border:1px solid #c8d6e4;border-radius:8px;background:#fff;color:#102a48;font-size:15px;font-weight:650;line-height:1.4}
+.enabledList li{display:flex;flex-direction:column;gap:10px}
+.enabledList a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#174bc9;font-size:14px}
+.enabledList a:focus-visible{outline:3px solid #2458e5;outline-offset:3px}

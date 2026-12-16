@@ -44,7 +44,7 @@ export const services = [
     shifts: [
       [
         "Consultas repetidas una por una",
-        "Respuestas inmediatas y consistentes",
+        "Respuestas automatizadas según el flujo acordado",
       ],
       ["Datos copiados entre sistemas", "Información sincronizada"],
       ["Seguimiento dependiente de la memoria", "Procesos que no se olvidan"],

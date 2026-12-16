@@ -1,6 +1,5 @@
 import {
   ArrowUpRight,
-  Clock3,
   MapPin,
   Mail,
   MessageCircle,
@@ -89,8 +88,7 @@ export default function Contact() {
           <p className="eyebrow">CERCA DE TU NEGOCIO</p>
           <h2 id="google-profile-title">DataLink también en Google.</h2>
           <p>
-            Consulta nuestra ficha, fotografías de instalaciones y experiencias
-            compartidas por clientes.
+            Consulta nuestra ficha de DataLink en Google.
           </p>
           <a
             className="btn btn-signal"
@@ -108,10 +106,6 @@ export default function Contact() {
               Atención remota y visitas a las instalaciones del cliente en
               Florida. Sin local de atención al público.
             </span>
-          </p>
-          <p>
-            <Clock3 size={20} aria-hidden="true" />
-            <span>Todos los días, de 8 AM a 10 PM (hora de Miami).</span>
           </p>
           <div className="google-profile-review">
             <h3>¿Ya trabajaste con nosotros?</h3>

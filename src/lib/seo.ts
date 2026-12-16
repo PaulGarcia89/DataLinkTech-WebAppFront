@@ -71,7 +71,7 @@ export const organizationSchema = {
   description: siteDescription,
   areaServed: ["Florida"],
   sameAs: [businessProfile.url],
-  slogan: "Tecnología que impulsa tu negocio",
+  slogan: "Ideas conectadas a tu crecimiento",
   contactPoint: {
     "@type": "ContactPoint",
     telephone: contact.tel,

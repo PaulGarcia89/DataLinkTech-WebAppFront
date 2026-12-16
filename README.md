@@ -49,7 +49,7 @@ Cada sección declara un plano (`plane-deep`, `plane-navy`, `plane-paper`, `plan
 - Correo: `datalinkprotech@gmail.com`.
 - Teléfono y WhatsApp: `+1 (786) 402-2741`.
 
-El formulario prepara un correo mediante `mailto:` y requiere una aplicación de correo configurada. El visitante lo revisa y lo envía desde allí. No existe un backend de envío ni almacenamiento de consultas. Los enlaces a WhatsApp y teléfono ofrecen alternativas directas. Se puede reemplazar el receptor con `NEXT_PUBLIC_CONTACT_EMAIL` al compilar.
+El formulario envía solicitudes al formulario Formspree configurado y muestra confirmación únicamente cuando el proveedor las acepta. No existe un backend propio ni almacenamiento de consultas en el sitio. La notificación al buzón debe comprobarse por separado en Formspree y en el correo receptor. WhatsApp, teléfono y el correo directo son alternativas.
 
 Los textos son una propuesta y deben revisarse antes de publicar. No se incluyen cifras comerciales, plazos ni testimonios inventados. La configuración incluye títulos por página, datos estructurados, sitemap, robots, página 404, navegación móvil y respeto a la preferencia de movimiento reducido.
 

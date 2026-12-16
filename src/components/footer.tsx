@@ -13,7 +13,8 @@ import {
   ListChecks,
 } from "lucide-react";
 import { BrandLogo } from "./brand-logo";
-import { brand, contact, sectors, services } from "@/lib/content";
+import { brand, contact, sectors } from "@/lib/content";
+import { commercialServices } from "@/lib/commercial-services";
 
 import { businessProfile } from "@/i18n/business-profile";
 
@@ -111,16 +112,11 @@ export function Footer() {
           </div>
 
           <div>
-            <h3>Soluciones</h3>
+            <h3>Servicios tecnológicos</h3>
             <div className="footer-col">
-              <Link href="/plataforma/">Plataforma</Link>
-              <Link href="/diseno-web/">Diseño web</Link>
-              <Link href="/medicion-de-productividad/">
-                Productividad con IA
-              </Link>
-              {services.map((s) => (
-                <Link key={s.slug} href={`/${s.slug}/`}>
-                  {s.name}
+              {commercialServices.map((s) => (
+                <Link key={s.href} href={s.href}>
+                  {s.title}
                 </Link>
               ))}
             </div>
@@ -130,6 +126,7 @@ export function Footer() {
             <h3>DataLink</h3>
             <div className="footer-col">
               <Link href="/soluciones/">Soluciones</Link>
+              <Link href="/plataforma/">Software empresarial</Link>
               <Link href="/industrias/">Industrias</Link>
               {sectors
                 .filter(

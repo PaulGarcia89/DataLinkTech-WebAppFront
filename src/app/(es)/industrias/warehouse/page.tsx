@@ -37,7 +37,7 @@ export default function Warehouse() {
             estación.
           </p>
           <div className="btn-row">
-            <Link className="btn btn-primary" href="/contacto/">
+            <Link className="btn btn-primary" href={{pathname:"/contacto/",query:{industry:"warehouse",service:"orientacion"}}}>
               Conversemos sobre tu almacén <ArrowRight size={18} />
             </Link>
           </div>

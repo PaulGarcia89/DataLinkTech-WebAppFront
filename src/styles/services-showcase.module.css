@@ -107,3 +107,5 @@
   from{transform:perspective(700px) translate3d(0,20px,-20px) rotateY(-7deg)}
   to{transform:perspective(700px) translate3d(0,-20px,10px) rotateY(7deg)}
 }
+.showcase{padding-top:clamp(56px,6vw,88px);padding-bottom:clamp(56px,6vw,88px)}
+.moreHeading{padding-top:clamp(64px,7vw,90px)}

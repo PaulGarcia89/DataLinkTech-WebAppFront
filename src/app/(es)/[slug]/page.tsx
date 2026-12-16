@@ -4,8 +4,9 @@ import { landingPages, type LandingKey } from "@/lib/service-landing";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowRight, AlertCircle, DollarSign } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { method, services, siteUrl } from "@/lib/content";
+import { commercialServices } from "@/lib/commercial-services";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { Reveal, RevealGroup } from "@/components/reveal";
 import { SectionHead } from "@/components/home/sections";
@@ -177,105 +178,6 @@ export default async function ServicePage({
         </Reveal>
       )}
 
-      {/* --- Inversión típica --- */}
-      {service.pricing && (
-        <Reveal variant="fade-up">
-          <section className="plane plane-paper plane-grid">
-            <span className="plane-index">INVERSIÓN TÍPICA</span>
-            <div className="container">
-              <Reveal variant="fade-left" delay={100}>
-                <SectionHead
-                  eyebrow="INVERSIÓN TÍPICA"
-                  title={
-                    <>
-                      Costos claros.
-                      <br />
-                      <em>Sin sorpresas.</em>
-                    </>
-                  }
-                  lead={service.pricing.note}
-                />
-              </Reveal>
-              <RevealGroup variant="scale-up" staggerDelay={100} as="div" className="pricing-grid">
-                <Reveal variant="scale-up">
-                  <div className="pricing-card">
-                    <DollarSign className="pricing-icon" size={28} aria-hidden="true" />
-                    <h3>Setup inicial</h3>
-                    <p className="pricing-value">{service.pricing.setup}</p>
-                    <p className="pricing-label">Configuración y puesta en marcha</p>
-                  </div>
-                </Reveal>
-                <Reveal variant="scale-up" delay={100}>
-                  <div className="pricing-card">
-                    <DollarSign className="pricing-icon" size={28} aria-hidden="true" />
-                    <h3>Mensual</h3>
-                    <p className="pricing-value">{service.pricing.monthly}</p>
-                    <p className="pricing-label">Soporte, mantenimiento y evoluciones</p>
-                  </div>
-                </Reveal>
-              </RevealGroup>
-            </div>
-          </section>
-        </Reveal>
-      )}
-
-      {/* --- No es para ti si --- */}
-      {service.notForYou && service.notForYou.length > 0 && (
-        <Reveal variant="fade-up">
-          <section className="plane plane-deep plane-grid">
-            <span className="plane-index">NO ES PARA TI SI</span>
-            <div className="container-narrow">
-              <Reveal variant="fade-left" delay={100}>
-                <SectionHead
-                  eyebrow="NO ES PARA TI SI"
-                  title={
-                    <>
-                      Honestidad ante todo.
-                      <br />
-                      <em>AHORRAMOS TIEMPO A AMBOS.</em>
-                    </>
-                  }
-                />
-              </Reveal>
-              <RevealGroup variant="fade-up" staggerDelay={80} as="ul" className="not-for-you">
-                {service.notForYou.map((item, i) => (
-                  <Reveal key={i} variant="fade-up" as="li">
-                      <AlertCircle size={20} aria-hidden="true" />
-                      {item}
-                  </Reveal>
-                ))}
-              </RevealGroup>
-            </div>
-          </section>
-        </Reveal>
-      )}
-
-      {/* --- Testimonio --- */}
-      {service.testimonial && (
-        <Reveal variant="fade-up">
-          <section className="plane plane-white plane-grid">
-            <span className="plane-index">CASO REAL</span>
-            <div className="container-narrow">
-              <Reveal variant="fade-left" delay={100}>
-                <SectionHead
-                  eyebrow="CASO REAL"
-                  title="Resultados que hablan por sí solos."
-                />
-              </Reveal>
-              <Reveal variant="scale-up" delay={200} className="testimonial-card">
-                <blockquote>
-                  <p>&ldquo;{service.testimonial.quote}&rdquo;</p>
-                  <footer>
-                    <cite>{service.testimonial.author}</cite>
-                    <span className="testimonial-metric">{service.testimonial.metric}</span>
-                  </footer>
-                </blockquote>
-              </Reveal>
-            </div>
-          </section>
-        </Reveal>
-      )}
-
       {/* --- Cómo empezamos --- */}
       <Reveal variant="fade-up">
         <section className="plane plane-white plane-grid">
@@ -314,18 +216,17 @@ export default async function ServicePage({
           <div className="container">
             <Reveal variant="fade-left" delay={100}>
               <p className="eyebrow" style={{ marginBottom: "var(--s-6)" }}>
-                LAS SEIS SOLUCIONES
+                TODOS LOS SERVICIOS
               </p>
             </Reveal>
             <RevealGroup variant="fade-up" staggerDelay={80} as="nav" className="svc-nav" aria-label="Otras soluciones">
-              {services.map((s) => (
-                <Reveal key={s.slug} variant="fade-up">
+              {commercialServices.map((s) => (
+                <Reveal key={s.href} variant="fade-up">
                   <Link
-                    href={`/${s.slug}/`}
-                    aria-current={s.slug === slug ? "page" : undefined}
+                    href={s.href}
+                    aria-current={s.href.endsWith(`/${slug}/`) ? "page" : undefined}
                   >
-                    <span className="mono">{s.index}</span>
-                    <b>{s.name}</b>
+                    <b>{s.title}</b>
                   </Link>
                 </Reveal>
               ))}

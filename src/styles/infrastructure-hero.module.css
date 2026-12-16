@@ -42,3 +42,9 @@
 .orbitHub .hubTop{background:#315b94}
 .orbitLines{stroke:#9cb9d4}.orbitLines ellipse{stroke:#6d93b7}
 @media(max-width:360px){.orbitNode{font-size:8px}}
+.demoLink{color:#d5e6ff;text-decoration:underline;text-underline-offset:4px}
+.hero h1{font-size:clamp(38px,3.8vw,58px);line-height:1.08;margin-top:30px;letter-spacing:-.045em}
+.lead{font-size:clamp(17px,1.2vw,19px)}
+.actions a{font-size:14px}
+.paths a{font-size:14px;line-height:1.4}
+@media(max-width:700px){.hero h1{font-size:clamp(36px,9vw,48px)}.actions a{font-size:14px}}

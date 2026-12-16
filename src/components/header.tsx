@@ -1,129 +1,49 @@
 "use client";
-import { BookingLink } from "./booking-link";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, useState, useEffect } from "react";
-import { Menu, X, ChevronRight } from "lucide-react";
+import { useRef, useState } from "react";
+import { Menu, X, ChevronDown, Phone, MessageCircle } from "lucide-react";
 import { LanguageSwitch } from "@/i18n/language-switch";
 import { BrandLogo } from "./brand-logo";
-import { navigation, services } from "@/lib/content";
+import { contact } from "@/lib/content";
+import { commercialServices } from "@/lib/commercial-services";
+
+const pages = [
+  { href: "/plataforma/", label: "Software empresarial" },
+  { href: "/industrias/", label: "Industrias" },
+  { href: "/nosotros/", label: "Nosotros" },
+  { href: "/contacto/", label: "Contacto" },
+] as const;
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  const toggle = useRef<HTMLButtonElement>(null);
-  const mobileNav = useRef<HTMLElement>(null);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const servicesButton = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
-
-  const mainPages = [{ href: "/", label: "Inicio" }, ...navigation];
-
-  // Focus management for mobile nav
-  useEffect(() => {
-    if (open && mobileNav.current) {
-      const firstFocusable = mobileNav.current.querySelector<HTMLElement>(
-        'a[href], button, [tabindex]:not([tabindex="-1"])'
-      );
-      firstFocusable?.focus();
-    } else if (!open) {
-      toggle.current?.focus();
-    }
-  }, [open]);
-
-  return (
-    <header
-      className="site-header"
-      onKeyDown={(event) => {
-        if (event.key === "Escape" && open) {
-          setOpen(false);
-          toggle.current?.focus();
-        }
-      }}
-    >
-      <div className="container header-inner">
-        <BrandLogo priority />
-
-        <nav className="nav-desktop" aria-label="Navegación principal">
-          {navigation.map((item) => (
-            <Link
-              key={item.href}
-              className="nav-link"
-              href={item.href}
-              aria-current={
-                pathname.replace(/\/$/, "") === item.href.replace(/\/$/, "")
-                  ? "page"
-                  : undefined
-              }
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
-        <BookingLink className="btn btn-signal btn-sm header-cta" />
-
-        <LanguageSwitch locale="es" />
-
-        <button
-          ref={toggle}
-          className="menu-btn"
-          type="button"
-          aria-expanded={open}
-          aria-controls="nav-mobile"
-          aria-label={open ? "Cerrar menú" : "Abrir menú"}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X size={20} /> : <Menu size={20} />}
-        </button>
-      </div>
-
-      <nav
-        ref={mobileNav}
-        id="nav-mobile"
-        className="nav-mobile"
-        data-open={open ? "true" : "false"}
-        aria-label="Navegación móvil"
-        hidden={!open}
-      >
-        <div className="nav-mobile-section">
-          <h3 className="nav-mobile-section-title">Páginas principales</h3>
-          {mainPages.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="nav-mobile-link"
-              aria-current={
-                pathname.replace(/\/$/, "") === item.href.replace(/\/$/, "")
-                  ? "page"
-                  : undefined
-              }
-              onClick={() => setOpen(false)}
-            >
-              {item.label}
-              <ChevronRight size={18} aria-hidden="true" />
-            </Link>
-          ))}
+  const close = () => { setOpen(false); setServicesOpen(false); };
+  return <header className="site-header" onKeyDown={event => { if (event.key === "Escape") { if (servicesOpen) servicesButton.current?.focus(); else if (open) menuButton.current?.focus(); setOpen(false); setServicesOpen(false); } }}>
+    <div className="container header-inner">
+      <BrandLogo priority />
+      <nav className="nav-desktop" aria-label="Navegación principal">
+        <div className="service-menu" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setServicesOpen(false); }}>
+          <button ref={servicesButton} className="nav-link service-menu-toggle" type="button" aria-expanded={servicesOpen} aria-controls="desktop-services" onClick={() => setServicesOpen(!servicesOpen)}>Servicios tecnológicos <ChevronDown size={16} aria-hidden="true" /></button>
+          <div id="desktop-services" className="service-menu-panel" hidden={!servicesOpen}>
+            <Link href="/soluciones/" className="service-menu-all" onClick={close}>Ver todos los servicios</Link>
+            {commercialServices.map(service => <Link key={service.href} href={service.href} onClick={close}>{service.title}</Link>)}
+          </div>
         </div>
-
-        <div className="nav-mobile-section">
-          <h3 className="nav-mobile-section-title">Servicios</h3>
-          {services.map((s) => (
-            <Link
-              key={s.slug}
-              href={`/${s.slug}/`}
-              className="nav-mobile-link"
-              onClick={() => setOpen(false)}
-            >
-              {s.name}
-              <ChevronRight size={18} aria-hidden="true" />
-            </Link>
-          ))}
-        </div>
-
-        <div className="nav-mobile-section nav-mobile-actions">
-          <BookingLink className="btn btn-signal" />
-          <LanguageSwitch locale="es" />
-        </div>
+        {pages.map(page => <Link key={page.href} className="nav-link" href={page.href} aria-current={pathname.replace(/\/$/, "") === page.href.replace(/\/$/, "") ? "page" : undefined} onClick={close}>{page.label}</Link>)}
       </nav>
-    </header>
-  );
+      <Link href="/contacto/" className="btn btn-signal btn-sm header-cta" onClick={close}>Solicitar cotización</Link>
+      <LanguageSwitch locale="es" />
+      <button ref={menuButton} className="menu-btn" type="button" aria-expanded={open} aria-controls="nav-mobile" aria-label={open ? "Cerrar menú" : "Abrir menú"} onClick={() => setOpen(!open)}>{open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}</button>
+    </div>
+    <nav id="nav-mobile" className="nav-mobile" aria-label="Navegación móvil" data-open={open ? "true" : "false"} hidden={!open}>
+      {pages.map(page => <Link className="nav-mobile-link" key={page.href} href={page.href} onClick={close}>{page.label}</Link>)}
+      <div className="mobile-contact-actions"><a href={`tel:${contact.tel}`}><Phone size={18} aria-hidden="true" /> Llamar</a><a href={contact.whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} aria-hidden="true" /> WhatsApp</a></div>
+      <details className="mobile-service-menu" open><summary>Servicios tecnológicos <ChevronDown size={18} aria-hidden="true" /></summary><Link href="/soluciones/" onClick={close}>Ver todos los servicios</Link>{commercialServices.map(service => <Link key={service.href} href={service.href} onClick={close}>{service.title}</Link>)}</details>
+    </nav>
+  </header>;
 }

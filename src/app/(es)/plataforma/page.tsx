@@ -10,12 +10,13 @@ import {
   Package,
   Building2,
 } from "lucide-react";
-import { BookingLink } from "@/components/booking-link";
 import { PlatformProductIntro } from "@/components/platform-product-intro";
 import { CTA } from "@/components/footer";
 import { PlatformExplorer } from "@/components/platform-explorer";
+import { PlatformConfigurator } from "@/components/platform-configurator";
 import { StructuredData } from "@/components/structured-data";
 import { platformModules } from "@/lib/platform-modules";
+import { enabledPlatformModules } from "@/lib/platform-enabled";
 import { pageMetadata, breadcrumbSchema } from "@/lib/seo";
 import styles from "@/styles/platform.module.css";
 
@@ -42,7 +43,14 @@ export default function PlatformPage() {
         data={breadcrumbSchema([{ name: "Plataforma", path: "/plataforma/" }])}
       />
       <PlatformProductIntro />
-      <p className={styles.validationNotice}>Las áreas y funciones descritas son propuestas sujetas a validación; su disponibilidad y alcance se confirman durante la consulta.</p>
+      <section className={`container ${styles.catalog}`} aria-labelledby="enabled-modules-title">
+        <p className={styles.kicker}>MÓDULOS DE LA PLATAFORMA</p>
+        <h2 id="enabled-modules-title">Una plataforma para distintas áreas de tu negocio.</h2>
+        <p className={styles.intro}>Estos módulos están habilitados en la configuración actual de DataLink Tech Corp. Las opciones para tu empresa dependen de la configuración y los permisos acordados.</p>
+        <ul className={styles.enabledList}>{enabledPlatformModules.map((name, index) => <li key={name}><span>{name}</span><Link href={{pathname:"/contacto/",query:{service:"demo-saas",modules:String(index)}}}>Solicitar demostración <ArrowUpRight size={16} aria-hidden="true" /></Link></li>)}</ul>
+        <p className={styles.intro}>Personas y Administración son secciones base cuyo acceso puede depender de los permisos y del contexto administrativo.</p>
+      </section>
+      <p className={styles.validationNotice}>Las vistas siguientes son ejemplos ilustrativos; las funciones específicas y el alcance para tu empresa se confirman durante la demostración.</p>
       <PlatformExplorer />
       <section
         className={`container ${styles.catalog}`}
@@ -50,7 +58,7 @@ export default function PlatformPage() {
         aria-labelledby="catalog-title"
       >
         <p className={styles.kicker}>ELIGE TU PUNTO DE PARTIDA</p>
-        <h2 id="catalog-title">Ocho módulos. Distintas necesidades.</h2>
+        <h2 id="catalog-title">Explora las áreas de la plataforma.</h2>
         <p className={styles.intro}>
           Revisamos contigo el alcance, los permisos y las integraciones antes
           de definir la implementación.
@@ -72,12 +80,13 @@ export default function PlatformPage() {
                   ))}
                 </ul>
                 <p className={styles.note}>{item.note}</p>
-                <BookingLink className={styles.cardLink} />
+                <a href="#propuesta" className={styles.cardLink}>Solicitar demostración <ArrowUpRight size={17} aria-hidden="true" /></a>
               </article>
             );
           })}
         </div>
       </section>
+      <PlatformConfigurator />
       <section className={styles.implementation} id="como-funciona">
         <div className="container">
           <p className={styles.kicker}>IMPLEMENTACIÓN CON CONTEXTO</p>
@@ -120,6 +129,14 @@ export default function PlatformPage() {
                 integraciones. La disponibilidad y el alcance final se confirman
                 en la propuesta.
               </p>
+            </details>
+            <details>
+              <summary>¿Cómo solicito una demostración del software?</summary>
+              <p>Selecciona tus áreas de interés y completa el formulario de contacto. Así podremos preparar una conversación centrada en el producto y tus necesidades.</p>
+            </details>
+            <details>
+              <summary>¿Cómo se contrata y qué soporte incluye?</summary>
+              <p>La propuesta detallará las condiciones comerciales, la implementación y el soporte aplicables a tu empresa.</p>
             </details>
           </div>
           <Link className="link-arrow" href="/contacto/">

@@ -1,95 +1,33 @@
 import Link from "next/link";
+import { EngagementOptions } from "@/components/engagement-options";
 import { ArrowUpRight } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
-import {
-  ChainSection,
-  MethodSection,
-  PillarsSection,
-  ServicesGrid,
-} from "@/components/home/sections";
-import { CTA } from "@/components/footer";
-import { TestimonialsStrip } from "@/components/testimonials";
-import { LeadMagnet } from "@/components/client/lead-magnet";
+import { commercialServices } from "@/lib/commercial-services";
+import styles from "@/styles/commercial-services.module.css";
 
 export const metadata = pageMetadata(
-  "Soluciones tecnológicas conectadas en Miami",
-  "IA y automatización, marketing digital, software a medida, redes, seguridad y soporte IT para empresas de Florida.",
+  "Servicios tecnológicos para empresas",
+  "Software, automatización, Internet, cámaras, diseño web, soporte IT, marketing y productividad con IA para empresas.",
   "/soluciones/",
 );
 
 export default function Solutions() {
-  return (
-    <>
-      <section className="page-hero">
-        <div className="container">
-          <p className="eyebrow">SOLUCIONES / DATALINK TECH CORP</p>
-          <h1 style={{ marginTop: "var(--s-5)" }}>
-            Seis soluciones.
-            <br />
-            Una sola <em>visión.</em>
-          </h1>
-          <p className="lead">
-            Empieza por el reto que tienes hoy. Conectamos las capacidades
-            necesarias para resolverlo y dejamos la base lista para lo que venga
-            después.
-          </p>
-          <div className="btn-row" style={{ marginTop: "var(--s-6)" }}>
-            <Link className="btn btn-primary" href="/contacto/">
-              Solicita tu evaluación
-              <ArrowUpRight size={18} />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section
-        className="container productivity-feature"
-        aria-labelledby="productivity-feature-title"
-      >
-        <div>
-          <p className="eyebrow">CÁMARAS + INTELIGENCIA ARTIFICIAL</p>
-          <h2 id="productivity-feature-title">Productividad con IA</h2>
-          <p>
-            Conoce los conteos, tiempos y flujos que puedes analizar en
-            cafeterías, restaurantes, almacenes y líneas de producción.
-          </p>
-          <Link className="btn btn-primary" href="/medicion-de-productividad/">
-            Ver cómo funciona <ArrowUpRight size={18} />
-          </Link>
-        </div>
-        <div
-          className="productivity-feature-metrics"
-          aria-label="Indicadores del proceso"
-        >
-          <p>
-            <strong>01</strong> Conteo de unidades
-          </p>
-          <p>
-            <strong>02</strong> Tiempos de ciclo
-          </p>
-          <p>
-            <strong>03</strong> Flujo por zonas
-          </p>
-        </div>
-      </section>
-      <section className="container web-service-link">
-        <h2>Diseño web</h2>
-        <p>
-          Sitios web en español e inglés, adaptados al móvil y preparados para
-          recibir consultas. Diseño, contenido, SEO técnico y conexiones con tus
-          herramientas.
-        </p>
-        <Link className="btn btn-primary" href="/diseno-web/">
-          Diseño web <ArrowUpRight size={18} />
-        </Link>
-      </section>
-      <ServicesGrid />
-      <ChainSection />
-      <MethodSection />
-      <PillarsSection />
-      <TestimonialsStrip />
-      <LeadMagnet />
-      <CTA />
-    </>
-  );
+  return <>
+    <section className={styles.hero}><div className={styles.wrap}>
+      <p className={styles.eyebrow}>SERVICIOS TECNOLÓGICOS</p>
+      <h1>Encuentra la ayuda que tu empresa necesita.</h1>
+      <p>Elige un servicio para conocer cómo podemos ayudarte, o cuéntanos qué necesitas resolver.</p>
+      <Link href="/contacto/" className={styles.cta}>Solicitar cotización <ArrowUpRight size={18} aria-hidden="true" /></Link>
+    </div></section>
+    <EngagementOptions />
+    <section className={styles.section} aria-labelledby="services-title"><div className={styles.wrap}>
+      <h2 id="services-title">Nuestros servicios</h2>
+      <p>Desde soporte para tus equipos hasta software y seguridad para tu negocio.</p>
+      <div className={styles.list}>{commercialServices.map(service => <article key={service.href} className={styles.item}>
+        <div><h3><Link href={service.href}>{service.title}</Link></h3><p>{service.description}</p></div>
+        <Link className={styles.link} href={service.href} aria-label={`${"Conocer servicio"}: ${service.title}`}>Conocer servicio <ArrowUpRight size={18} aria-hidden="true" /></Link>
+      </article>)}</div>
+      <div className={styles.software}><div><h2>¿Buscas software empresarial?</h2><p>Explora la plataforma de gestión y solicita una demostración.</p></div><Link href="/plataforma/">Ver software empresarial <ArrowUpRight size={18} aria-hidden="true" /></Link></div>
+    </div></section>
+  </>;
 }

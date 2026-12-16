@@ -97,7 +97,7 @@ export function ServicesGrid() {
       <div className="container">
         <SectionHead
           split
-          eyebrow="LAS SEIS SOLUCIONES"
+          eyebrow="SERVICIOS TECNOLÓGICOS"
           title={
             <>
               Todo lo que tu negocio
