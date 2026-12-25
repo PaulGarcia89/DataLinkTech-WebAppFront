@@ -15,12 +15,12 @@ export function Hero() {
         <div className="container" style={{ paddingBlock: "var(--s-8)" }}>
           <p className="eyebrow">ENCUENTRA TU SOLUCIÓN</p>
           <h2 id="solutions-by-need">¿Qué necesita resolver tu negocio?</h2>
-          <div className="platform-preview-cards">
+          <div className="platform-preview-cards solutions-by-need-cards">
             <article className="platform-preview-card"><div><h3>Menos fallos en el local</h3><p>Redes, WiFi, cámaras y soporte para la operación diaria.</p><Link className="link-arrow" href="/industrias/restaurantes/">Soluciones para restaurantes</Link></div></article>
             <article className="platform-preview-card"><div><h3>Ahorrar tiempo en tareas repetitivas</h3><p>Automatización de consultas, reservas y procesos según tus necesidades.</p><Link className="link-arrow" href="/ia-y-automatizacion/">Conocer automatización</Link></div></article>
             <article className="platform-preview-card"><div><h3>Organizar procesos con software</h3><p>Explora la plataforma y solicita una demostración de su alcance.</p><Link className="link-arrow" href="/plataforma/">Explorar plataforma</Link></div></article>
+            <article className="platform-preview-card"><div><h3>Conectar equipos y espacios de trabajo</h3><p>Soporte, redes y herramientas para comercios y oficinas.</p><Link className="link-arrow" href="/industrias/">Explorar soluciones por industria</Link></div></article>
           </div>
-          <p><Link className="link-arrow" href="/industrias/">Ver soluciones para comercios y oficinas</Link></p>
         </div>
       </section>
       <section className="platform-preview" aria-labelledby="platform-preview-heading">

@@ -827,6 +827,12 @@ body:has(.operations-hero) .language-switch {
 .platform-preview-intro > p:not(.eyebrow) { max-width: 430px; color: #647386; line-height: 1.55; }
 .platform-preview-intro .link-arrow { margin-top: 26px; }
 .platform-preview-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.solutions-by-need-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2.2vw, 40px); align-items: stretch; margin-top: 24px; }
+.solutions-by-need-cards .platform-preview-card { display: flex; min-height: 228px; padding: 18px 0 16px 18px; }
+.solutions-by-need-cards .platform-preview-card > div { display: flex; flex: 1; flex-direction: column; align-items: flex-start; }
+.solutions-by-need-cards .platform-preview-card h3 { min-height: 2.45em; margin: 0; font-size: clamp(17px, 1.25vw, 22px); line-height: 1.22; }
+.solutions-by-need-cards .platform-preview-card p { flex: 1; margin: 12px 0 16px; font-size: clamp(15px, 1.05vw, 18px); line-height: 1.5; }
+.solutions-by-need-cards .platform-preview-card .link-arrow { border: 0; padding: 0; font-size: clamp(16px, 1.12vw, 19px); }
 .platform-preview-card { position: relative; min-width: 0; overflow: hidden; border-left: 1px solid #cbd3d8; padding: 0 0 8px 20px; transition: transform .45s var(--ease), border-color .3s ease, box-shadow .45s ease; }
 .platform-preview-card::after { content: ""; position: absolute; left: 20px; right: 0; bottom: 0; height: 2px; background: #0066ff; transform: scaleX(.28); transform-origin: left; transition: transform .45s var(--ease); }
 .platform-card-index { display: block; margin-bottom: 10px; color: #0066ff; font-family: var(--font-mono); font-size: 11px; letter-spacing: .18em; }
@@ -850,6 +856,7 @@ body:has(.operations-hero) .language-switch {
   .operations-hero-art { min-height: 390px; }
   .operations-art-image-main { inset: 92px 0 10px 40px; }
   .platform-preview > .container { grid-template-columns: 1fr; }
+  .solutions-by-need-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) {
@@ -868,7 +875,9 @@ body:has(.operations-hero) .language-switch {
   .operations-flow-arrow { display: none; }
   .platform-preview { padding-top: 48px; }
   .platform-preview-cards { grid-template-columns: 1fr; gap: 24px; }
+  .solutions-by-need-cards { grid-template-columns: 1fr; gap: 18px; }
   .platform-preview-card { display: grid; grid-template-columns: 115px 1fr; gap: 16px; padding: 17px 0 8px; border-left: 0; border-top: 1px solid #cbd3d8; }
+  .solutions-by-need-cards .platform-preview-card { display: flex; min-height: 0; gap: 0; padding: 20px 0 18px; }
   .platform-preview-card::after { left: 0; }
   .platform-card-index { grid-column: 1 / -1; margin-bottom: -6px; }
   .platform-preview-card h3 { margin-top: 0; }

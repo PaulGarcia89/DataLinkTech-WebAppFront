@@ -94,6 +94,22 @@ try {
     }
   }
 
+  for (const [width, columns] of [[375, 1], [768, 2], [1440, 4]]) {
+    await page.setViewport({ width, height: 950, deviceScaleFactor: 1 });
+    await page.goto(`${origin}/`, { waitUntil: 'networkidle2' });
+    const grid = '.solutions-by-need-cards';
+    assert.equal(await page.$eval(grid, node => node.children.length), 4, `${width}px: all needs are inside the grid`);
+    assert.equal(await page.$eval(grid, node => getComputedStyle(node).gridTemplateColumns.split(' ').length), columns, `${width}px: expected grid columns`);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${width}px: no horizontal overflow`);
+    const heights = await page.$$eval(`${grid} .platform-preview-card`, nodes => nodes.map(node => node.getBoundingClientRect().height));
+    if (width === 1440) assert.ok(Math.max(...heights) - Math.min(...heights) < 1, 'desktop cards share a row height');
+    if (width === 375 || width === 1440) {
+      const section = await page.$('section[aria-labelledby="solutions-by-need"]');
+      const box = await section.boundingBox();
+      await page.screenshot({ path: `docs/redesign/captures/needs-section-${width === 375 ? 'mobile' : 'desktop'}.png`, clip: box, captureBeyondViewport: true });
+    }
+  }
+
   await page.goto(`${origin}/contacto/?service=soporte-it`, { waitUntil: 'networkidle2' });
   await page.type('[name="name"]', 'FICTICIO RETRY');
   await page.type('[name="contact"]', 'retry@example.test');

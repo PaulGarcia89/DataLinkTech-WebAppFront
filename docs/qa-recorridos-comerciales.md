@@ -1,6 +1,6 @@
 # QA de recorridos comerciales — DataLink
 
-**Estado:** preparación local en `codex/actualizacion-comercial`; no se publicó ni se contactó a clientes.
+**Estado:** `4f9eee8` se envió a `main`. GitHub muestra el chequeo Vercel exitoso, pero el dominio aún servía la versión anterior en la verificación; hace falta confirmar el deployment en Vercel. No se contactó a prospectos.
 **E2E:** `npm run test:e2e:journeys` (Puppeteer y datos ficticios). Formspree se intercepta y responde como un mock de éxito o error; no se envían formularios al proveedor. El resto de tráfico externo se bloquea.
 
 **Resultado de esta revisión:** E2E aprobado (5 perfiles × ES/EN), `lint`, `typecheck`, build estático Webpack, auditoría estática (40 páginas), auditoría comercial (43 HTML) y 8 pruebas unitarias aprobadas; `git diff --check` limpio. La suite E2E cubre el error 503 ficticio y el reintento local.
@@ -16,6 +16,8 @@
 | Empresa interesada en SaaS | Página de plataforma, que identifica la presentación como conceptual; solicitud preselecciona demostración SaaS | Aprobado con mock | **Pendiente:** CRM no sincroniza; notificación del formulario real no forma parte del test | Disponible por enlace, sin confirmar | **Parcial:** captación comprobada; SaaS no debe presentarse como producto operativo hasta verificar disponibilidad |
 
 La suite E2E repite los cinco perfiles en ES/EN, con vistas de móvil (375 px), tablet (768 px) y escritorio (1440 px). Comprueba contenido de entrada, H1, comportamiento de scroll Next 16, desbordamiento horizontal, ausencia de precios, selección del servicio, formulario, un envío simulado, WhatsApp, enlace de agenda y axe en el landmark principal. En perfil restaurante, recorre las dos demostraciones ficticias y el CTA. También simula un error del proveedor, conserva el formulario y confirma que el reintento recupera el estado de éxito. Las visitas de entrada llevan UTM de prueba para Google, Facebook, Instagram y acceso directo; no se atribuye una visita de prueba a campañas reales.
+
+La sección de selección de necesidad usa ahora cuatro tarjetas integradas en la cuadrícula (4 columnas escritorio, 2 tablet, 1 móvil). Capturas E2E: `docs/redesign/captures/needs-section-desktop.png` y `docs/redesign/captures/needs-section-mobile.png`.
 
 “Aprobado con mock” verifica el recorrido del navegador y el manejo de una respuesta controlada. No demuestra la disponibilidad de Formspree, entrega del correo, escritura en CRM, recepción de WhatsApp, disponibilidad en Calendar, ni creación o cancelación de una cita. La web es una exportación estática y no posee API ni almacenamiento remoto propio. `tools/oportunidades` guarda datos en `localStorage` del navegador y no recibe los envíos del formulario. Por tanto, el criterio de completar los cinco recorridos con CRM/avisos/reservas integrados **no está satisfecho** todavía.
 
