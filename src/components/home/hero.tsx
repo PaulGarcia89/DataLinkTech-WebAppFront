@@ -3,6 +3,7 @@ import Image from "next/image";
 import { InfrastructureHero } from "./infrastructure-hero";
 import { EngagementOptions } from "@/components/engagement-options";
 import { NeedsSection } from "./needs-section";
+import { ArrowUpRight, LayoutDashboard, Network, Sparkles, Store } from "lucide-react";
 
 export function Hero() {
   return (
@@ -11,15 +12,40 @@ export function Hero() {
       <EngagementOptions />
       <NeedsSection />
 
-      <section className="plane plane-paper" aria-labelledby="solutions-by-need">
-        <div className="container" style={{ paddingBlock: "var(--s-8)" }}>
-          <p className="eyebrow">ENCUENTRA TU SOLUCIÓN</p>
-          <h2 id="solutions-by-need">¿Qué necesita resolver tu negocio?</h2>
-          <div className="platform-preview-cards solutions-by-need-cards">
-            <article className="platform-preview-card"><div><h3>Menos fallos en el local</h3><p>Redes, WiFi, cámaras y soporte para la operación diaria.</p><Link className="link-arrow" href="/industrias/restaurantes/">Soluciones para restaurantes</Link></div></article>
-            <article className="platform-preview-card"><div><h3>Ahorrar tiempo en tareas repetitivas</h3><p>Automatización de consultas, reservas y procesos según tus necesidades.</p><Link className="link-arrow" href="/ia-y-automatizacion/">Conocer automatización</Link></div></article>
-            <article className="platform-preview-card"><div><h3>Organizar procesos con software</h3><p>Explora la plataforma y solicita una demostración de su alcance.</p><Link className="link-arrow" href="/plataforma/">Explorar plataforma</Link></div></article>
-            <article className="platform-preview-card"><div><h3>Conectar equipos y espacios de trabajo</h3><p>Soporte, redes y herramientas para comercios y oficinas.</p><Link className="link-arrow" href="/industrias/">Explorar soluciones por industria</Link></div></article>
+      <section className="plane plane-deep solutions-by-need" aria-labelledby="solutions-by-need">
+        <div className="container solutions-by-need-inner">
+          <div className="solutions-by-need-heading">
+            <div>
+              <p className="eyebrow">ENCUENTRA TU SOLUCIÓN</p>
+              <h2 id="solutions-by-need">Tecnología que resuelve lo importante.</h2>
+            </div>
+            <p className="solutions-by-need-intro">Elige por dónde empezar. Conectamos equipos, procesos y herramientas según lo que necesita tu operación.</p>
+          </div>
+          <div className="solutions-by-need-cards">
+            <article className="solution-path-card">
+              <div className="solution-path-meta"><span>01 / OPERACIÓN LOCAL</span><span className="solution-path-icon"><Store size={23} strokeWidth={1.7} aria-hidden="true" /></span></div>
+              <h3>Tu local, funcionando mejor</h3>
+              <p>Redes, WiFi, cámaras y soporte para que la tecnología acompañe el trabajo diario.</p>
+              <Link className="solution-path-link" href="/industrias/restaurantes/">Soluciones para restaurantes <ArrowUpRight size={18} aria-hidden="true" /></Link>
+            </article>
+            <article className="solution-path-card">
+              <div className="solution-path-meta"><span>02 / AUTOMATIZACIÓN</span><span className="solution-path-icon"><Sparkles size={23} strokeWidth={1.7} aria-hidden="true" /></span></div>
+              <h3>Más tiempo para tu equipo</h3>
+              <p>Automatiza consultas, reservas y tareas repetitivas de acuerdo con tus procesos.</p>
+              <Link className="solution-path-link" href="/ia-y-automatizacion/">Conocer automatización <ArrowUpRight size={18} aria-hidden="true" /></Link>
+            </article>
+            <article className="solution-path-card">
+              <div className="solution-path-meta"><span>03 / SOFTWARE EMPRESARIAL</span><span className="solution-path-icon"><LayoutDashboard size={23} strokeWidth={1.7} aria-hidden="true" /></span></div>
+              <h3>Procesos más claros</h3>
+              <p>Explora herramientas para organizar la información y la operación de tu negocio.</p>
+              <Link className="solution-path-link" href="/plataforma/">Explorar plataforma <ArrowUpRight size={18} aria-hidden="true" /></Link>
+            </article>
+            <article className="solution-path-card">
+              <div className="solution-path-meta"><span>04 / REDES Y EQUIPOS</span><span className="solution-path-icon"><Network size={23} strokeWidth={1.7} aria-hidden="true" /></span></div>
+              <h3>Todo conectado, en cada espacio</h3>
+              <p>Soporte, redes y soluciones pensadas para comercios, oficinas y sus equipos.</p>
+              <Link className="solution-path-link" href="/industrias/">Explorar soluciones por industria <ArrowUpRight size={18} aria-hidden="true" /></Link>
+            </article>
           </div>
         </div>
       </section>
