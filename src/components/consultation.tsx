@@ -9,12 +9,13 @@ export function Consultation() {
   return (
     <section className="consultation-card" aria-labelledby="consultation-title">
       <CalendarDays size={24} aria-hidden="true" />
-      <h2 id="consultation-title">Conversemos sobre tu proyecto</h2>
+      <h2 id="consultation-title">Agenda una evaluación tecnológica gratuita</h2>
       <p>
         {booking
-          ? "Reserva una consulta de 30 minutos y consulta la disponibilidad en el calendario."
+          ? "En 30 minutos conversaremos sobre las necesidades de tu negocio y los posibles próximos pasos."
           : "Cuéntanos qué necesitas y qué horarios te convienen. Confirmaremos contigo la fecha y la modalidad de la consulta."}
       </p>
+      <p>Para prepararte, piensa en el servicio que necesitas y el principal problema que quieres resolver. No necesitas enviar información sensible.</p>
       <a
         className="btn btn-primary"
         href={
@@ -28,7 +29,7 @@ export function Consultation() {
       </a>
       <small>
         {booking
-          ? "El calendario se abre en una nueva pestaña."
+          ? "El calendario se abre en una nueva pestaña. La reserva se confirma al completar el proceso en Google Calendar."
           : "La consulta queda agendada cuando confirmemos el horario por WhatsApp."}
       </small>
     </section>

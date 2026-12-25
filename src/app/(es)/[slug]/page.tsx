@@ -15,6 +15,8 @@ import { VenueMap } from "@/components/visuals/venue-map";
 import { ServiceFAQ } from "@/components/service-faq";
 import { CTA } from "@/components/footer";
 
+import { LocalServiceContext } from "@/components/local-service-context";
+import { CustomQuote } from "@/components/custom-quote";
 import { ServiceScope } from "@/components/service-scope";
 
 export const dynamicParams = false;
@@ -235,7 +237,9 @@ export default async function ServicePage({
         </section>
       </Reveal>
 
+      <LocalServiceContext slug={slug} />
       <ServiceFAQ slug={slug} />
+      <CustomQuote service={slug} />
       <Reveal variant="fade-up">
         <CTA />
       </Reveal>

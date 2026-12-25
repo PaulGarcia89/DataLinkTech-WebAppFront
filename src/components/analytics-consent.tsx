@@ -4,9 +4,11 @@ import { usePathname } from "next/navigation";
 import {
   allowAnalytics,
   analyticsPageView,
+  analyticsServiceView,
   consentKey,
   denyAnalytics,
 } from "@/i18n/analytics";
+import { monitorPage, stopMonitoring } from "@/i18n/posthog-tracking";
 export function AnalyticsConsent() {
   const [choice, setChoice] = useState<string | null>(() => {
     if (typeof window === "undefined") return null;
@@ -19,6 +21,8 @@ export function AnalyticsConsent() {
     if (choice === "granted") {
       allowAnalytics();
       analyticsPageView(pathname);
+      analyticsServiceView(pathname);
+      monitorPage(pathname);
     }
   }, [choice, pathname]);
   function choose(value: "granted" | "denied") {
@@ -27,7 +31,7 @@ export function AnalyticsConsent() {
     } catch {
       /* No storage required to use the website. */
     }
-    if (value === "denied") denyAnalytics();
+    if (value === "denied") { denyAnalytics(); stopMonitoring(); }
     if (value === "granted" && choice === "granted") allowAnalytics();
     setChoice(value);
     setOpen(false);
@@ -48,7 +52,7 @@ export function AnalyticsConsent() {
           <div>
             <strong>Ayúdanos a mejorar la web</strong>
             <p>
-              Con tu permiso, Google Analytics utiliza cookies para medir
+              Con tu permiso, Google Analytics y PostHog utilizan estadísticas para medir
               visitas y contactos. No enviamos el contenido del formulario.
               Puedes rechazarlo y seguir usando la web.
             </p>

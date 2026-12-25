@@ -17,7 +17,7 @@ export default function Solutions() {
       <p className={styles.eyebrow}>SERVICIOS TECNOLÓGICOS</p>
       <h1>Encuentra la ayuda que tu empresa necesita.</h1>
       <p>Elige un servicio para conocer cómo podemos ayudarte, o cuéntanos qué necesitas resolver.</p>
-      <Link href="/contacto/" className={styles.cta}>Solicitar cotización <ArrowUpRight size={18} aria-hidden="true" /></Link>
+      <Link href="/contacto/" className={styles.cta}>Solicitar evaluación tecnológica gratuita <ArrowUpRight size={18} aria-hidden="true" /></Link>
     </div></section>
     <EngagementOptions />
     <section className={styles.section} aria-labelledby="services-title"><div className={styles.wrap}>

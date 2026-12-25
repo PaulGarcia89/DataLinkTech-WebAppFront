@@ -16,9 +16,10 @@ No es una aplicación multiusuario ni sincroniza entre equipos. No usar en un or
 1. Revisar Formspree, correo, llamadas y WhatsApp; crear cada consulta una sola vez, con una referencia que permita reconocerla.
 2. Registrar servicio y origen conocido (no deducir ventas de clics de Analytics).
 3. Cambiar de Consulta a Contactado al iniciar atención; asignar próxima acción y fecha.
-4. Al enviar propuesta, registrar su importe y cambiar a Propuesta.
-5. Marcar Ganada cuando el cliente acepte; Perdida cuando cierre sin venta. Anotar el motivo. El importe de una propuesta ganada no acredita un cobro.
-6. Exportar un respaldo JSON semanal y antes de borrar el navegador. Guardarlo en una ubicación privada.
+4. Tras confirmar una reserva en Calendar, puedes marcar manualmente «Evaluación agendada». Esta herramienta aún no se sincroniza con la agenda.
+5. Al enviar propuesta, registrar su importe y cambiar a Propuesta.
+6. Marcar Ganada cuando el cliente acepte; Perdida cuando cierre sin venta. Anotar el motivo. El importe de una propuesta ganada no acredita un cobro.
+7. Exportar un respaldo JSON semanal y antes de borrar el navegador. Guardarlo en una ubicación privada.
 
 CSV sirve para análisis en una hoja de cálculo; JSON sirve para restauración. La importación combina por ID y conserva los registros existentes. No hay captura automática desde Formspree ni confirmación de reservas. Para eso se necesitará una integración de servidor y un destino privado autorizado.
 

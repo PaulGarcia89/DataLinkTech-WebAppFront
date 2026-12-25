@@ -1,3 +1,5 @@
+import { RestaurantDemo } from "@/components/industry/restaurant-demo";
+import localStyles from "@/styles/local-service.module.css";
 import { RestaurantPaths } from "@/components/industry/restaurant-paths";
 import { RestaurantIntro } from "@/components/industry/restaurant-intro";
 import { RestaurantMap } from "@/components/industry/restaurant-map";
@@ -61,6 +63,15 @@ export default function Restaurants() {
       />
 
       <RestaurantIntro />
+      <section className="plane plane-white plane-tight" aria-labelledby="restaurant-support-title">
+        <div className={`container-narrow ${localStyles.content}`}>
+          <p className="eyebrow">ATENCIÓN PARA TU RESTAURANTE</p>
+          <h2 id="restaurant-support-title">Soporte POS y tecnología para restaurantes</h2>
+          <p>Si el punto de venta pierde conexión o el WiFi no llega a todas las áreas, revisamos equipos, red y necesidades del equipo antes de proponer cambios.</p>
+          <p>También podemos explorar automatizaciones para consultas, pedidos y reservas. Las integraciones y el alcance se confirman en cada propuesta.</p>
+          <Link className={localStyles.link} href="/soporte-it/">Conocer el soporte IT para empresas →</Link>
+        </div>
+      </section>
       <div id="restaurante-plano"><RestaurantMap /></div>
 
       <section className="plane plane-navy plane-grid">
@@ -146,6 +157,7 @@ export default function Restaurants() {
         </div>
       </section>
 
+      <RestaurantDemo />
       <RestaurantPaths />
       <CTA
         title={

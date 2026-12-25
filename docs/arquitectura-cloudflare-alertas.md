@@ -1,0 +1,11 @@
+# Propuesta de monitoreo en Cloudflare
+
+Estado: diseño pendiente de implementación y pruebas; no activar todavía.
+
+La web continúa en Vercel. Un Worker recibirá los eventos autorizados del navegador y hará de proxy hacia PostHog; otro endpoint autenticado recibirá los webhooks de PostHog. Una base D1 mantendrá las alertas aceptadas, su identificador, estado y próximo intento; un Cron Trigger ejecutará los envíos a Telegram y reintentará las alertas pendientes. D1 es la fuente de verdad de la cola: no depender de la retención limitada de Cloudflare Queues. No responder éxito al webhook hasta confirmar la escritura en D1. La deduplicación será por identificador único y el procesamiento debe usar una reserva atómica con vencimiento para tolerar ejecuciones simultáneas y caídas. La entrega será al menos una vez: puede haber duplicados si Telegram acepta un mensaje y falla la confirmación.
+
+Antes de activar hay que implementar y verificar: controles de origen y filtrado del proxy con tráfico real del SDK, cabecera secreta y transformación de PostHog, límites de peticiones, aislamiento de conversiones verificadas, reintentos y `retry_after` de Telegram, recuperación tras caída, almacenamiento lleno, supervisión externa de pendientes y fallos, y política de respaldo, retención y eliminación. La aceptación inicial depende también de los reintentos y límites de PostHog; la solución no garantiza pérdida cero. No almacenar IP, contenido del formulario ni secretos en la base o registros. Revisar privacidad, región y conservación de datos antes de activar.
+
+Cloudflare Workers Free incluye límites diarios y D1 incluye 5 GB en total, 5 millones de filas leídas y 100.000 escritas por día; al superar los límites algunas operaciones fallan. El plan Workers Paid cuesta como mínimo 5 USD/mes y puede generar cargos por exceso; consultar precios vigentes y cuotas de la cuenta. Los recursos, variables y secretos se crearán para pruebas solo una vez elegida la configuración; no contratar ni publicar producción sin aprobación.
+
+Referencias: https://developers.cloudflare.com/workers/platform/pricing/ ; https://developers.cloudflare.com/d1/platform/pricing/ ; https://developers.cloudflare.com/queues/platform/limits/

@@ -1,3 +1,4 @@
+import { CustomQuote } from "@/components/custom-quote";
 import { ServiceHero } from "@/components/service-landing/service-hero";
 import {
   Camera,
@@ -194,6 +195,7 @@ export default function ProductivityPage() {
           ))}
         </div>
       </section>
+      <CustomQuote service="medicion-de-productividad" />
       <section className="container productivity-booking">
         <Consultation />
       </section>

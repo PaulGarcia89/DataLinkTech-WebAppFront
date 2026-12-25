@@ -1,3 +1,4 @@
+import { CustomQuote } from "@/components/custom-quote";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -144,6 +145,7 @@ export default function PlatformPage() {
           </Link>
         </div>
       </section>
+      <CustomQuote service="demo-saas" />
       <CTA
         title="¿Qué módulo necesita tu negocio?"
         copy="Reserva una conversación para revisar tus procesos y preparar una demostración centrada en tus necesidades."

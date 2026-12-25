@@ -1,4 +1,3 @@
-import { EngagementOptions } from "@/components/engagement-options";
 import { CommercialPreview } from "@/components/commercial-preview";
 import { IndustryShowcase } from "@/components/industry/industry-showcase";
 import { Hero } from "@/components/home/hero";
@@ -13,7 +12,6 @@ export default function Home() {
     <div className={styles.home}>
       <Hero />
       <ServicesShowcase />
-      <EngagementOptions />
       <Reveal variant="fade-up"><IndustryShowcase /></Reveal>
       <CommercialPreview />
       <Reveal variant="fade-up"><LeadMagnet /></Reveal>

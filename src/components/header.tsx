@@ -36,7 +36,7 @@ export function Header() {
         </div>
         {pages.map(page => <Link key={page.href} className="nav-link" href={page.href} aria-current={pathname.replace(/\/$/, "") === page.href.replace(/\/$/, "") ? "page" : undefined} onClick={close}>{page.label}</Link>)}
       </nav>
-      <Link href="/contacto/" className="btn btn-signal btn-sm header-cta" onClick={close}>Solicitar cotización</Link>
+      <Link href="/contacto/" className="btn btn-signal btn-sm header-cta" onClick={close}>Solicitar evaluación tecnológica gratuita</Link>
       <LanguageSwitch locale="es" />
       <button ref={menuButton} className="menu-btn" type="button" aria-expanded={open} aria-controls="nav-mobile" aria-label={open ? "Cerrar menú" : "Abrir menú"} onClick={() => setOpen(!open)}>{open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}</button>
     </div>

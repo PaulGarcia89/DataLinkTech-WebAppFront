@@ -6,7 +6,8 @@ export type ContactEvent =
   | "contact_email_click"
   | "contact_sms_click"
   | "booking_open"
-  | "contact_form_success";
+  | "contact_form_success"
+  | "evaluation_started";
 export function trackContact(name: ContactEvent) {
   if (typeof window === "undefined") return;
   const detail = {

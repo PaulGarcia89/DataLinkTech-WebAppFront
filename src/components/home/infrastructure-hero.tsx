@@ -27,7 +27,7 @@ export function InfrastructureHero() {
           <h1 id="home-heading">Resolvemos los problemas tecnológicos <em>de tu empresa.</em></h1>
           <p className={styles.lead}>Software, inteligencia artificial, redes, cámaras de seguridad y soporte IT con un solo proveedor.</p>
           <div className={styles.actions}>
-            <Link className={styles.primary} href="/contacto/">Solicitar cotización <ArrowUpRight size={17} aria-hidden="true" /></Link>
+            <Link className={styles.primary} href="/contacto/">Solicitar evaluación tecnológica gratuita <ArrowUpRight size={17} aria-hidden="true" /></Link>
             <Link className={styles.secondary} href="/soluciones/">Explorar servicios <ArrowUpRight size={17} aria-hidden="true" /></Link>
             <Link className={styles.demoLink} href="/plataforma/">Ver demostración del software <ArrowUpRight size={17} aria-hidden="true" /></Link>
           </div>

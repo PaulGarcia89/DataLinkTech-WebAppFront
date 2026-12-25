@@ -103,8 +103,7 @@ export default function Contact() {
           <p>
             <MapPin size={20} aria-hidden="true" />
             <span>
-              Atención remota y visitas a las instalaciones del cliente en
-              Florida. Sin local de atención al público.
+              Atención remota y visitas coordinadas en Miami, Homestead y Cutler Bay según disponibilidad. No tenemos local de atención al público; el punto de Google Maps no es una dirección real de atención.
             </span>
           </p>
           <div className="google-profile-review">

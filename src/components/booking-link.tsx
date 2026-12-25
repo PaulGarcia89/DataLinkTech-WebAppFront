@@ -9,7 +9,7 @@ export function BookingLink({
   const url = bookingUrl();
   const content = (
     <>
-      Reservar 30 minutos <ArrowUpRight size={18} aria-hidden="true" />
+      Solicitar evaluación tecnológica gratuita <ArrowUpRight size={18} aria-hidden="true" />
     </>
   );
   return url ? (

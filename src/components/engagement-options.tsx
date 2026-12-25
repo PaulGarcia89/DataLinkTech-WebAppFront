@@ -1,20 +1,19 @@
 import Link from "next/link";
-import { ArrowUpRight, Wrench, Layers3, LifeBuoy, PanelsTopLeft } from "lucide-react";
+import { ArrowUpRight, Wrench, LifeBuoy, Workflow } from "lucide-react";
 import styles from "@/styles/engagement-options.module.css";
 
 const options = [
-  { title: "Servicios puntuales", description: "Ayuda para una necesidad concreta: instalaciones, reparaciones, cableado, cámaras, redes o asistencia tecnológica.", benefit: "Resuelve lo que necesitas hoy.", Icon: Wrench, href: "/contacto/", action: "Solicitar cotización" },
-  { title: "Proyectos tecnológicos", description: "Software, aplicaciones, infraestructura, sitios web e integraciones con un alcance definido contigo.", benefit: "Avanza por etapas y con objetivos claros.", Icon: Layers3, href: "/contacto/", action: "Solicitar cotización" },
-  { title: "Servicios administrados", description: "Consulta opciones de soporte, mantenimiento preventivo y automatización continua para tu operación.", benefit: "Explora acompañamiento según tus necesidades.", Icon: LifeBuoy, href: "/contacto/", action: "Solicitar cotización" },
-  { title: "Software empresarial", description: "Explora los módulos de la plataforma y consulta la disponibilidad y modalidad de contratación para tu empresa.", benefit: "Conoce las opciones para personas e inventarios.", Icon: PanelsTopLeft, href: "/contacto/", action: "Solicitar demostración" },
+  { title: "Soporte para tu negocio", route: "Necesito resolver un problema", problem: "Una falla o instalación necesita atención.", deliverable: "Diagnóstico y trabajo puntual en soporte IT, WiFi, redes, POS, cámaras e instalaciones.", benefit: "Sin obligación de contratar una mensualidad.", Icon: Wrench, service: "soporte-it" },
+  { title: "Mejora tecnológica", route: "Quiero mejorar mi tecnología", problem: "Tu negocio necesita mejorar su tecnología.", deliverable: "Revisamos tus herramientas y proponemos mejoras adaptadas a tu operación.", benefit: "El alcance se acuerda en cada propuesta.", Icon: LifeBuoy, service: "orientacion" },
+  { title: "Automatización de procesos", route: "Quiero automatizar mi negocio", problem: "Las consultas y tareas repetitivas ocupan tiempo del equipo.", deliverable: "Automatización de atención, pedidos, reservas y procesos, con demostraciones y pilotos personalizados.", benefit: "Empezamos por el proceso que más importa a tu negocio.", Icon: Workflow, service: "ia-y-automatizacion" },
 ];
 
 export function EngagementOptions() {
-  return <section className={styles.section} aria-labelledby="engagement-title"><div className={styles.wrap}>
-    <div className={styles.heading}><p>FORMAS DE TRABAJAR CONTIGO</p><h2 id="engagement-title">Una solución para cada necesidad.</h2><p>Desde una reparación puntual hasta un proyecto o software para tu empresa. El alcance y las condiciones se acuerdan en cada propuesta.</p></div>
-    <div className={styles.grid}>{options.map(({ title, description, benefit, Icon, href, action }, index) => <article className={styles.card} key={title}>
-      <div className={styles.icon}><Icon size={26} aria-hidden="true" /></div><h3>{title}</h3><p>{description}</p><strong>{benefit}</strong><Link href={index === 3 ? { pathname: href, query: { service: "demo-saas" } } : href}>{action} <ArrowUpRight size={17} aria-hidden="true" /></Link>
+  return <section className={`${styles.section} plane plane-paper`} aria-labelledby="engagement-title"><div className={styles.wrap}>
+    <div className={styles.heading}><p>ELIGE TU PUNTO DE PARTIDA</p><h2 id="engagement-title">Tres formas de avanzar con DataLink.</h2><p>Elige la necesidad que mejor describe tu negocio. La evaluación inicial de 30 minutos es gratuita.</p></div>
+    <div className={styles.grid}>{options.map(({ title, route, problem, deliverable, benefit, Icon, service }) => <article className={styles.card} key={title}>
+      <div className={styles.icon}><Icon size={26} aria-hidden="true" /></div><h3>{title}</h3><p>{problem}</p><p>{deliverable}</p><strong>{benefit}</strong><Link href={{ pathname: "/contacto/", query: { service } }}>{route} <ArrowUpRight size={17} aria-hidden="true" /></Link>
     </article>)}</div>
-    <div className={styles.process}><h3>¿Cómo empezamos?</h3><p>Cuéntanos qué necesitas. Revisamos el alcance y te presentamos una propuesta con las condiciones aplicables antes de comenzar.</p></div>
+    <div className={styles.process}><h3>Cotización personalizada</h3><p>Evaluación → propuesta personalizada → implementación → soporte. El alcance se define según las necesidades de tu negocio.</p></div>
   </div></section>;
 }

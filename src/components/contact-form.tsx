@@ -51,6 +51,7 @@ export function ContactForm() {
   const modules = [...new Set(indexes)].filter(index => index >= 0 && index < enabledPlatformModules.length).map(index => enabledPlatformModules[index]);
   const sector = params.get("industry");
   const industry = sector === "restaurantes" ? "Restaurantes y cafeterías" : sector === "warehouse" ? "Almacenes y logística" : "";
+  const endpoint = formEndpoint();
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const inFlight = useRef(false);
   const { register, handleSubmit, setValue, control, formState: { errors, isSubmitting } } = useForm<Fields>({ resolver: zodResolver(schema), defaultValues: { name: "", contact: "", company: "", requestType: "general", service: "", message: "", _gotcha: "" } });
@@ -69,7 +70,6 @@ export function ContactForm() {
   const onSubmit = async (data: Fields) => {
     if (inFlight.current || status === "success") return;
     if (data._gotcha) { setStatus("error"); return; }
-    const endpoint = formEndpoint();
     if (!endpoint) { setStatus("error"); return; }
     inFlight.current = true;
     setStatus("idle");
@@ -96,7 +96,8 @@ export function ContactForm() {
     {industry && <p className="form-note">Industria: {industry}</p>}
     <label>Descripción breve (opcional)<textarea {...register("message")} rows={4} maxLength={2000} placeholder="¿Qué necesitas resolver?"/></label>
     <p className="form-note">Formspree procesa esta solicitud para que podamos responderte. No incluyas contraseñas ni información sensible.</p>
-    {status === "success" ? <p className="form-status" role="status">Formspree recibió tu solicitud. Nos pondremos en contacto contigo.</p> : <><button className="btn btn-signal" type="submit" disabled={isSubmitting}>{isSubmitting ? "Enviando…" : status === "error" ? "Reintentar envío" : "Enviar solicitud"}<ArrowUpRight size={18} aria-hidden="true"/></button>{status === "error" && <p className="form-error" role="alert">No pudimos confirmar el envío. Tus datos siguen aquí. Antes de reintentar, ten en cuenta que la solicitud podría haberse recibido si se interrumpió la conexión.</p>}</>}
+    {!endpoint && <p role="status">El formulario web aún no está disponible. Puedes contactarnos por WhatsApp o reservar una consulta.</p>}
+    {status === "success" ? <p className="form-status" role="status">Formspree recibió tu solicitud. Nos pondremos en contacto contigo.</p> : <><button className="btn btn-signal" type="submit" disabled={isSubmitting || !endpoint}>{isSubmitting ? "Enviando…" : status === "error" ? "Reintentar envío" : "Enviar solicitud"}<ArrowUpRight size={18} aria-hidden="true"/></button>{status === "error" && <p className="form-error" role="alert">No pudimos confirmar el envío. Tus datos siguen aquí. Antes de reintentar, ten en cuenta que la solicitud podría haberse recibido si se interrumpió la conexión.</p>}</>}
     <a href={whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} aria-hidden="true"/> Consultar por WhatsApp</a>
   </form>;
 }

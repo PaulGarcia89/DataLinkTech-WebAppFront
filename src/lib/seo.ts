@@ -69,7 +69,7 @@ export const organizationSchema = {
   email: contact.email,
   telephone: contact.tel,
   description: siteDescription,
-  areaServed: ["Florida"],
+  areaServed: ["Miami", "Homestead", "Cutler Bay", "Florida"],
   sameAs: [businessProfile.url],
   slogan: "Ideas conectadas a tu crecimiento",
   contactPoint: {

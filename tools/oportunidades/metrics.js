@@ -23,7 +23,7 @@
     "paid",
     "closedAt",
   ];
-  const stages = ["Consulta", "Contactado", "Propuesta", "Ganada", "Perdida"];
+  const stages = ["Consulta", "Contactado", "Evaluación agendada", "Propuesta", "Ganada", "Perdida"];
   const qualifications = ["Pendiente", "Cualificada", "No cualificada"];
   function normalize(row) {
     if (!row || typeof row !== "object") return row;

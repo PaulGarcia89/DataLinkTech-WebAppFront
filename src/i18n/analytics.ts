@@ -1,5 +1,5 @@
 export const analyticsId = "G-S9WVMKHH03";
-export const consentKey = "datalink-analytics-consent";
+export const consentKey = "datalink-analytics-consent-v2";
 type AnalyticsWindow = Window & {
   dataLayer?: unknown[];
   gtag?: (...args: unknown[]) => void;
@@ -7,6 +7,8 @@ type AnalyticsWindow = Window & {
 };
 let initialized = false;
 let lastPath: string | undefined;
+let lastServicePath: string | undefined;
+const servicePaths = new Set(["/soporte-it/", "/redes-e-infraestructura/", "/seguridad-y-control/", "/ia-y-automatizacion/", "/software-a-medida/", "/marketing-digital/", "/diseno-web/", "/medicion-de-productividad/"]);
 export function allowAnalytics() {
   const w = window as unknown as AnalyticsWindow;
   w[`ga-disable-${analyticsId}`] = false;
@@ -58,7 +60,21 @@ export function analyticsPageView(path: string) {
     page_title: document.title,
   });
 }
+/** Only known service paths; no form fields, query strings or contact details. */
+export function analyticsServiceView(path: string) {
+  const spanishPath = path.replace(/^\/en(?=\/|$)/, "") || "/";
+  const normalized = spanishPath.endsWith("/") ? spanishPath : spanishPath + "/";
+  if (!initialized || !servicePaths.has(normalized)) { lastServicePath = undefined; return; }
+  if (lastServicePath === path) return;
+  lastServicePath = path;
+  (window as unknown as AnalyticsWindow).gtag?.("event", "service_viewed", {
+    service: normalized.slice(1, -1),
+    page_path: path,
+    page_location: location.origin + path,
+  });
+}
 export function denyAnalytics() {
+  lastServicePath = undefined;
   const w = window as unknown as AnalyticsWindow;
   w[`ga-disable-${analyticsId}`] = true;
   w.gtag?.("consent", "update", {

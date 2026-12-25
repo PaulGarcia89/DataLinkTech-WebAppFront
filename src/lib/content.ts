@@ -49,35 +49,6 @@ export const services = [
       ["Datos copiados entre sistemas", "Información sincronizada"],
       ["Seguimiento dependiente de la memoria", "Procesos que no se olvidan"],
     ],
-    pricing: {
-      setup: "Desde $2,500 USD",
-      monthly: "Desde $400 USD/mes",
-      note: "Incluye configuración de asistente, integración con 1 canal (WhatsApp/Telegram/Web) y 1,000 interacciones/mes. Canales e interacciones adicionales bajo cotización.",
-    },
-    notForYou: [
-      "No tienes procesos definidos ni documentados",
-      "Esperas que la IA resuelva sin dar acceso a tus datos y sistemas",
-      "Buscas un chatbot genérico de $50/mes sin integración real",
-    ],
-    testimonial: {
-      quote: "Recuperamos 18 reservas mensuales que perdíamos por no contestar el teléfono después de las 10 PM. El asistente gestiona reservas, pedidos y FAQs 24/7.",
-      author: "Dueño, CasaViva (Coral Gables)",
-      metric: "+18 reservas/mes · -85% tiempo WhatsApp",
-    },
-    faqs: [
-      {
-        q: "¿Cuánto cuesta automatizar reservas y FAQs?",
-        a: "Desde $2,500 setup + $400/mes. Incluye 1,000 interacciones. ROI típico en 2-3 meses al recuperar reservas perdidas.",
-      },
-      {
-        q: "¿La IA puede conectarse con mi POS/CRM actual?",
-        a: "Sí, si tiene API o webhooks. Revisamos integraciones en la fase de diagnóstico. Mantenemos revisión humana en decisiones críticas.",
-      },
-      {
-        q: "¿Puedo empezar solo con FAQs y luego agregar reservas?",
-        a: "Sí. Diseñamos por fases. Fase 1: FAQs + clasificación. Fase 2: Reservas + pedidos. Fase 3: Integraciones profundas.",
-      },
-    ],
   },
   {
     slug: "marketing-digital",
@@ -111,35 +82,6 @@ export const services = [
       ],
       ["Contactos que se pierden", "Oportunidades con seguimiento"],
     ],
-    pricing: {
-      setup: "Desde $1,800 USD",
-      monthly: "Desde $600 USD/mes",
-      note: "Incluye auditoría, estrategia, sitio web/landing + gestión de campañas (Meta/Google). Gasto publicitario no incluido.",
-    },
-    notForYou: [
-      "Esperas resultados garantizados en 30 días (SEO/orgánico no tiene plazos fijos)",
-      "No tienes presupuesto separado para gasto publicitario (ads)",
-      "Buscas solo 'publicar en redes' sin estrategia de conversión",
-    ],
-    testimonial: {
-      quote: "Pasamos de publicar sin rumbo a tener un mensaje claro y campañas que medimos. Ahora sabemos exactamente qué canal trae clientes que pagan.",
-      author: "Gerente, Restaurante Miami",
-      metric: "Costo por lead -42% · Citas calificadas +3x",
-    },
-    faqs: [
-      {
-        q: "¿Puedo empezar sin pagar anuncios?",
-        a: "Sí. Trabajamos claridad web, contenido útil, SEO técnico y presencia local. Los anuncios son opcionales; el orgánico no tiene plazos garantizados.",
-      },
-      {
-        q: "¿Cómo se evalúan los resultados?",
-        a: "Acordamos KPIs: consultas, reservas o ventas. Revisamos mensualmente con dashboard compartido (GA4 + CRM + Call tracking).",
-      },
-      {
-        q: "¿Incluye el diseño web o es aparte?",
-        a: "Incluido en el setup si necesitas landing/sitio nuevo. Si ya tienes web, optimizamos la existente.",
-      },
-    ],
   },
   {
     slug: "software-a-medida",
@@ -169,35 +111,6 @@ export const services = [
       ["Hojas de cálculo compartidas", "Un sistema con una sola verdad"],
       ["Procesos atados a una persona", "Procesos documentados en el software"],
       ["Herramientas que no se hablan", "Sistemas integrados"],
-    ],
-    pricing: {
-      setup: "Desde $8,000 USD",
-      monthly: "Desde $800 USD/mes (mantenimiento + evoluciones)",
-      note: "MVP en 8-12 semanas. Incluye discovery, diseño UX, desarrollo, pruebas y despliegue. Mantenimiento opcional.",
-    },
-    notForYou: [
-      "Necesitas la app 'para ayer' sin tiempo para discovery y validación",
-      "No tienes un dueño de producto interno que valide decisiones semanales",
-      "Buscas una plantilla barata tipo WordPress/No-code sin lógica de negocio propia",
-    ],
-    testimonial: {
-      quote: "Eliminamos 12 horas/semana de tareas administrativas manuales. Facturación, proyectos y CRM ahora están en un solo portal. Cero errores en 6 meses.",
-      author: "Socio, Crece Consulting (Brickell)",
-      metric: "-12h/sem admin · 0 errores facturación",
-    },
-    faqs: [
-      {
-        q: "¿Necesito reemplazar todos mis sistemas actuales?",
-        a: "No necesariamente. Integramos lo que funciona (POS, contabilidad, CRM) y reemplazamos solo lo que frena tu operación.",
-      },
-      {
-        q: "¿Qué define el costo y tiempo de desarrollo?",
-        a: "Alcance, integraciones, usuarios, migración de datos y pruebas. Definimos entregables y fases antes de iniciar. MVP en 8-12 semanas.",
-      },
-      {
-        q: "¿Quién valida que el software funciona como queremos?",
-        a: "Tú (o tu dueño de producto) validas cada sprint. Entregamos demo cada 2 semanas. Sin sorpresas al final.",
-      },
     ],
   },
   {
@@ -229,35 +142,6 @@ export const services = [
       ["Zonas sin cobertura", "Conectividad estable en todo el local"],
       ["Caídas sin explicación", "Una base que se puede diagnosticar"],
     ],
-    pricing: {
-      setup: "Desde $3,500 USD",
-      monthly: "Desde $200 USD/mes (monitoreo + soporte)",
-      note: "Incluye site survey, cableado, switches, APs, rack, configuración VLANs, documentación as-built. Monitoreo 24/7 opcional.",
-    },
-    notForYou: [
-      "Solo quieres 'arreglar el Wi-Fi' sin revisar cableado, switches y diseño de red",
-      "No tienes acceso al rack/local para instalación física",
-      "Buscas el proveedor más barato de cableado sin documentación ni garantía",
-    ],
-    testimonial: {
-      quote: "El Wi-Fi caía en hora pico y el POS se desconectaba. Ahora tenemos red segmentada (salón/cocina/invitados), cableado documentado y monitoreo 24/7. Cero caídas en 8 meses.",
-      author: "Gerente, Restaurante Miami",
-      metric: "0 caídas POS · Cobertura 100% salón/cocina",
-    },
-    faqs: [
-      {
-        q: "¿Se puede mejorar el Wi-Fi sin cambiar todos los equipos?",
-        a: "A veces. Primero hacemos site survey: interferencias, canales, ubicación APs, cableado. A veces basta reubicar APs y cambiar switches. Si el cableado es CAT5e viejo, hay que renovarlo.",
-      },
-      {
-        q: "¿Incluye el proveedor de internet?",
-        a: "No. Trabajamos con tu ISP. Configuramos el router/firewall y la red interna. Te asesoramos qué plan contratar según tu operación.",
-      },
-      {
-        q: "¿Qué pasa si se cae la red un sábado a las 8 PM?",
-        a: "Con monitoreo 24/7 ($200/mes), recibimos alerta automática y accedemos remoto en <15 min. Si es hardware, coordinamos reemplazo next-business-day.",
-      },
-    ],
   },
   {
     slug: "seguridad-y-control",
@@ -288,35 +172,6 @@ export const services = [
       ["Contraseñas compartidas", "Accesos con responsable"],
       ["Información sin respaldo", "Copias verificadas"],
     ],
-    pricing: {
-      setup: "Desde $4,000 USD",
-      monthly: "Desde $300 USD/mes (monitoreo + respaldos)",
-      note: "Incluye cámaras IP, NVR, control acceso (2-4 puertas), firewall, respaldos 3-2-1, políticas acceso. Monitoreo eventos opcional.",
-    },
-    notForYou: [
-      "Quieres cámaras 'para que se vea' sin definir zonas de riesgo ni quién monitorea",
-      "No tienes política de respaldos ni estás dispuesto a implementar 3-2-1",
-      "Buscas sistema 'plug-and-play' de Amazon sin configuración profesional",
-    ],
-    testimonial: {
-      quote: "Teníamos cámaras que nadie revisaba. Ahora accedemos remoto, tenemos alertas de movimiento en zonas críticas y respaldos verificados. Sabemos quién entra y sale, y los datos están seguros.",
-      author: "Dueño, Almacén Doral",
-      metric: "Alertas tiempo real · Respaldos 3-2-1 verificados",
-    },
-    faqs: [
-      {
-        q: "¿Puedo usar mis cámaras actuales?",
-        a: "Si son IP y soportan ONVIF/RTSP, sí. Las integramos al NVR. Si son analógicas o cerradas, recomendamos migración por fiabilidad.",
-      },
-      {
-        q: "¿El control de acceso sirve para puertas y sistemas?",
-        a: "Sí. Integramos cerraduras electrónicas (puertas) + SSO/MFA (sistemas). Un solo dashboard: quién entra al local y quién accede a qué datos.",
-      },
-      {
-        q: "¿Los respaldos son automáticos y verificados?",
-        a: "Sí. Regla 3-2-1: 3 copias, 2 medios distintos, 1 off-site. Verificamos integridad semanal. Restauramos prueba trimestral.",
-      },
-    ],
   },
   {
     slug: "soporte-it",
@@ -346,35 +201,6 @@ export const services = [
       ["Un proveedor distinto por problema", "Un solo aliado tecnológico"],
       ["Reaccionar cuando ya se detuvo todo", "Prevenir con revisiones"],
       ["Explicar el negocio cada vez", "Alguien que ya lo conoce"],
-    ],
-    pricing: {
-      setup: "Desde $500 USD (auditoría inicial)",
-      monthly: "Desde $800 USD/mes (SLA 4h + preventivo mensual + asesoría)",
-      note: "Incluye helpdesk, monitoreo, parcheo, respaldos, revisiones trimestrales, roadmap tecnológico. Sin límite de tickets.",
-    },
-    notForYou: [
-      "Solo llamas cuando algo se rompe y no quieres mantenimiento preventivo",
-      "Tienes 5+ proveedores IT y no quieres consolidar en uno solo",
-      "Buscas 'técnico por hora' sin SLA ni relación continua",
-    ],
-    testimonial: {
-      quote: "Antes teníamos 3 proveedores: uno para red, otro para POS, otro para correo. Ahora un solo número, SLA 4h, y alguien que ya conoce nuestra operación. Tiempo de respuesta: <2h promedio.",
-      author: "COO, Clínica Miami",
-      metric: "SLA 4h cumplido · 1 solo proveedor · <2h respuesta",
-    },
-    faqs: [
-      {
-        q: "¿Qué incluye el plan mensual exactamente?",
-        a: "Helpdesk ilimitado (tel/email/WhatsApp), monitoreo 24/7, parcheo OS/apps, respaldos verificados, revisión preventiva mensual, asesoría estratégica trimestral. Sin límite de tickets.",
-      },
-      {
-        q: "¿Cubren hardware o solo software?",
-        a: "Diagnosticamos todo. Si es hardware (disco, fuente, red), coordinamos reemplazo y garantía. Si es software, lo resolvemos remoto/presencial.",
-      },
-      {
-        q: "¿Hay permanencia o contrato anual?",
-        a: "Mes a mes. 30 días de aviso. Queremos que te quedes por el valor, no por contrato.",
-      },
     ],
   },
 ] as const;

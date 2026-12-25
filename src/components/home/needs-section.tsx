@@ -18,7 +18,7 @@ export function NeedsSection() {
         <p className={styles.eyebrow}>EMPIEZA POR TU NECESIDAD</p>
         <h2 id="needs-heading">¿Qué necesitas resolver?</h2>
         <p>Cuéntanos qué está frenando a tu empresa. Te ayudamos a encontrar el servicio o software adecuado.</p>
-        <Link href="/contacto/">Solicitar cotización <ArrowUpRight size={18} aria-hidden="true" /></Link>
+        <Link href="/contacto/">Solicitar evaluación tecnológica gratuita <ArrowUpRight size={18} aria-hidden="true" /></Link>
         <div className={styles.visual} aria-hidden="true"><span/><span/><span/><span/><i/></div>
       </div>
       <div className={styles.list}>

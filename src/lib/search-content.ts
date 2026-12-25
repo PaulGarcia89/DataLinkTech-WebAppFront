@@ -9,9 +9,9 @@ export const searchContent: Record<
       "Automatización con IA, software a medida, redes y soporte IT para empresas en Florida. Atención en español e inglés con DataLink.",
   },
   "/ia-y-automatizacion/": {
-    title: "Automatización con IA para empresas en Miami",
+    title: "Automatización con IA para restaurantes y empresas",
     description:
-      "Conecta tus sistemas y automatiza consultas, reservas y seguimiento con asistentes de IA. Soluciones para empresas de Florida.",
+      "Explora automatización de consultas, pedidos y reservas para restaurantes y empresas. Evaluación inicial gratuita de 30 minutos.",
   },
   "/marketing-digital/": {
     title: "Marketing digital para negocios en Miami",
@@ -24,19 +24,19 @@ export const searchContent: Record<
       "Aplicaciones web, portales e integraciones de POS, inventario y CRM adaptadas a tu empresa en Miami. Consulta tu proyecto con DataLink.",
   },
   "/redes-e-infraestructura/": {
-    title: "Redes, Wi-Fi empresarial y cableado en Miami",
+    title: "WiFi empresarial y redes para negocios en Miami",
     description:
-      "Diseño e instalación de redes, cableado estructurado, Wi-Fi empresarial y servidores para negocios en Florida.",
+      "Diseño y soporte de redes y WiFi empresarial para restaurantes y pequeños negocios. Consulta atención en Miami y zonas cercanas.",
   },
   "/seguridad-y-control/": {
-    title: "Cámaras y control de acceso para empresas en Miami",
+    title: "Instalación de cámaras de seguridad para empresas",
     description:
-      "Videovigilancia, cámaras con acceso remoto, control de acceso y respaldos para empresas de Miami. Integra la seguridad de tu negocio con DataLink.",
+      "Revisión e instalación de cámaras de seguridad para negocios. Consulta disponibilidad en Miami, Homestead y Cutler Bay.",
   },
   "/soporte-it/": {
-    title: "Soporte técnico IT para empresas en Miami",
+    title: "Soporte IT para pequeñas empresas en Miami",
     description:
-      "Soporte IT remoto y presencial, mantenimiento de equipos y solución de problemas de red, correo y POS en Florida.",
+      "Soporte IT para equipos, redes y POS. Atención remota y visitas coordinadas en Miami, Homestead y Cutler Bay según disponibilidad.",
   },
   "/soluciones/": {
     title: "Servicios tecnológicos para empresas en Miami",
@@ -49,9 +49,9 @@ export const searchContent: Record<
       "Soluciones para restaurantes, almacenes, comercios y oficinas en Miami: POS, redes, cámaras, automatización y software conectado.",
   },
   "/industrias/restaurantes/": {
-    title: "POS, Wi-Fi y tecnología para restaurantes en Miami",
+    title: "Soporte POS, WiFi y automatización para restaurantes",
     description:
-      "Conecta punto de venta, reservas, Wi-Fi, cámaras y atención con IA en tu restaurante. Infraestructura y soporte para restaurantes en Miami.",
+      "Soporte POS, WiFi, cámaras y automatización para restaurantes en Miami y zonas cercanas. Solicita una evaluación gratuita.",
   },
   "/industrias/warehouse/": {
     title: "Cámaras con IA para productividad en almacenes",

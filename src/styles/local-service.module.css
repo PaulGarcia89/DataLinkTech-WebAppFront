@@ -1,0 +1,7 @@
+.content { max-width: 820px; }
+.content h2 { margin: var(--s-4) 0; color: var(--text-strong); font-size: clamp(1.75rem, 3vw, 2.4rem); line-height: 1.2; }
+.content p:not([class]) { margin: var(--s-4) 0; color: var(--text); line-height: 1.7; }
+.content ul { display: grid; gap: var(--s-3); margin: var(--s-5) 0; padding-left: 1.25rem; list-style: disc; line-height: 1.6; }
+.content li::marker { color: var(--accent-ink); }
+.link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-ink); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+.link:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }

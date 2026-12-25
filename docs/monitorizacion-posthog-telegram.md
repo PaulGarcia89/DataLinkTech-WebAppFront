@@ -1,0 +1,41 @@
+# Monitoreo PostHog y Telegram: configuración pendiente
+
+**Estado: no activar en producción todavía.** El frontend es una exportación estática en Vercel y no tiene API propia. No se ha conectado PostHog ni Telegram ni se ha verificado la compatibilidad del destino webhook. El receptor es un servicio Node 24 separado, no una ruta de Next.js ni una función de Vercel. Requiere una máquina o contenedor siempre disponible con disco persistente, TLS y proxy inverso; no depende de la Mac del propietario. No se ha configurado ni probado ese despliegue.
+
+```mermaid
+flowchart LR
+  A[Web estática con consentimiento] -->|eventos permitidos| P[Proxy de privacidad preparado]
+  P --> H[PostHog]
+  H -->|destino webhook y mapeo por verificar| W[Receptor Node + SQLite persistente]
+  W -->|cola y reintentos| T[Telegram Bot]
+  C[Sistema autorizado de contactos / citas] -. confirmación autenticada pendiente .-> W
+```
+
+## Privacidad y activación
+
+- La nueva versión del consentimiento vuelve a pedir permiso antes de activar la analítica. El SDK se carga solo con consentimiento, clave pública y `NEXT_PUBLIC_POSTHOG_PROXY_HOST` HTTPS configurados. La grabación, autocaptura, encuestas, excepciones, flags y pageviews automáticos están desactivados; `before_send` permite únicamente eventos y propiedades explícitos. Las rutas tienen lista cerrada; las fuentes son categorías, no UTMs libres. La sesión usa un UUID aleatorio por pestaña, no huella digital. Se excluyen robots evidentes y `navigator.webdriver` de forma aproximada.
+- **El proxy de privacidad está implementado y probado con transporte simulado, pero aún no está desplegado ni verificado con PostHog.** Acepta solo el origen HTTPS configurado y reenvía únicamente eventos y propiedades permitidos a un destino fijo de PostHog; no reenvía IP ni cabeceras del cliente. Debe quedar detrás de HTTPS con límites adicionales y sin registros de IP o datos personales. Auditar las solicitudes reales del SDK y configurar en PostHog la opción de descartar IP. El SDK indica que `ip: false` ya no evita la captura. El servidor PostHog verá al menos la IP de salida del proxy, no debe recibir la IP del visitante. No poner un host directo de PostHog en la variable.
+- Revisar la política de privacidad, transferencias, consentimiento y retención con el responsable del negocio antes de activar. No registrar contenidos de formularios ni URLs con parámetros. El identificador de sesión es por pestaña; no se ha implementado un identificador persistente de visitante único entre sesiones.
+- Los clics son eventos de interés. No se emite `contact_form_submitted` ni `appointment_confirmed` desde el navegador. El formulario previo depende de una cuenta Formspree no verificada y no existe confirmación de citas. Para evitar falsos leads, el receptor rechaza conversiones en `/webhook`; `/verified-conversion` exige otro secreto y solo debe conectarse a una fuente que demuestre recepción o confirmación real. Aún falta esa integración autoritativa y, si se requiere el evento en PostHog, un emisor servidor igualmente autenticado y sujeto a consentimiento.
+
+## PostHog
+
+Crear un proyecto con el plan y región aprobados; obtener la clave pública de proyecto y guardar `NEXT_PUBLIC_POSTHOG_KEY` y `NEXT_PUBLIC_POSTHOG_PROXY_HOST` en el entorno de Vercel correspondiente. Las variables `NEXT_PUBLIC_` se incorporan al build y requieren recompilación. No poner tokens privados allí. El destino de PostHog debe ser capaz de enviar cabecera `Authorization: Bearer <WEBHOOK_SECRET>` y transformar cada evento al contrato siguiente. La documentación externa de PostHog no fue accesible desde este entorno: confirmar en su documentación actual que el destino permite cabeceras, transformación, reintentos y esquema, y probar con datos sintéticos antes de activarlo. No se ha verificado que todos los eventos del SDK lleguen en el formato esperado ni la latencia o cuota del plan.
+
+Contrato JSON del receptor: `id` (UUID del evento, estable en reintentos), `event`, `session_id` (UUID), `path` (ruta permitida), `event_time` (ISO UTC con milisegundos), y opcionalmente `previous_path`, `service`, `device`, `source`. Se descartan las propiedades adicionales; se rechazan rutas y categorías desconocidas. Eventos admitidos: `visitor_session_started`, `page_viewed`, `service_viewed`, `pricing_viewed`, `evaluation_clicked`, `whatsapp_clicked`, `demo_requested`, `contact_form_started`; las dos conversiones verificadas usan el endpoint separado. La ruta HTTPS pública debe terminar en `/webhook`. El receptor escucha solo en loopback y necesita proxy inverso TLS con límites de tamaño, tiempos y acceso, y sin registrar solicitudes ni credenciales.
+
+## Telegram y servicio
+
+Crear un bot mediante BotFather en Telegram, guardar el token como secreto del servicio y abrir conversación desde la cuenta de destino. Obtener el chat ID usando la API oficial `getUpdates` desde un entorno privado sin mostrar ni registrar token, respuesta completa o contenido de conversaciones; una vez identificado, guardar el ID como secreto. Probar con un chat de pruebas autorizado. Nunca guardar el token en Git ni en el navegador.
+
+El proxy se habilita con `POSTHOG_PROXY_ENABLED=true`, `POSTHOG_PROJECT_KEY` (la clave pública de proyecto), `POSTHOG_REGION=us` o `eu` y `POSTHOG_ALLOWED_ORIGIN` con el origen HTTPS exacto de la web, sin ruta ni barra final. Se ofrece en `/e/` junto con el receptor; el servicio requiere también toda la configuración de alertas para arrancar. En el servicio: `ALERTS_ENABLED=true`, `ALERT_LEVEL=full` (alternativas `commercial`, `conversions`), `ALERT_RATE_PER_MINUTE`, `ALERT_DB_PATH` en un volumen persistente, `WEBHOOK_SECRET` y un `CONVERSION_WEBHOOK_SECRET` distinto de al menos 32 caracteres, además de `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID`. Arranque: `node services/visitor-alerts/server.mjs`. Una sola instancia por base SQLite; no usar filesystem efímero de funciones serverless. La cola persiste, deduplica por ID, procesa hasta una alerta por segundo y mantiene las alertas pendientes y reintenta con espera exponencial y `Retry-After`. Entrega de Telegram es al menos una vez: un fallo de red después de que Telegram acepte puede duplicar un mensaje. Limitar volumen implica 429 al remitente; confirmar sus reintentos. Configurar monitoreo externo de disponibilidad, tamaño de disco, filas `failed` y `pending`, cuotas y alertas operativas. Faltan políticas de caducidad y respaldo de la base antes de producción.
+
+## Panel comercial
+
+En PostHog crear gráficos con `visitor_session_started` (sesiones; no visitantes únicos entre sesiones), `page_viewed` por `path`, `service_viewed` por `service`, y fuente por `source`. Contar `evaluation_clicked` y `whatsapp_clicked` por período y fuente. Crear embudo visita → servicio → evaluación/WhatsApp → `contact_form_submitted` solo cuando exista emisor servidor verificado, agrupando por `session_id`; una cita confirmada requiere integración independiente. Tasa de conversión: sesiones con lead confirmado / sesiones elegibles, mismo período y canal. No confundir clic con lead. Validar que el plan y el modelo de datos de PostHog permiten correlacionar por `session_id` antes de confiar en el panel.
+
+## Verificación
+
+`node --test tests/visitor-alerts.test.mjs tests/privacy-proxy.test.mjs` usa transporte simulado y base en memoria; no envía a Telegram ni PostHog. Antes de desplegar, verificar con tráfico sintético: consentimiento aceptado y rechazado, revocación, SPA y recargas, origen, payloads reales sin datos sensibles, autenticación, reintentos del destino, deduplicación entre reinicios, caída de Telegram, límite de cuota y confirmaciones del proveedor de leads/citas. Revisar las variables para cada entorno de Vercel y servicio, y probar con una cuenta y chat de pruebas. No se ha completado esa validación extremo a extremo.
+
+Referencias para comprobar versiones y contratos antes de activar: [SDK JavaScript de PostHog](https://posthog.com/docs/libraries/js), [destinos de datos de PostHog](https://posthog.com/docs/cdp/destinations), [Telegram Bot API](https://core.telegram.org/bots/api) y [variables de entorno en Vercel](https://vercel.com/docs/environment-variables). La conectividad a la documentación de PostHog devolvió 403 durante esta tarea.

@@ -1,3 +1,4 @@
+import { CustomQuote } from "@/components/custom-quote";
 import { ServiceHero } from "@/components/service-landing/service-hero";
 import { CTA } from "@/components/footer";
 import { StructuredData } from "@/components/structured-data";
@@ -70,12 +71,10 @@ export default function WebDesign() {
             Después acordamos páginas, idiomas, integraciones, revisiones y
             criterios de entrega.
           </p>
-          <h3>¿Cuánto cuesta y cuánto tarda?</h3>
+          <h3>Cotización personalizada</h3>
           <p>
             Depende del número de páginas, contenido disponible e integraciones.
-            Tras revisar esos puntos preparamos una propuesta con precio, etapas
-            y responsabilidades; no publicamos una tarifa que no corresponda a
-            tu alcance.
+            Tras revisar esos puntos preparamos una propuesta con etapas y responsabilidades adaptadas a tu proyecto.
           </p>
           <h3>¿Qué recibo al finalizar?</h3>
           <p>
@@ -99,6 +98,7 @@ export default function WebDesign() {
           </aside>
         </div>
       </section>
+      <CustomQuote service="diseno-web" />
       <CTA />
     </>
   );
