@@ -46,7 +46,7 @@ Cada sección declara un plano (`plane-deep`, `plane-navy`, `plane-paper`, `plan
 - Logo horizontal original: `public/datalink-logo.png`.
 - Isotipo con fondo transparente para fondos oscuros: `public/datalink-isotipo.png`.
 - Imagen social: `public/opengraph-image.png`, regenerable con `node scripts/generate-og.mjs`.
-- Correo: `datalinkprotech@gmail.com`.
+- Correo corporativo: `info@datalinkcorporation.com` (configurado en `src/lib/content.ts`).
 - Teléfono y WhatsApp: `+1 (786) 402-2741`.
 
 El formulario envía solicitudes al formulario Formspree configurado y muestra confirmación únicamente cuando el proveedor las acepta. No existe un backend propio ni almacenamiento de consultas en el sitio. La notificación al buzón debe comprobarse por separado en Formspree y en el correo receptor. WhatsApp, teléfono y el correo directo son alternativas.

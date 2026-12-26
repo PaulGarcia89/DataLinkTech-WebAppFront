@@ -2,7 +2,7 @@
 
 ## Estado actual
 
-- Formspree creado: `mgavrann`, receptor verificado `datalinkprotech@gmail.com`.
+- Formspree creado: `mgavrann`. El flujo aún usa su receptor anterior. Se agregó `info@datalinkcorporation.com` a las direcciones vinculadas, pero está pendiente la verificación desde Zoho Mail y su selección en el flujo. No se ha confirmado entrega al buzón nuevo.
 - Google Calendar: consultas de 30 minutos todos los días, 08:00–22:00,
   zona America/New_York. Teléfono obligatorio y canal preferido (teléfono,
   SMS o WhatsApp). Antelación mínima 4 horas, máximo 60 días.
@@ -15,13 +15,13 @@
 
 1. El propietario crea su cuenta y formulario en https://formspree.io/,
    revisa las condiciones y el plan disponible, y verifica su correo receptor.
-2. Configurar el receptor datalinkprotech@gmail.com en el panel del proveedor.
+2. Configurar `info@datalinkcorporation.com` como receptor del formulario en Formspree y completar la verificación solicitada desde Zoho Mail.
 3. Configurar dominios permitidos y protección antispam en el proveedor.
 4. Añadir en Vercel > Settings > Environment Variables (Production):
    NEXT_PUBLIC_FORMSPREE_ENDPOINT con el endpoint público /f/ID del formulario.
    No utilizar una API key privada. No activar CAPTCHA sin integrar su token.
 5. Recompilar Production. El botón cambia a «Enviar consulta» automáticamente.
-6. Enviar una consulta de prueba consentida, comprobar recepción real y respuesta.
+6. Después de verificar y seleccionar el nuevo receptor, enviar una consulta sintética, comprobar recepción en Zoho Mail y respuesta.
    Probar campos obligatorios, correo inválido, fallo de red y límites. La web
    muestra éxito únicamente con respuesta satisfactoria del proveedor; conserva
    los datos tras un error. El envío cuenta contra la cuota del plan elegido.

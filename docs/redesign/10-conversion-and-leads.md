@@ -17,7 +17,7 @@ Auditoría del código y la documentación local; no se han probado proveedores 
 | Consentimiento | `analytics-consent.tsx` y clave en `analytics.ts` | Preferencia local de estadísticas con aceptar/rechazar y retirada; publicidad no está activada en esta implementación. No equivale a un sistema general de consentimiento comercial o publicitario. |
 | UTM / atribución | Búsqueda en fuentes | No se encontró captura ni persistencia comercial de UTM. No se habilitó en 10A. |
 | CRM, ManyChat, webhooks, n8n/Make | Búsqueda en fuentes de aplicación | Sin integración activa identificada. `docs/commercial-ecosystem.md` menciona un registro manual independiente, no una integración automática de la web. |
-| Variables públicas | `.env.example`, `integrations.ts`, formulario | `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_FORMSPREE_ENDPOINT`, `NEXT_PUBLIC_BOOKING_URL`; se incorporan al compilar. La configuración efectiva de Vercel no fue inspeccionada. Ninguna variable pública debe contener secretos. |
+| Variables públicas | `.env.example`, `integrations.ts`, formulario | `NEXT_PUBLIC_FORMSPREE_ENDPOINT`, `NEXT_PUBLIC_BOOKING_URL`; se incorporan al compilar. El correo corporativo se centraliza en `contact.email` dentro de `src/lib/content.ts`. La configuración efectiva de Vercel no fue inspeccionada. Ninguna variable pública debe contener secretos. |
 | SaaS | Componentes de plataforma y `docs/redesign/07*` | Existe presentación comercial; no se ha verificado un configurador real conectado al producto ni se implementa transmisión de módulos. No asumir funciones, disponibilidad o precios. |
 
 ## Arquitectura recomendada

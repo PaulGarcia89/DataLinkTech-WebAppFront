@@ -24,7 +24,7 @@ La portada actual abre con el mensaje correcto y enseguida distribuye la atenci�
 | Estilos            | `globals.css`, aproximadamente 16 KB, reglas mayormente en líneas largas  | Separar tokens, base y estilos de componentes; eliminar sobrescrituras históricas |
 | Marca              | Logo PNG 2172 × 724, aproximadamente 352 KB; Poppins y Montserrat locales | Conservar identidad; preparar variantes de uso y recursos optimizados             |
 | SEO                | Canonical con www, OG/Twitter, Organization, Service, sitemap, robots     | Preservar y ampliar contenido local sin relleno de palabras clave                 |
-| Contacto           | WhatsApp, teléfono, Gmail y formulario mailto                             | Preservar enlaces; distinguir preparación de correo de envío efectivo             |
+| Contacto           | WhatsApp, teléfono, correo corporativo y formulario mailto                 | Preservar enlaces; distinguir preparación de correo de envío efectivo             |
 | Hosting            | Vercel conectado a GitHub; dominio/DNS en Cloudflare                      | Mantener; README aún describe Cloudflare Pages y debe corregirse                  |
 | Analítica/reservas | No hay implementaciones de GA4, Meta ni agenda en el código               | Dependencias separadas: faltan cuentas/IDs/proveedor                              |
 

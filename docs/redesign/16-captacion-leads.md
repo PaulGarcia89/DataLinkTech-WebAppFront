@@ -8,9 +8,9 @@ El envío usa HTTPS directamente al endpoint público del proveedor, sin credenc
 
 ## Pendiente de comprobar antes de desplegar
 
-- Comprobar en el panel Formspree que las dos pruebas sintéticas aparecen y que se recibió la notificación en `datalinkprotech@gmail.com`; confirmar alertas, dominios admitidos, cuota y reglas de validación del proveedor.
+- Cambiar el destinatario del formulario Formspree a `info@datalinkcorporation.com`, verificarlo desde Zoho Mail y enviar una consulta sintética para comprobar que llega al buzón. Confirmar alertas, dominios admitidos, cuota y reglas de validación del proveedor.
 - Verificar y configurar en Formspree la protección antispam y las reglas de validación del lado del proveedor. Un honeypot y validación del navegador no protegen por sí solos de solicitudes directas. Formspree documenta [honeypot y protección de spam](https://help.formspree.io/articles/building-your-form/honeypot-spam-filtering/).
 - La prevención de dobles clics solo funciona en la sesión actual. No se ha verificado un mecanismo de idempotencia de extremo a extremo; reintentos tras una respuesta perdida pueden duplicar solicitudes. Se necesita soporte del proveedor o un backend seguro para garantizar deduplicación.
 - La titularidad operativa del número de WhatsApp está documentada en la configuración del sitio; no se verificó externamente en esta fase. Confirmar con el propietario antes de publicarlo como verificado.
 - Validar la política de privacidad aplicable, retención y tratamiento de datos con Formspree. No se ha inspeccionado la configuración efectiva de Vercel ni probado un dominio desplegado.
-- No se ejecutaron pruebas de entrega en Gmail, rate limiting real, CAPTCHA, fallos de red ni integración con un CRM. No afirmar que las notificaciones llegan o que las protecciones están activadas hasta comprobarlo.
+- No se ejecutaron pruebas de entrega al nuevo buzón de Zoho Mail, rate limiting real, CAPTCHA, fallos de red ni integración con un CRM. No afirmar que las notificaciones llegan o que las protecciones están activadas hasta comprobarlo.

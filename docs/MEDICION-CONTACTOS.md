@@ -23,7 +23,7 @@ contacto se reenvían solo con consentimiento guardado. El evento DOM local
 | contact_whatsapp_click | Apertura de WhatsApp; no confirma un mensaje |
 | contact_email_click | Apertura del cliente de correo |
 | booking_open | Apertura del calendario; NO es una reserva confirmada |
-| contact_form_success | Formspree aceptó el envío; no confirma entrega en Gmail |
+| contact_form_success | Formspree aceptó el envío; no confirma entrega en el buzón receptor |
 
 Solo se transmiten nombre fijo del evento, ruta sin query/hash e idioma.
 Nunca se incluyen nombre, email, teléfono, mensaje o valores del formulario.

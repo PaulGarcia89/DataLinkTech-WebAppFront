@@ -1,7 +1,7 @@
 export const siteUrl = "https://www.datalinkcorporation.com";
 
 export const contact = {
-  email: "datalinkprotech@gmail.com",
+  email: "info@datalinkcorporation.com",
   phone: "+1 (786) 402-2741",
   tel: "+17864022741",
   whatsapp: "https://wa.me/17864022741",

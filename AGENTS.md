@@ -40,7 +40,7 @@ Tokens: `src/styles/tokens.css` → imported in `src/app/globals.css`
 ### Content
 - All site content: `src/lib/content.ts` (services, sectors, method, pillars, contact)
 - Change text there → updates everywhere
-- Contact form uses `mailto:` (no backend). Recipient configurable via `NEXT_PUBLIC_CONTACT_EMAIL` at build time.
+- Contact form posts to Formspree (`src/i18n/integrations.ts`). Public contact email and JSON-LD email share `contact.email` in `src/lib/content.ts`; Formspree notification recipients are configured separately in its dashboard and require mailbox verification.
 
 ### Fonts
 Local via `next/font` in `src/app/layout.tsx`: Poppins (display) + Montserrat (text). No Google Fonts requests.
