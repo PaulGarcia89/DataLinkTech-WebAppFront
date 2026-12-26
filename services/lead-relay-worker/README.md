@@ -1,0 +1,11 @@
+# DataLink D1 conversion relay — isolated preview
+
+This Worker is an alternative to the SQLite-volume Node relay for the **confirmed CRM conversion** endpoints only. It is not a replacement for the existing PostHog proxy or visitor webhook. Use a separate Cloudflare Workers Free project and a D1 binding named `DB`; apply `schema.sql` to a new empty D1 database. Do not migrate live data yet.
+
+Configure `ALERT_MODE=preview` and a separate randomly generated, at least 32-character secret named `CONVERSION_WEBHOOK_SECRET`. In preview the authenticated GET /health reads D1, POST /lead-rate-limit increments shared visitor-specific and global counters, and POST /verified-conversion persists approved event fields, without any Telegram delivery. Use synthetic UUIDs and CRM record IDs only. All requests require a Bearer token. The Worker does not accept names, email, phone, form messages, raw IP addresses, or arbitrary URLs; Vercel computes the visitor bucket HMAC separately. Never commit credentials.
+
+For an authorized integration preview, set the matching Vercel Preview-only variables `LEAD_RELAY_URL`, `CONVERSION_WEBHOOK_SECRET`, `LEAD_RATE_HASH_SECRET`, `NEXT_PUBLIC_LEAD_PROVIDER=hubspot` and `LEAD_PROVIDER=hubspot` only after setup is verified. Leave production unchanged. Do not enable phone-only until the HubSpot historical phone index is verified. The existing app’s test-token secret stays on the server.
+
+The `telegram` mode and scheduled handler are implemented but **not enabled or validated on a real provider**. Before activation, test Telegram using authorized synthetic data and configure a private bot/chat, schedule, retention, quota/error monitoring and reconciliation. No exact-once guarantee applies to Telegram itself if a response is lost after delivery; D1 deduplicates acceptance and leases work to a single sender; expired leases can be reclaimed. Preview never sends messages. Avoid publicly reachable unauthenticated preview routes. Remove/revoke temporary credentials and resources after the test with approval.
+
+Local test: `node --test tests/lead-relay-worker.test.mjs` (Node 24). The adapter runs the exact SQLite statements on SQLite, not on Cloudflare D1; real D1/API smoke testing remains separate. No dependency installation or token is needed.
