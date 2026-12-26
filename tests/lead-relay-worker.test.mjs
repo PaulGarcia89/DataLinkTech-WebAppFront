@@ -4,7 +4,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {readFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
-import worker,{handle,rate,enqueue,deliverOne,normalize} from '../services/lead-relay-worker/worker.mjs';
+import worker,{handle,rate,enqueue,deliverOne} from '../services/lead-relay-worker/worker.mjs';
 const schema=readFileSync(new URL('../services/lead-relay-worker/schema.sql',import.meta.url),'utf8');
 function adapter(path=':memory:'){
   const db=new DatabaseSync(path);db.exec(schema);
@@ -85,4 +85,31 @@ test('expired lease can be reclaimed after interrupted invocation',async()=>{
  assert.equal(await deliverOne(db,async()=>{},now+59999),false);
  assert.equal(await deliverOne(db,async()=>{},now+60000),true);
  assert.equal((await db.prepare('SELECT status FROM events WHERE id=?').bind(e.id).first()).status,'sent');db.close();
+});
+
+// Native email binding is mocked. Only internal destination and a CRM link are sent.
+test('email-test delivers only selected QA event; real leads remain pending',async()=>{
+ const db=adapter(),real=lead(undefined,'55555'),qa=lead(undefined,'12345');
+ await enqueue(db,real);await enqueue(db,qa);const sends=[];
+ const e={...env(db),ALERT_MODE:'email-test',ALERT_TEST_EVENT_ID:qa.id,EMAIL:{send:async msg=>{sends.push(msg);return {messageId:'fixture'}}}};
+ await worker.scheduled({},e);await worker.scheduled({},e);
+ assert.equal(sends.length,1);assert.equal(sends[0].to,'info@datalinkcorporation.com');assert.equal(sends[0].from,'notificaciones@alerts.datalinkcorporation.com');
+ assert.match(sends[0].subject,/PRUEBA/);assert.match(sends[0].text,/12345$/);assert.doesNotMatch(sends[0].text,/55555/);
+ assert.equal((await db.prepare('SELECT status FROM events WHERE id=?').bind(qa.id).first()).status,'sent');
+ assert.equal((await db.prepare('SELECT status FROM events WHERE id=?').bind(real.id).first()).status,'pending');db.close();
+});
+test('email mode queues and immediately claims once; failure retries; provider acceptance tracked',async()=>{
+ const db=adapter(),q=lead();const sends=[];const pending=[];
+ const e={...env(db),ALERT_MODE:'email',EMAIL:{send:async msg=>{sends.push(msg);if(sends.length===1)throw new Error('mock error');return{messageId:'fixture'}}}};
+ const ctx={waitUntil:p=>pending.push(p)};
+ const r=await handle(req('/verified-conversion',q),e,ctx);assert.equal(r.status,202);await Promise.all(pending);
+ let row=await db.prepare('SELECT status,attempts FROM events WHERE id=?').bind(q.id).first();assert.equal(row.status,'pending');assert.equal(row.attempts,1);
+ await db.prepare('UPDATE events SET next_attempt=0 WHERE id=?').bind(q.id).run();await worker.scheduled({},e);
+ assert.equal((await db.prepare('SELECT status FROM events WHERE id=?').bind(q.id).first()).status,'sent');
+ assert.equal((await handle(req('/verified-conversion',q),e,ctx)).status,202);assert.equal(sends.length,2);assert.equal(sends[1].subject,'DataLink | Nuevo prospecto');db.close();
+});
+test('missing email binding never stops lead intake or releases pending events',async()=>{
+ const db=adapter(),q=lead();const e={...env(db),ALERT_MODE:'email'};
+ assert.equal((await handle(req('/verified-conversion',q),e)).status,202);await worker.scheduled({},e);
+ assert.equal((await db.prepare('SELECT status FROM events WHERE id=?').bind(q.id).first()).status,'pending');db.close();
 });

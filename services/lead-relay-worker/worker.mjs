@@ -71,14 +71,14 @@ export async function enqueue(db,event,now=Date.now(),limit=60) {
   const raced=await db.prepare('SELECT body FROM events WHERE id=?').bind(event.id).first();
   return raced?(same(raced)?'duplicate':'conflict'):'limited';
 }
-export async function deliverOne(db,send,now=Date.now()) {
+export async function deliverOne(db,send,now=Date.now(),onlyId=null) {
   const lease=crypto.randomUUID();
   const row=await db.prepare(`
     UPDATE events SET status='sending',lease_until=?,lease_token=?
     WHERE id=(SELECT id FROM events WHERE
-       (status='pending' AND next_attempt<=?) OR (status='sending' AND lease_until<=?)
-       ORDER BY created LIMIT 1) RETURNING id,body,attempts
-  `).bind(now+60000,lease,now,now).first();
+       ((status='pending' AND next_attempt<=?) OR (status='sending' AND lease_until<=?))
+       AND (? IS NULL OR id=?) ORDER BY created LIMIT 1) RETURNING id,body,attempts
+  `).bind(now+60000,lease,now,now,onlyId,onlyId).first();
   if(!row)return false;
   try {
     await send(JSON.parse(row.body));
@@ -92,10 +92,10 @@ export async function deliverOne(db,send,now=Date.now()) {
 }
 function configured(env) {
   if(!env.DB || typeof env.CONVERSION_WEBHOOK_SECRET!=='string'||env.CONVERSION_WEBHOOK_SECRET.length<32) return false;
-  if(env.ALERT_MODE==='preview') return true;
+  if(['preview','email','email-test'].includes(env.ALERT_MODE)) return true;
   return env.ALERT_MODE==='telegram' && typeof env.TELEGRAM_BOT_TOKEN==='string' && env.TELEGRAM_BOT_TOKEN.length>20 && /^-?\d+$/.test(env.TELEGRAM_CHAT_ID||'');
 }
-export async function handle(request,env) {
+export async function handle(request,env,ctx) {
   try {
     if(!configured(env)) return j(503,{code:'not_configured'});
     if(!await authorized(request,env.CONVERSION_WEBHOOK_SECRET))return j(401,{code:'unauthorized'});
@@ -113,6 +113,9 @@ export async function handle(request,env) {
     if(path==='/verified-conversion'){
       const event=normalize(await body(request));
       const result=await enqueue(env.DB,event);
+      if(result==='accepted' && canEmail(env) && ctx?.waitUntil && (env.ALERT_MODE==='email' || event.id===env.ALERT_TEST_EVENT_ID)) {
+        ctx.waitUntil(deliverOne(env.DB,e=>sendEmail(env,e),Date.now(),event.id).catch(()=>{}));
+      }
       return j(result==='conflict'?409:result==='limited'?429:202,{result,mode:env.ALERT_MODE});
     }
     return j(404);
@@ -125,14 +128,33 @@ async function telegram(env,event) {
   if(!r.ok){const error=new Error('delivery_failed');error.retryAfterMs=Math.max(0,Number(r.headers.get('retry-after'))||0)*1000;throw error;}
   if(!(await r.json()).ok)throw new Error('delivery_failed');
 }
-export default {
+// Fixed internal destination; the Cloudflare binding also restricts the recipient.
+const EMAIL_TO='info@datalinkcorporation.com';
+const EMAIL_FROM='notificaciones@alerts.datalinkcorporation.com';
+function canEmail(env){
+  return ['email','email-test'].includes(env.ALERT_MODE) && typeof env.EMAIL?.send==='function' &&
+    (env.ALERT_MODE!=='email-test' || (typeof env.ALERT_TEST_EVENT_ID==='string' && uuid.test(env.ALERT_TEST_EVENT_ID)));
+}
+async function sendEmail(env,event){
+  if(!canEmail(env) || (env.ALERT_MODE==='email-test' && event.id!==env.ALERT_TEST_EVENT_ID)) throw new Error('email_not_ready');
+  const link='https://app-na2.hubspot.com/contacts/248534843/record/0-3/'+event.crm_deal_id;
+  const result=await env.EMAIL.send({from:EMAIL_FROM,to:EMAIL_TO,
+    subject:'DataLink | Nuevo prospecto'+(env.ALERT_MODE==='email-test'?' (PRUEBA)':''),
+    text:'Se registró una solicitud de evaluación tecnológica. Consulta la oportunidad en HubSpot: '+link});
+  if(typeof result?.messageId!=='string' || !result.messageId)throw new Error('email_not_accepted');
+  // The D1 sent status indicates provider acceptance, not final mailbox delivery.
+}
+const worker={
   fetch:handle,
   async scheduled(_controller,env){
     if(!configured(env))return;
-    // Preview never attempts delivery, even if a Telegram token were accidentally present.
-    if(env.ALERT_MODE!=='telegram')return;
-    // One claimed item per invocation avoids overlapping or exceeding the free CPU budget.
-    await deliverOne(env.DB,event=>telegram(env,event));
+    // Preview never attempts delivery. Email-test claims only the designated QA UUID.
+    if(canEmail(env)) {
+      await deliverOne(env.DB,event=>sendEmail(env,event),Date.now(),env.ALERT_MODE==='email-test'?env.ALERT_TEST_EVENT_ID:null);
+    } else if(env.ALERT_MODE==='telegram') {
+      await deliverOne(env.DB,event=>telegram(env,event));
+    } else return;
     await env.DB.prepare('DELETE FROM lead_rate WHERE started <= ?').bind(Date.now()-600000).run();
   }
 };
+export default worker;
