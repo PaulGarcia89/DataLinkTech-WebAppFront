@@ -49,7 +49,9 @@ Cada sección declara un plano (`plane-deep`, `plane-navy`, `plane-paper`, `plan
 - Correo corporativo: `info@datalinkcorporation.com` (configurado en `src/lib/content.ts`).
 - Teléfono y WhatsApp: `+1 (786) 402-2741`.
 
-El formulario envía solicitudes al formulario Formspree configurado y muestra confirmación únicamente cuando el proveedor las acepta. No existe un backend propio ni almacenamiento de consultas en el sitio. La notificación al buzón debe comprobarse por separado en Formspree y en el correo receptor. WhatsApp, teléfono y el correo directo son alternativas.
+El formulario envía solicitudes a Formspree y después sincroniza el lead con HubSpot por la función servidor `api/hubspot-lead.mjs`. La confirmación completa solo aparece si ambos pasos responden como aceptados; si HubSpot falla, el formulario conserva los datos y permite reintentar la sincronización sin volver a enviar la notificación de Formspree. Formspree conserva la notificación por correo; su destinatario y entrega deben verificarse en el panel y el buzón. El sitio no implementa un CRM ni un almacén de leads propio. WhatsApp, teléfono y correo directo siguen disponibles.
+
+En Vercel, `vercel.json` sirve `out/` como sitio estático y despliega la función `/api/hubspot-lead`. El token `HUBSPOT_ACCESS_TOKEN` debe existir solo como secreto de runtime del servidor. Para validar la lógica sin credenciales, ejecuta `npm run test:hubspot`; el E2E con proveedores interceptados se ejecuta con `npm run test:e2e:journeys`.
 
 Los textos son una propuesta y deben revisarse antes de publicar. No se incluyen cifras comerciales, plazos ni testimonios inventados. La configuración incluye títulos por página, datos estructurados, sitemap, robots, página 404, navegación móvil y respeto a la preferencia de movimiento reducido.
 

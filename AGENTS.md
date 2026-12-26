@@ -1,7 +1,7 @@
 # DataLink Tech Corp — Agent Instructions
 
 ## Project Overview
-Next.js 16 (App Router) static export site in Spanish with English i18n. Published to Vercel. 12 pages, no backend.
+Next.js 16 (App Router) static export site in Spanish with English i18n. Published to Vercel. The static pages use one root Vercel server function for HubSpot lead sync; no custom CRM or lead database is maintained.
 
 ## Key Commands
 ```bash
@@ -40,7 +40,7 @@ Tokens: `src/styles/tokens.css` → imported in `src/app/globals.css`
 ### Content
 - All site content: `src/lib/content.ts` (services, sectors, method, pillars, contact)
 - Change text there → updates everywhere
-- Contact form posts to Formspree (`src/i18n/integrations.ts`). Public contact email and JSON-LD email share `contact.email` in `src/lib/content.ts`; Formspree notification recipients are configured separately in its dashboard and require mailbox verification.
+- Contact form posts first to Formspree (`src/i18n/integrations.ts`), then syncs accepted requests through the root Vercel function `api/hubspot-lead.mjs`. Public contact email and JSON-LD email share `contact.email` in `src/lib/content.ts`; Formspree notification recipients are configured separately in its dashboard and require mailbox verification.
 
 ### Fonts
 Local via `next/font` in `src/app/layout.tsx`: Poppins (display) + Montserrat (text). No Google Fonts requests.
@@ -53,16 +53,19 @@ Local via `next/font` in `src/app/layout.tsx`: Poppins (display) + Montserrat (t
 All use `useSyncExternalStore` for `prefers-reduced-motion` to avoid hydration mismatch.
 
 ### Static Export Config
-`next.config.ts`: `output: 'export'`, `trailingSlash: true`, `images: { unoptimized: true }`
+`next.config.ts`: `output: 'export'`, `trailingSlash: true`, `images: { unoptimized: true }`. `vercel.json` uses the `Other` preset to serve the `out/` static export and build the root `api/` Vercel function; this handler is not a Next.js Route Handler.
 
 ### ESLint Ignores
 `eslint.config.mjs` ignores: `src/generated/**`, `src/app/en/**`, `out/**`, `.next/**`, `next-env.d.ts`
 
-### No Tests
-No test suite exists. Validation is lint + typecheck + build + audit script.
+### Tests
+- `npm run test:hubspot` tests the Vercel handler with a simulated HubSpot API and fictitious data.
+- `npm run test:e2e:journeys` intercepts both Formspree and HubSpot requests; it does not prove live CRM or email delivery.
+- Validation order: lint → typecheck → build → static audit. Run the mock tests when working on CRM submission handling.
 
 ## Architecture Notes
 - Route structure: `src/app/(es)/**` for Spanish, generated `src/app/en/**` for English
+- The only runtime server function is `api/hubspot-lead.mjs`, deployed by Vercel separately from the static Next export. Its token is runtime-only `HUBSPOT_ACCESS_TOKEN`; never add a `NEXT_PUBLIC_` variant.
 - Components in `src/components/**`, shared lib in `src/lib/**`
 - Path alias `@/*` → `./src/*`
 - CSS modules for component-scoped styles (e.g., `src/styles/platform.module.css`)
@@ -76,7 +79,7 @@ No test suite exists. Validation is lint + typecheck + build + audit script.
 - **Hydration mismatch**: Client components reading `prefers-reduced-motion` must use `useSyncExternalStore` (see `CoreSchematic`, `Reveal`)
 - **Language switch**: Preserves current page. Each page has `lang`, canonical, `hreflang`. Sitemap includes both languages.
 - **Audit script** expects exactly 38 pages and zero errors. Fails on missing anchors, broken local links, missing structured data, or incorrect canonical/hreflang.
-- **No API routes** — this is a purely static site.
+- **Vercel function boundary** — do not add dynamic Next.js Route Handlers while `output: 'export'` is enabled. The supported HubSpot handler is the root `api/hubspot-lead.mjs` function built through `vercel.json`; keep server secrets out of client code and test the function with mocks locally.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

@@ -7,6 +7,7 @@
     "build": "next build",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "test:hubspot": "node tests/hubspot-mock.test.mjs",
     "preview": "npx serve out",
     "test:e2e:journeys": "node tests/commercial-journeys.e2e.mjs",
     "i18n:generate": "node scripts/i18n/generate.mjs",

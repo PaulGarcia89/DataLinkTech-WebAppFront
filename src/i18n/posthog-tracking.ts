@@ -1,7 +1,7 @@
 /** Explicit, consent-gated events. Never pass text entered by a visitor here. */
 import { consentKey } from "./analytics";
 
-type EventName = "visitor_session_started" | "page_viewed" | "service_viewed" | "pricing_viewed" | "evaluation_clicked" | "whatsapp_clicked" | "demo_requested" | "contact_form_started";
+type EventName = "visitor_session_started" | "page_viewed" | "service_viewed" | "pricing_viewed" | "evaluation_clicked" | "whatsapp_clicked" | "demo_requested" | "contact_form_started" | "contact_form_success";
 const routes = new Set(["/", "/contacto/", "/soluciones/", "/industrias/", "/industrias/restaurantes/", "/industrias/warehouse/", "/plataforma/", "/ia-y-automatizacion/", "/marketing-digital/", "/software-a-medida/", "/redes-e-infraestructura/", "/seguridad-y-control/", "/soporte-it/", "/diseno-web/", "/nosotros/", "/guias/", "/medicion-de-productividad/"]);
 const serviceRoutes = new Set(["/ia-y-automatizacion/", "/marketing-digital/", "/software-a-medida/", "/redes-e-infraestructura/", "/seguridad-y-control/", "/soporte-it/", "/diseno-web/"]);
 const sessionKey = "datalink-monitor-session";
@@ -44,7 +44,7 @@ async function client() {
       advanced_disable_flags: true, disable_external_dependency_loading: true, capture_exceptions: false,
       person_profiles: "never", persistence: "sessionStorage", request_batching: false, disable_compression: true,
       before_send: (event) => {
-        if (!event || !["visitor_session_started", "page_viewed", "service_viewed", "pricing_viewed", "evaluation_clicked", "whatsapp_clicked", "demo_requested", "contact_form_started"].includes(event.event)) return null;
+        if (!event || !["visitor_session_started", "page_viewed", "service_viewed", "pricing_viewed", "evaluation_clicked", "whatsapp_clicked", "demo_requested", "contact_form_started", "contact_form_success"].includes(event.event)) return null;
         const props = event.properties || {};
         const allowed = ["token", "distinct_id", "$distinct_id", "session_id", "path", "previous_path", "service", "device", "source", "event_time"];
         event.properties = { ...Object.fromEntries(allowed.filter(k => k in props).map(k => [k, props[k]])), $process_person_profile: false };

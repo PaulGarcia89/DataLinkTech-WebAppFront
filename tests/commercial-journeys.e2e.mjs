@@ -22,8 +22,10 @@ const cases = [
 try {
   const page = await browser.newPage();
   const submissions = [];
+  const crmRequests = [];
   const blockedRequests = [];
   let failNextSubmission = false;
+  let failNextCrmRequest = false;
   await page.setRequestInterception(true);
   page.on('request', request => {
     if (request.url().startsWith('https://formspree.io/f/')) {
@@ -37,6 +39,15 @@ try {
       }
       return request.respond({ status: 200, headers: { 'access-control-allow-origin': '*', 'content-type': 'application/json' }, body: '{"ok":true}' });
     }
+    if (request.url() === `${origin}/api/hubspot-lead`) {
+      const payload = JSON.parse(request.postData() || '{}');
+      crmRequests.push(payload);
+      if (failNextCrmRequest) {
+        failNextCrmRequest = false;
+        return request.respond({ status: 502, headers: { 'content-type': 'application/json' }, body: '{"ok":false,"code":"crm_sync_failed"}' });
+      }
+      return request.respond({ status: 200, headers: { 'content-type': 'application/json' }, body: '{"ok":true,"contactId":"test-contact","dealId":"test-deal"}' });
+    }
     if (request.url().startsWith(origin)) return request.continue();
     blockedRequests.push(request.url());
     return request.abort();
@@ -48,6 +59,7 @@ try {
       const localizedPath = lang === 'en' ? `/en${item.path}` : item.path;
       const entryUrl = `${origin}${localizedPath}?utm_source=${item.source}&utm_medium=test&utm_campaign=ficticio`;
       await page.goto(entryUrl, { waitUntil: 'networkidle2' });
+      await page.evaluate(() => [...document.querySelectorAll('button')].find(button => /rechazar estadísticas|reject analytics/i.test(button.innerText))?.click());
       assert.match(await page.$eval('main', node => node.innerText), item.heading[lang], `${lang}/${item.id}: entry content`);
       assert.equal(await page.$eval('html', node => node.getAttribute('data-scroll-behavior')), 'smooth', `${lang}/${item.id}: Next navigation scroll behavior is declared`);
       assert.ok(await page.$('main h1'), `${lang}/${item.id}: one page H1 exists`);
@@ -78,11 +90,17 @@ try {
       await page.type('[name="name"]', `FICTICIO ${item.id.toUpperCase()}`);
       await page.type('[name="contact"]', `${item.id}@example.test`);
       await page.type('[name="company"]', `Negocio ficticio ${item.id}`);
-      await page.click('button[type="submit"]');
-      await page.waitForFunction(() => document.body.innerText.includes('Formspree recibió tu solicitud.') || document.body.innerText.includes('Formspree received your request.'));
+      if (lang === 'es' && item.id === 'pos') await page.$eval('form.form', form => { form.requestSubmit(); form.requestSubmit(); });
+      else await page.click('button[type="submit"]');
+      await page.waitForFunction(() => document.body.innerText.includes('Formspree recibió tu solicitud y quedó registrada en HubSpot.') || document.body.innerText.includes('Formspree received your request, and it was recorded in HubSpot.') || document.body.innerText.includes('No pudimos confirmar el envío.') || document.body.innerText.includes('We could not confirm the submission.') || document.body.innerText.includes('no pudimos confirmar la sincronización con HubSpot') || document.body.innerText.includes('could not confirm the HubSpot sync'));
+      const state = await page.evaluate(() => ({ text: document.querySelector('.form')?.innerText, disabled: document.querySelector('.form button[type="submit"]')?.disabled, service: document.querySelector('[name="service"]')?.value }));
+      assert.match(state.text || '', /Formspree recibió tu solicitud y quedó registrada en HubSpot\.|Formspree received your request, and it was recorded in HubSpot\./, `${lang}/${item.id}: mocked provider accepted and CRM synchronized (disabled=${state.disabled}, service=${state.service})`);
       assert.equal(submissions.length - before, 1, `${lang}/${item.id}: one mocked provider submission`);
       assert.equal(submissions.at(-1).service, (await page.$eval('[name="service"] option:checked', node => node.textContent)).trim());
       assert.match(submissions.at(-1).email, /@example\.test$/);
+      assert.equal(submissions.at(-1).source_page, contactPath);
+      assert.equal(submissions.at(-1).acquisition_channel, item.source);
+      assert.equal(Object.hasOwn(submissions.at(-1), 'request_type'), false, 'service is the only request classification');
       assert.ok(await page.$('a[href*="wa.me/"]'), `${lang}/${item.id}: WhatsApp fallback is visible`);
       assert.ok(await page.$('a[href*="calendar.google.com"], a[href*="calendar.app.google"], a[href*="calendly.com"]'), `${lang}/${item.id}: booking link visible`);
       assert.equal(await page.$('button[type="submit"]'), null, `${lang}/${item.id}: successful form removes the submit button`);
@@ -111,6 +129,14 @@ try {
   }
 
   await page.goto(`${origin}/contacto/?service=soporte-it`, { waitUntil: 'networkidle2' });
+  const beforeSpam = submissions.length;
+  await page.$eval('[name="_gotcha"]', node => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(node, 'bot'); node.dispatchEvent(new Event('input', { bubbles: true })); node.dispatchEvent(new Event('change', { bubbles: true })); });
+  await page.type('[name="name"]', 'FICTICIO SPAM');
+  await page.type('[name="contact"]', 'spam@example.test');
+  await page.click('button[type="submit"]');
+  await page.waitForFunction(() => document.body.innerText.includes('No pudimos confirmar el envío.') || document.body.innerText.includes('We could not confirm the submission.'));
+  assert.equal(submissions.length, beforeSpam, 'filled honeypot is blocked in browser');
+  await page.reload({ waitUntil: 'networkidle2' });
   await page.type('[name="name"]', 'FICTICIO RETRY');
   await page.type('[name="contact"]', 'retry@example.test');
   failNextSubmission = true;
@@ -118,12 +144,26 @@ try {
   await page.waitForFunction(() => document.body.innerText.includes('No pudimos confirmar el envío.') || document.body.innerText.includes('We could not confirm the submission.'));
   assert.equal(await page.$eval('[name="name"]', node => node.value), 'FICTICIO RETRY', 'failed request preserves entered data');
   await page.click('button[type="submit"]');
-  await page.waitForFunction(() => document.body.innerText.includes('Formspree recibió tu solicitud.') || document.body.innerText.includes('Formspree received your request.'));
+  await page.waitForFunction(() => document.body.innerText.includes('Formspree recibió tu solicitud y quedó registrada en HubSpot.') || document.body.innerText.includes('Formspree received your request, and it was recorded in HubSpot.'));
 
-  assert.equal(submissions.length, 12, 'five fictitious profiles in two languages plus one failed request and one retry');
+  await page.goto(`${origin}/contacto/?service=soporte-it`, { waitUntil: 'networkidle2' });
+  await page.type('[name="name"]', 'FICTICIO CRM RETRY');
+  await page.type('[name="contact"]', 'crm-retry@example.test');
+  failNextCrmRequest = true;
+  await page.click('button[type="submit"]');
+  await page.waitForFunction(() => document.body.innerText.includes('no pudimos confirmar la sincronización con HubSpot') || document.body.innerText.includes('could not confirm the HubSpot sync'));
+  const submissionsBeforeCrmRetry = submissions.length;
+  const requestIdBeforeCrmRetry = crmRequests.at(-1).requestId;
+  await page.click('button[type="submit"]');
+  await page.waitForFunction(() => document.body.innerText.includes('Formspree recibió tu solicitud y quedó registrada en HubSpot.') || document.body.innerText.includes('Formspree received your request, and it was recorded in HubSpot.'));
+  assert.equal(submissions.length, submissionsBeforeCrmRetry, 'CRM retry does not send duplicate Formspree notification');
+  assert.equal(crmRequests.at(-1).requestId, requestIdBeforeCrmRetry, 'CRM retry reuses persistent request ID');
+
+  assert.equal(submissions.length, 13, 'five fictitious profiles in two languages plus Formspree failure/retry and CRM failure/retry');
   assert.ok(blockedRequests.every(url => !url.startsWith('https://formspree.io/')), 'all non-mocked third-party requests blocked');
-  console.log('PASS five fictitious profiles in ES/EN, mobile/tablet/desktop; mocked success, failure, preserved form data and retry; zero real provider requests.');
-  console.log('LIMIT: provider acceptance is mocked. CRM persistence, administrator email delivery, WhatsApp conversation, and confirmed calendar booking are outside this static-site test.');
+  assert.equal(crmRequests.length, 13, 'one CRM sync per accepted request plus one safe CRM retry');
+  console.log('PASS five fictitious profiles in ES/EN, mobile/tablet/desktop; mocked Formspree/HubSpot success, Formspree retry, CRM retry without duplicate email, preserved form data; zero real provider requests.');
+  console.log('LIMIT: Formspree and HubSpot acceptance are mocked. CRM account writes, administrator email delivery, WhatsApp conversation, and confirmed calendar booking remain unverified.');
 } finally {
   await browser.close();
 }

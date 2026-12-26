@@ -38,7 +38,7 @@ export function ContactEvents() {
     };
     const contact = (event: Event) => {
       const detail = (event as CustomEvent<{ event: string }>).detail;
-      if (detail?.event === "evaluation_started") void monitor("contact_form_started");
+      if (detail?.event === "contact_form_started" || detail?.event === "contact_form_success") void monitor(detail.event);
     };
     document.addEventListener("click", listener);
     window.addEventListener("datalink:contact", contact);

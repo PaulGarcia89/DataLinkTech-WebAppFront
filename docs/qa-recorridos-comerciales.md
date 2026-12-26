@@ -19,19 +19,19 @@ La suite E2E repite los cinco perfiles en ES/EN, con vistas de móvil (375 px), 
 
 La sección de selección de necesidad usa ahora cuatro tarjetas integradas en la cuadrícula (4 columnas escritorio, 2 tablet, 1 móvil). Capturas E2E: `docs/redesign/captures/needs-section-desktop.png` y `docs/redesign/captures/needs-section-mobile.png`.
 
-“Aprobado con mock” verifica el recorrido del navegador y el manejo de una respuesta controlada. No demuestra la disponibilidad de Formspree, entrega del correo, escritura en CRM, recepción de WhatsApp, disponibilidad en Calendar, ni creación o cancelación de una cita. La web es una exportación estática y no posee API ni almacenamiento remoto propio. `tools/oportunidades` guarda datos en `localStorage` del navegador y no recibe los envíos del formulario. Por tanto, el criterio de completar los cinco recorridos con CRM/avisos/reservas integrados **no está satisfecho** todavía.
+“Aprobado con mock” verifica el recorrido del navegador y el manejo de una respuesta controlada. No demuestra la disponibilidad de Formspree, entrega del correo, escritura en la cuenta CRM real, recepción de WhatsApp, disponibilidad en Calendar, ni creación o cancelación de una cita. La web exporta páginas estáticas y ahora incorpora una función serverless Vercel para HubSpot; no mantiene un CRM ni almacenamiento propio. `tools/oportunidades` sigue siendo una herramienta manual en `localStorage` y no es parte de la sincronización. La integración nueva aún no se ha desplegado ni validado con la cuenta real, por lo que el criterio completo sigue **pendiente de comprobación real**.
 
 **Rendimiento:** la medición Lighthouse móvil local documentada en la auditoría SEO de esta rama fue 73/100 en rendimiento, 100/100 en accesibilidad, LCP 6,4 s, CLS 0 y TBT 10 ms. Esa cifra es de laboratorio y necesita repetirse sobre la preview final y en más de una ejecución; no representa usuarios de producción. Search Console no mostró datos de Core Web Vitals durante la revisión SEO anterior.
 
 ## Integraciones y seguridad
 
 - **Contacto:** el sitio usa Formspree. En pruebas previas se observó un envío ficticio en la cuenta de DataLink y la indicación de correo entregado; eso no prueba el envío actual en producción ni sincroniza el CRM. La confirmación de navegador solo significa que la respuesta HTTP del proveedor indicó aceptación.
-- **CRM:** la herramienta actual es local al perfil del navegador, no es CRM compartido ni almacén de leads del sitio. No se hicieron cambios que falseen este estado.
+- **CRM:** la integración con HubSpot se implementó en `api/hubspot-lead.mjs` y se probó con API simulada; cuenta, scopes y escritura reales siguen pendientes. `tools/oportunidades` no es el CRM integrado.
 - **Administrador:** el aviso por correo de Formspree fue observado previamente, pero la suite de hoy sustituye el proveedor y no envía notificaciones reales. Telegram no se trata como integración activa.
 - **WhatsApp:** se valida la existencia del enlace `wa.me`; la prueba no lo abre ni envía mensajes. El seguimiento depende de una conversación manual.
 - **Citas:** el enlace de Calendar está configurado. La confirmación ocurre en Google Calendar y no vuelve autenticada al sitio. Abrir el enlace no equivale a reserva confirmada.
 - **Analítica:** GA4 respeta el consentimiento configurado. Las pruebas actuales no mandan solicitudes a GA ni PostHog. No se afirma que los avisos PostHog→backend→Telegram estén operativos.
-- **Datos:** formularios ficticios usan `example.test`; el test bloquea solicitudes externas salvo el mock local de Formspree. No captura credenciales, tokens ni información real. La deduplicación de interfaz evita un segundo envío tras éxito, pero no asegura idempotencia del proveedor tras un timeout ambiguo.
+- **Datos:** formularios ficticios usan `example.test`; el test intercepta solicitudes a Formspree y a `/api/hubspot-lead`. No captura credenciales, tokens ni información real. El ID persistente en `dealname` y la búsqueda previa permiten reintentos secuenciales; no garantizan exclusión entre instancias Vercel concurrentes sin un identificador único o almacenamiento compartido.
 - **Accesibilidad y responsive:** E2E revisa axe dentro de `main`, existencia de H1 y desbordamiento horizontal a tres anchos. Esto no sustituye revisión manual completa de teclado, VoiceOver, contraste ni rendimiento de producción.
 
 ## Comparación con el sitio público observado
