@@ -50,3 +50,24 @@ test('pending alerts survive restarts and repeated delivery failures', async () 
   assert.equal(delivered,1);
  } finally {store.close();rmSync(dir,{recursive:true,force:true});}
 });
+test('lead rate limit is atomic, shared across connections and survives restart', async () => {
+ const {mkdtempSync,rmSync}=await import('node:fs'); const {tmpdir}=await import('node:os'); const {join}=await import('node:path');
+ const dir=mkdtempSync(join(tmpdir(),'datalink-rate-')); const file=join(dir,'queue.sqlite');
+ let a=createStore(file); let b=createStore(file);
+ try {
+  const bucket='a'.repeat(64);
+  for(let i=0;i<5;i++) assert.equal((i%2 ? a : b).rate(bucket,1000),true);
+  assert.equal(a.rate(bucket,1000),false); b.close();b=createStore(file);
+  assert.equal(b.rate(bucket,1000),false);
+  assert.equal(b.rate(bucket,601001),true);
+  assert.throws(()=>a.rate('raw-ip'));
+ } finally {a.close();b.close();rmSync(dir,{recursive:true,force:true});}
+});
+test('CRM alerts dedupe durably and include only an authenticated CRM record link', async () => {
+ const store=createStore(); const event=normalize({...sample(),event:'contact_form_submitted',crm_deal_id:'200'});
+ assert.match(message(event),/https:\/\/app-na2.hubspot.com\/contacts\/248534843\/record\/0-3\/200/);
+ assert.throws(()=>normalize({...event,crm_deal_id:'https://evil.test'}));
+ assert.equal(store.accept(event,'conversions',60),'accepted');
+ assert.equal(store.accept(event,'conversions',60),'duplicate');
+ let sent=0;await store.deliver(async()=>{sent++;});await store.deliver(async()=>{sent++;});assert.equal(sent,1);store.close();
+});

@@ -12,17 +12,32 @@ const levels = { full: names, commercial: new Set(['visitor_session_started','ev
 const route = value => { if (typeof value !== 'string') return false; const v = value.startsWith('/en/') ? value.slice(3) : value; return routes.has(v); };
 export function normalize(input) {
  if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('invalid');
- const {id,event,session_id,path,previous_path,event_time,source,device,service} = input;
+ const {id,event,session_id,path,previous_path,event_time,source,device,service,crm_deal_id} = input;
  if (!uuid.test(id || '') || !uuid.test(session_id || '') || !names.has(event) || !route(path) || (previous_path && !route(previous_path)) || typeof event_time !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(event_time) || !Number.isFinite(Date.parse(event_time)) || Math.abs(Date.now() - Date.parse(event_time)) > 86400000) throw new Error('invalid');
  if (source && !['direct','google','facebook','instagram','other'].includes(source)) throw new Error('invalid');
  if (device && !['mobile','tablet','desktop'].includes(device)) throw new Error('invalid');
  if (service && !['ia-y-automatizacion','marketing-digital','software-a-medida','redes-e-infraestructura','seguridad-y-control','soporte-it','diseno-web'].includes(service)) throw new Error('invalid');
- return {id,event,session_id,path, ...(previous_path ? {previous_path} : {}), event_time, ...(source ? {source} : {}), ...(device ? {device} : {}), ...(service ? {service} : {})};
+ if (crm_deal_id !== undefined && (event !== 'contact_form_submitted' || typeof crm_deal_id !== 'string' || !/^[0-9]{1,30}$/.test(crm_deal_id))) throw new Error('invalid');
+ return {id,event,session_id,path, ...(crm_deal_id ? {crm_deal_id} : {}), ...(previous_path ? {previous_path} : {}), event_time, ...(source ? {source} : {}), ...(device ? {device} : {}), ...(service ? {service} : {})};
 }
 export function createStore(file=':memory:') {
  const db = new DatabaseSync(file);
  db.exec('PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS events (id TEXT PRIMARY KEY, body TEXT NOT NULL, created INTEGER NOT NULL, status TEXT NOT NULL, attempts INTEGER NOT NULL DEFAULT 0, next_attempt INTEGER NOT NULL DEFAULT 0)');
+ db.exec('CREATE TABLE IF NOT EXISTS lead_rate (bucket TEXT PRIMARY KEY, started INTEGER NOT NULL, count INTEGER NOT NULL)');
  return {
+  rate(bucket, now=Date.now()) {
+   if (!/^[a-f0-9]{64}$/.test(bucket)) throw Error('invalid');
+   db.exec('BEGIN IMMEDIATE');
+   try {
+    db.prepare('DELETE FROM lead_rate WHERE started <= ?').run(now-600000);
+    for (const [key, max] of [[bucket, 5], ['global', 100]]) {
+     const row=db.prepare('SELECT count FROM lead_rate WHERE bucket=?').get(key);
+     if (row && row.count >= max) {db.exec('COMMIT');return false;}
+    }
+    for (const key of [bucket, 'global']) db.prepare('INSERT INTO lead_rate(bucket,started,count) VALUES (?,?,1) ON CONFLICT(bucket) DO UPDATE SET count=count+1').run(key,now);
+    db.exec('COMMIT');return true;
+   } catch(error) {db.exec('ROLLBACK');throw error;}
+  },
   accept(event, level, limit, now=Date.now()) {
    if (!levels[level]) throw new Error('invalid level');
    if (db.prepare('SELECT 1 FROM events WHERE id=?').get(event.id)) return 'duplicate';
@@ -45,17 +60,18 @@ function authorized(value, secret) { const a=Buffer.from(value || ''); const b=B
 export function handler({store,secret,conversionSecret,level='full',limit=60}) {
  return async (req,res) => {
   const reply=(code)=>{res.writeHead(code,{'content-type':'application/json','cache-control':'no-store'});res.end(JSON.stringify({ok:code<400}));};
-  if (req.method !== 'POST' || !['/webhook','/verified-conversion'].includes(req.url)) return reply(404);
-  const conversion = req.url === '/verified-conversion';
+  if (req.method !== 'POST' || !['/webhook','/verified-conversion','/lead-rate-limit'].includes(req.url)) return reply(404);
+  const rate = req.url === '/lead-rate-limit';
+  const conversion = req.url === '/verified-conversion' || rate;
   const expected = conversion ? conversionSecret : secret;
   if (!expected || !authorized(req.headers.authorization,expected)) return reply(401);
   if (!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] || '')) return reply(415);
-  let body=''; try { for await (const chunk of req) { body+=chunk; if (Buffer.byteLength(body)>8192) return reply(413); } const event=normalize(JSON.parse(body)); if (conversion !== ['contact_form_submitted','appointment_confirmed'].includes(event.event)) return reply(400); const result=store.accept(event,level,limit); return reply(result==='limited'?429:202); } catch { return reply(400); }
+  let body=''; try { for await (const chunk of req) { body+=chunk; if (Buffer.byteLength(body)>8192) return reply(413); } if (rate) return reply(store.rate(JSON.parse(body).bucket) ? 200 : 429); const event=normalize(JSON.parse(body)); if (conversion !== ['contact_form_submitted','appointment_confirmed'].includes(event.event)) return reply(400); const result=store.accept(event,level,limit); return reply(result==='limited'?429:202); } catch { return reply(400); }
  };
 }
 export function message(e) {
  const title = {visitor_session_started:'🔵 NUEVO VISITANTE',page_viewed:'👁️ NAVEGACIÓN',evaluation_clicked:'🟡 SOLICITUD DE EVALUACIÓN',whatsapp_clicked:'🟡 WHATSAPP',demo_requested:'🟡 DEMOSTRACIÓN',contact_form_submitted:'🟢 LEAD CONFIRMADO',appointment_confirmed:'🟢 CITA CONFIRMADA'}[e.event] || '🟡 ACTIVIDAD COMERCIAL';
- return [title,`Sesión: ${e.session_id}`,`Evento: ${e.event}`,`Página: ${e.path}`,e.previous_path && `Página anterior: ${e.previous_path}`,e.service && `Servicio: ${e.service}`,e.source && `Origen: ${e.source}`,`Hora: ${e.event_time}`].filter(Boolean).join('\n');
+ return [title,`Sesión: ${e.session_id}`,`Evento: ${e.event}`,`Página: ${e.path}`,e.previous_path && `Página anterior: ${e.previous_path}`,e.service && `Servicio: ${e.service}`,e.source && `Origen: ${e.source}`,`Hora: ${e.event_time}`,e.crm_deal_id && `CRM: https://app-na2.hubspot.com/contacts/248534843/record/0-3/${e.crm_deal_id}`].filter(Boolean).join('\n');
 }
 async function main() {
  const { WEBHOOK_SECRET, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, ALERTS_ENABLED, CONVERSION_WEBHOOK_SECRET, ALERT_LEVEL='full', ALERT_RATE_PER_MINUTE='60', ALERT_DB_PATH, POSTHOG_PROXY_ENABLED, POSTHOG_PROJECT_KEY, POSTHOG_REGION, POSTHOG_ALLOWED_ORIGIN } = process.env;

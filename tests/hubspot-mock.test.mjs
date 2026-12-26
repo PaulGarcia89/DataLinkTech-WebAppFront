@@ -1,114 +1,76 @@
-import assert from "node:assert/strict";
-import { createHandler } from "../api/hubspot-lead.mjs";
-
-const origin = "https://preview.datalink.test";
-const requestId = "da85ee33-1480-4c79-80f7-3e10b4371282";
-const lead = {
-  requestId,
-  name: "Ada Ficticia",
-  email: "ada@example.test",
-  phone: "",
-  company: "Restaurante de prueba",
-  service: "Soporte POS",
-  message: "Prueba sintética; no contactar.",
-  sourcePage: "/contacto/",
-  acquisitionChannel: "google",
-  honeypot: "",
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { mockHubSpot } from './helpers/hubspot.mjs';
+import { createHandler } from '../api/hubspot-lead.mjs';
+const origin = 'https://preview.datalink.test';
+const env = { HUBSPOT_ACCESS_TOKEN: 'mock-token-only', HUBSPOT_PHONE_INDEX_VERIFIED: 'true', LEAD_RELAY_URL: 'https://relay.example.test', CONVERSION_WEBHOOK_SECRET: 'x'.repeat(32), LEAD_RATE_HASH_SECRET: 'r'.repeat(32) };
+const sample = () => ({ requestId: randomUUID(), name: 'FICTICIO Ada', email: 'ada@example.test', phone: '', company: 'Prueba ficticia', service: 'soporte-it', message: 'No contactar. Prueba.', sourcePage: '/contacto/', acquisitionChannel: 'google', analyticsConsent: true, privacyAccepted: true, language: 'es', honeypot: '' });
+const request = (data, headers = {}) => new Request(`${origin}/api/hubspot-lead`, { method: 'POST', headers: { origin, 'content-type': 'application/json', 'x-forwarded-for': '192.0.2.1', ...headers }, body: JSON.stringify(data) });
+const setup = (overrides = {}) => {
+  const mock = mockHubSpot();
+  const handler = () => createHandler({ env: { ...env, ...overrides }, fetchImpl: mock.fetchImpl, allowedOrigins: [origin] });
+  return { mock, handler };
 };
-
-function response(value, status = 200) {
-  return new Response(status === 204 ? null : JSON.stringify(value), {
-    status,
-    headers: { "content-type": "application/json" },
-  });
-}
-
-function mockHubSpot({ wrongStage = false, delayMs = 0 } = {}) {
-  const contacts = [];
-  const deals = [];
-  const calls = [];
-  const fetchImpl = async (url, options = {}) => {
-    const pathname = new URL(url).pathname;
-    const method = options.method || "GET";
-    calls.push({ pathname, method });
-    if (delayMs) await new Promise(resolve => setTimeout(resolve, delayMs));
-    if (pathname === "/crm/v3/pipelines/deals") return response({ results: [{ id: "default", stages: [{ id: "appointmentscheduled", label: wrongStage ? "Other" : "Nuevo prospecto" }] }] });
-    if (pathname === "/crm/v3/objects/contacts/search") {
-      const body = JSON.parse(options.body);
-      const { propertyName, value } = body.filterGroups[0].filters[0];
-      return response({ results: contacts.filter(item => item.properties[propertyName] === value).map(({ id, properties }) => ({ id, properties })) });
-    }
-    if (pathname === "/crm/v3/objects/contacts" && method === "POST") {
-      const item = { id: String(100 + contacts.length), properties: JSON.parse(options.body).properties };
-      contacts.push(item);
-      return response(item);
-    }
-    if (pathname.startsWith("/crm/v3/objects/contacts/") && method === "PATCH") {
-      const id = pathname.split("/").at(-1);
-      const item = contacts.find(candidate => candidate.id === id);
-      Object.assign(item.properties, JSON.parse(options.body).properties);
-      return response(item);
-    }
-    if (pathname === "/crm/v3/objects/deals/search") {
-      const body = JSON.parse(options.body);
-      const dealname = body.filterGroups[0].filters[0].value;
-      return response({ results: deals.filter(item => item.properties.dealname === dealname) });
-    }
-    if (pathname === "/crm/v3/objects/deals" && method === "POST") {
-      const item = { id: String(200 + deals.length), properties: JSON.parse(options.body).properties };
-      deals.push(item);
-      return response(item);
-    }
-    if (/^\/crm\/v3\/objects\/deals\/\d+\/associations\/contacts\/\d+\/3$/.test(pathname) && method === "PUT") return response(null, 204);
-    throw new Error(`Unexpected mocked HubSpot request: ${method} ${pathname}`);
-  };
-  return { contacts, deals, calls, fetchImpl };
-}
-
-function makeRequest(payload = lead, requestOrigin = origin) {
-  return new Request("https://preview.datalink.test/api/hubspot-lead", {
-    method: "POST",
-    headers: { origin: requestOrigin, "content-type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-}
-
-const mock = mockHubSpot();
-const handler = createHandler({ env: { HUBSPOT_ACCESS_TOKEN: "mock-token-only" }, fetchImpl: mock.fetchImpl, allowedOrigins: [origin] });
-const first = await handler(makeRequest());
-assert.equal(first.status, 200);
-assert.deepEqual(await first.json(), { ok: true, contactId: "100", dealId: "200" });
-assert.equal(mock.contacts.length, 1);
-assert.equal(mock.deals.length, 1);
-assert.equal(mock.deals[0].properties.pipeline, "default");
-assert.equal(mock.deals[0].properties.dealstage, "appointmentscheduled");
-assert.match(mock.deals[0].properties.description, /Servicio solicitado: Soporte POS/);
-assert.match(mock.deals[0].properties.description, /Origen: google/);
-
-const retry = await handler(makeRequest());
-assert.equal(retry.status, 200);
-assert.deepEqual(await retry.json(), { ok: true, contactId: "100", dealId: "200" });
-assert.equal(mock.contacts.length, 1, "email search reuses the existing contact");
-assert.equal(mock.deals.length, 1, "persistent dealname request ID makes a sequential retry idempotent");
-
-const invalid = await handler(makeRequest({ ...lead, service: "" }));
-assert.equal(invalid.status, 400);
-assert.equal((await invalid.json()).code, "invalid_request");
-const forbidden = await handler(makeRequest(lead, "https://attacker.invalid"));
-assert.equal(forbidden.status, 403);
-const noToken = await createHandler({ env: {}, allowedOrigins: [origin], fetchImpl: mock.fetchImpl })(makeRequest());
-assert.equal(noToken.status, 503);
-
-const wrongStageMock = mockHubSpot({ wrongStage: true });
-const wrongStage = await createHandler({ env: { HUBSPOT_ACCESS_TOKEN: "mock-token-only" }, fetchImpl: wrongStageMock.fetchImpl, allowedOrigins: [origin] })(makeRequest());
-assert.equal(wrongStage.status, 502);
-assert.equal(wrongStageMock.contacts.length, 0, "stage validation runs before any CRM write");
-
-const concurrentMock = mockHubSpot({ delayMs: 5 });
-const concurrentHandler = createHandler({ env: { HUBSPOT_ACCESS_TOKEN: "mock-token-only" }, fetchImpl: concurrentMock.fetchImpl, allowedOrigins: [origin] });
-const concurrent = await Promise.all([concurrentHandler(makeRequest()), concurrentHandler(makeRequest())]);
-assert.deepEqual(concurrent.map(item => item.status), [200, 200]);
-assert.equal(concurrentMock.contacts.length, 1);
-assert.equal(concurrentMock.deals.length, 1, "parallel duplicate calls within one function instance share the pending request");
-
-console.log("PASS HubSpot mock: validate, create, associate, retry, same-instance concurrency, stage mismatch, missing token, and denied origin.");
+let checks = 0;
+const check = async (name, run) => { await run(); checks++; console.log(`PASS ${name}`); };
+await check('email normalized, one deal, associated contact, privacy, no PII in alerts or response', async () => {
+  const { mock, handler } = setup(); const lead = { ...sample(), email: ' ADA@EXAMPLE.TEST ' };
+  const r = await handler()(request(lead)); assert.equal(r.status, 200); assert.deepEqual(await r.json(), { ok: true, submissionVersion: 1 });
+  assert.equal(mock.contacts[0].properties.email, 'ada@example.test');
+  assert.equal(mock.deals[0].properties.dealstage, 'appointmentscheduled');
+  assert.equal(mock.alerts.size, 1); assert.doesNotMatch(JSON.stringify([...mock.alerts.values()]), /ada|example.test|Prueba/);
+  assert.ok(mock.calls.every(c => !c.path.includes('/forms/') && !c.path.includes('subscription')));
+});
+await check('sequential retries and independent function instances cannot duplicate records/queued alerts', async () => {
+  const { mock, handler } = setup(); const lead = sample();
+  const results = await Promise.all(Array.from({ length: 8 }, () => handler()(request(lead))));
+  assert.ok(results.every(r => r.status === 200));
+  assert.equal((await handler()(request(lead))).status, 200);
+  assert.equal(mock.contacts.length, 1); assert.equal(mock.deals.length, 1); assert.equal(mock.alerts.size, 1);
+  assert.equal((await handler()(request({ ...lead, message: 'changed' }))).status, 409);
+  assert.equal((await handler()(request({ ...lead, requestId: randomUUID() }))).status, 200);
+  assert.equal(mock.contacts.length, 1); assert.equal(mock.deals.length, 2);
+});
+await check('phone-only E.164, no fabricated email, ambiguity and missing index fail closed', async () => {
+  const { mock, handler } = setup(); const lead = { ...sample(), email: '', phone: '(305) 555-0123' };
+  assert.equal((await handler()(request(lead))).status, 200);
+  assert.equal(mock.contacts[0].properties.phone, '+13055550123'); assert.ok(!('email' in mock.contacts[0].properties));
+  assert.equal((await handler()(request({ ...sample(), email: '', phone: '-------' }))).status, 400);
+  const other = setup({ HUBSPOT_PHONE_INDEX_VERIFIED: '' }); assert.equal((await other.handler()(request(lead))).status, 503);
+  const ambiguous = setup(); ambiguous.mock.ambiguous = true; assert.equal((await ambiguous.handler()(request(lead))).status, 409); assert.equal(ambiguous.mock.contacts.length, 0);
+});
+await check('partial deal write / lost response / alert failure recover without duplicate writes', async () => {
+  for (const flag of ['failDeal', 'loseDealResponse', 'failAlert']) {
+    const { mock, handler } = setup(); const lead = sample(); mock[flag] = true;
+    assert.equal((await handler()(request(lead))).status, 503);
+    assert.equal((await handler()(request(lead))).status, 200);
+    assert.equal(mock.contacts.length, 1); assert.equal(mock.deals.length, 1); assert.equal(mock.alerts.size, 1);
+  }
+});
+await check('association must be confirmed, stage and unique properties verified before writes', async () => {
+  for (const flag of ['wrongStage', 'missingProperty', 'noAssociation', 'failContact']) {
+    const { mock, handler } = setup(); mock[flag] = true;
+    assert.equal((await handler()(request(sample()))).status, 503); assert.equal(mock.alerts.size, 0);
+    if (flag !== 'noAssociation') assert.equal(mock.deals.length, 0);
+  }
+});
+await check('partial association repaired from confirmed identity on retry', async () => {
+  const { mock, handler } = setup(); const lead=sample(); mock.noAssociation=true;
+  assert.equal((await handler()(request(lead))).status,503);
+  mock.noAssociation=false;
+  assert.equal((await handler()(request(lead))).status,200);
+  assert.equal(mock.contacts.length,1);assert.equal(mock.deals.length,1);assert.equal(mock.alerts.size,1);
+});
+await check('consent gating, spam, origin, size/content type, rate limit and missing secrets', async () => {
+  const { mock, handler } = setup(); const lead = sample();
+  for (const patch of [{ privacyAccepted: false }, { honeypot: 'bot' }, { service: 'arbitrary' }, { sourcePage: '/person@example.test/' }, { message: 'x'.repeat(2001) }]) assert.equal((await handler()(request({ ...lead, ...patch }))).status, 400);
+  assert.equal(mock.calls.length, 0);
+  assert.equal((await handler()(request(lead, { origin: 'https://evil.test' }))).status, 403);
+  assert.equal((await handler()(request(lead, { 'content-type': 'text/plain' }))).status, 415);
+  assert.equal((await handler()(request({ ...lead, message: 'x'.repeat(13000) }))).status, 413);
+  mock.limited = true; assert.equal((await handler()(request(lead))).status, 429); assert.equal(mock.contacts.length, 0);
+  mock.limited = false; assert.equal((await handler()(request({ ...lead, analyticsConsent: false }))).status, 200);
+  assert.match(mock.deals[0].properties.description, /Canal consentido: unknown/);
+  const missing = setup({ HUBSPOT_ACCESS_TOKEN: '' }); assert.equal((await missing.handler()(request(sample()))).status, 503); assert.equal(missing.mock.calls.length, 0);
+});
+console.log(`${checks} HubSpot-only mock groups passed. No live provider calls.`);

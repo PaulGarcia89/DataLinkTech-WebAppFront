@@ -2233,6 +2233,27 @@ main:focus {
     box-shadow var(--t-base) var(--ease);
 }
 
+.form label.form-consent {
+  font-family: var(--font-text);
+  font-size: var(--fs-body-s);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.form-consent > span {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.form .form-consent input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  margin: 3px 0 0;
+  padding: 0;
+}
+
 .form textarea {
   resize: vertical;
   min-height: 140px;

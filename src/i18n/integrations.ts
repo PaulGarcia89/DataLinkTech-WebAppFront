@@ -1,5 +1,7 @@
 /** Public configuration only. Never place private API keys in NEXT_PUBLIC variables. */
+export const hubspotOnly = process.env.NEXT_PUBLIC_LEAD_PROVIDER === "hubspot";
 export function formEndpoint() {
+  if (hubspotOnly) return "/api/hubspot-lead";
   const value = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT?.trim() ??
     "https://formspree.io/f/mgavrann";
   if (!value) return null;

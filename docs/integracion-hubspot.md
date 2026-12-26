@@ -1,5 +1,7 @@
 # Integración DataLink con HubSpot CRM Free
 
+> Documento histórico del modo legacy de `69bf396`, conservado para rollback. La migración exclusiva está en [migracion-hubspot-exclusivo.md](migracion-hubspot-exclusivo.md).
+
 ## Estado
 
 Implementación preparada para Vercel con prueba de API simulada. No se desplegó ni se llamó a HubSpot real. La cuenta aún debe autenticarse para comprobar portal, scopes, propiedades y etapa; `HUBSPOT_ACCESS_TOKEN` de producción no se descargó ni se usó en desarrollo.

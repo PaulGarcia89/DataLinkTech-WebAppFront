@@ -68,3 +68,7 @@ metadatos, canonical y enlaces `hreflang`; el sitemap incluye ambas versiones.
 Después de cambiar textos, actualizar el diccionario y comprobar que no queden
 textos españoles en las páginas inglesas. Validar con `npm run lint`,
 `npm run build` y `python3 scripts/audit-static.py`.
+
+## Migración de captura exclusiva HubSpot (no activada)
+
+El modo actual se conserva para reversión. La candidata sin Formspree, flags, requisitos de Preview, límites y autorización de corte están en [migracion-hubspot-exclusivo.md](docs/migracion-hubspot-exclusivo.md). No interpretar las pruebas simuladas como recepción real en CRM, Telegram o Zoho.

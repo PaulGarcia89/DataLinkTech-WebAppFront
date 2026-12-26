@@ -40,7 +40,9 @@ Tokens: `src/styles/tokens.css` → imported in `src/app/globals.css`
 ### Content
 - All site content: `src/lib/content.ts` (services, sectors, method, pillars, contact)
 - Change text there → updates everywhere
-- Contact form posts first to Formspree (`src/i18n/integrations.ts`), then syncs accepted requests through the root Vercel function `api/hubspot-lead.mjs`. Public contact email and JSON-LD email share `contact.email` in `src/lib/content.ts`; Formspree notification recipients are configured separately in its dashboard and require mailbox verification.
+- Default rollback mode: contact form posts first to Formspree (`src/i18n/integrations.ts`), then syncs accepted requests through the root Vercel function `api/hubspot-lead.mjs`. Public contact email and JSON-LD email share `contact.email` in `src/lib/content.ts`; Formspree notification recipients are configured separately in its dashboard and require mailbox verification.
+
+- HubSpot-only candidate: `NEXT_PUBLIC_LEAD_PROVIDER=hubspot` and server `LEAD_PROVIDER=hubspot` must be activated together after Preview acceptance. See `docs/migracion-hubspot-exclusivo.md`. Never remove the legacy mode/account before authorization. New mode requires verified unique HubSpot properties and the persistent alert receiver; fail closed if absent.
 
 ### Fonts
 Local via `next/font` in `src/app/layout.tsx`: Poppins (display) + Montserrat (text). No Google Fonts requests.
