@@ -2424,3 +2424,149 @@ body:has(.operations-hero) .language-switch {
 .site-header .nav-mobile-link{font-size:16px;color:#102942;min-height:52px}
 .mobile-contact-actions{display:flex;gap:10px;margin-top:8px}.mobile-contact-actions a{flex:1;justify-content:center;gap:8px;min-height:48px;padding:12px;color:#174bc9;border:1px solid #b9cce0;border-radius:8px;font-size:15px}
 
+/* DataLink neumorphic finish: light planes, soft raised cards, recessed controls. */
+:root,
+.plane-paper,
+.plane-white {
+  --neu-base: #e9eef5;
+  --neu-light: #ffffff;
+  --neu-dark: #c4ccd8;
+  --neu-ink: #102942;
+  --neu-muted: #536b83;
+  --neu-blue: #075fe0;
+}
+
+.plane-paper,
+.plane-white {
+  background-color: var(--neu-base);
+}
+
+.site-header {
+  background: color-mix(in srgb, var(--neu-base) 92%, transparent);
+  border-bottom-color: transparent;
+  box-shadow: 0 7px 18px #aeb9c833, 0 -5px 16px #ffffffb8;
+}
+
+.service-card,
+.solution-path-card,
+.industry-card,
+.industry-showcase-card,
+.platform-configurator-card,
+.custom-quote-card,
+.web-deliverables article,
+.lead-magnet__mockup,
+.form {
+  border: 1px solid #ffffffa6;
+  border-radius: 20px;
+  background: var(--neu-base);
+  box-shadow: 8px 8px 18px #c4ccd8a8, -8px -8px 18px #ffffffc9;
+}
+
+.solution-path-card,
+.service-card,
+.web-deliverables article {
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.solution-path-card:hover,
+.service-card:hover,
+.web-deliverables article:hover {
+  transform: translateY(-3px);
+  box-shadow: 11px 11px 22px #bfc8d4b8, -9px -9px 20px #ffffffd9;
+}
+
+.service-card h3,
+.solution-path-card h3,
+.industry-card h3,
+.web-deliverables h3 {
+  color: var(--neu-ink);
+}
+
+.service-card p,
+.solution-path-card p,
+.industry-card p,
+.web-deliverables p {
+  color: var(--neu-muted);
+}
+
+.service-card__glyph,
+.solution-path-card > svg,
+.web-deliverables svg {
+  color: var(--neu-blue);
+}
+
+.btn-primary,
+.btn-signal,
+.site-header .header-cta {
+  border: 1px solid #1769e9;
+  border-radius: 13px;
+  box-shadow: 5px 5px 12px #b7c1ce, -5px -5px 12px #ffffff;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.btn-primary:hover,
+.btn-signal:hover,
+.site-header .header-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 7px 7px 14px #b7c1ce, -6px -6px 13px #ffffff;
+}
+
+.btn-primary:active,
+.btn-signal:active,
+.site-header .header-cta:active {
+  transform: translateY(1px);
+  box-shadow: inset 3px 3px 7px #064db5, inset -3px -3px 7px #4d92ff;
+}
+
+.form input:not([type="checkbox"]),
+.form select,
+.form textarea {
+  border: 1px solid #d1d9e4;
+  border-radius: 11px;
+  background: var(--neu-base);
+  color: var(--neu-ink);
+  box-shadow: inset 3px 3px 7px #c9d1dc, inset -3px -3px 7px #ffffff;
+}
+
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+  border-color: var(--neu-blue);
+  box-shadow: inset 2px 2px 5px #c9d1dc, inset -2px -2px 5px #ffffff, 0 0 0 3px #075fe033;
+}
+
+.form-consent input[type="checkbox"] {
+  accent-color: var(--neu-blue);
+}
+
+.solution-path-card:focus-visible,
+.service-card:focus-visible,
+.btn-primary:focus-visible,
+.btn-signal:focus-visible,
+.site-header a:focus-visible,
+.site-header button:focus-visible {
+  outline: 3px solid #075fe0;
+  outline-offset: 4px;
+}
+
+@media (max-width: 700px) {
+  .service-card,
+  .solution-path-card,
+  .industry-card,
+  .form {
+    border-radius: 17px;
+    box-shadow: 5px 5px 12px #c4ccd8a8, -5px -5px 12px #ffffffc9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solution-path-card,
+  .service-card,
+  .web-deliverables article,
+  .btn-primary,
+  .btn-signal,
+  .site-header .header-cta {
+    transition: none;
+  }
+}
+

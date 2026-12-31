@@ -1,4 +1,4 @@
-.section{background:#f4f6f8;color:#102a48;padding:clamp(72px,8vw,112px) var(--gutter)}
+.section{background:#e9eef5;color:#102a48;padding:clamp(72px,8vw,112px) var(--gutter)}
 .layout{max-width:1320px;margin:auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,90px);align-items:start}
 .intro{position:relative;padding:clamp(30px,4vw,54px);min-height:100%;overflow:hidden;border-radius:20px;background:#0c2844;color:#fff}
 .eyebrow{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.1em;color:#78dcf2}
@@ -10,9 +10,9 @@
 .visual span:nth-child(1){left:0;top:14px}.visual span:nth-child(2){left:37%;top:50px}.visual span:nth-child(3){right:4%;top:12px}.visual span:nth-child(4){right:4%;bottom:0}
 .visual i{position:absolute;left:25px;right:22px;top:50px;height:1px;background:#78dcf2;transform:rotate(-3deg);opacity:.7}
 .list{border-top:1px solid #b8c9d8}
-.need{display:grid;grid-template-columns:52px minmax(0,1fr) 24px;gap:18px;align-items:center;min-height:96px;padding:18px 2px;border-bottom:1px solid #b8c9d8;color:#102a48;text-decoration:none;transition:background .2s ease,padding .2s ease}
-.need:hover{background:#e7eef5;padding-left:10px;padding-right:10px}
-.icon{display:grid;place-items:center;width:50px;height:50px;border:1px solid #b7cadc;border-radius:14px;background:#fff;color:#2458c7}
+.need{display:grid;grid-template-columns:52px minmax(0,1fr) 24px;gap:18px;align-items:center;min-height:96px;margin:10px 0;padding:18px;border:1px solid #ffffffa6;border-radius:16px;background:#e9eef5;color:#102a48;text-decoration:none;box-shadow:6px 6px 13px #c4ccd8a8,-6px -6px 13px #ffffffc9;transition:transform .2s ease,box-shadow .2s ease}
+.need:hover{transform:translateY(-2px);box-shadow:8px 8px 16px #bbc5d2,-7px -7px 15px #fff}
+.icon{display:grid;place-items:center;width:50px;height:50px;border:1px solid #ffffffa6;border-radius:14px;background:#e9eef5;color:#075fe0;box-shadow:inset 2px 2px 5px #c4ccd8a8,inset -2px -2px 5px #ffffffc9}
 .text{display:grid;gap:5px}.text strong{font-size:clamp(16px,1.3vw,19px);line-height:1.35}.text>span{font-size:14px;line-height:1.4;color:#496079}.arrow{color:#2458c7}
 .note{margin:20px 0 0;color:#40546a;font-size:14px;line-height:1.5}.note a{color:#174bc9;text-decoration:underline;text-underline-offset:3px}
 .section a:focus-visible{outline:3px solid #2458e5;outline-offset:4px}

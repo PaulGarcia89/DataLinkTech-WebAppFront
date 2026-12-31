@@ -34,7 +34,11 @@ class SEOPage(HTMLParser):
 ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9', 'x': 'http://www.w3.org/1999/xhtml'}
 root = ET.parse('out/sitemap.xml').getroot()
 urls = [node.text for node in root.findall('s:url/s:loc', ns)]
-assert len(urls) == len(set(urls)) == 38, 'Sitemap must contain 38 unique pages'
+assert len(urls) == len(set(urls)) == 40, 'Sitemap must contain 40 unique public pages'
+robots_txt = Path('out/robots.txt').read_text()
+assert 'User-Agent: *' in robots_txt and 'Allow: /' in robots_txt
+assert 'Sitemap: https://www.datalinkcorporation.com/sitemap.xml' in robots_txt
+assert not any(line.strip().lower().startswith('disallow:') for line in robots_txt.splitlines())
 titles, descriptions = set(), set()
 for url in urls:
     route = url.removeprefix('https://www.datalinkcorporation.com')
@@ -57,4 +61,4 @@ for url in urls:
         alternates = node.findall('x:link', ns)
         assert {a.get('hreflang') for a in alternates} >= {'es', 'en'}
         assert all(a.get('href') in urls for a in alternates)
-print('SEO audit passed: 38 indexable pages, unique metadata, sitemap and schema URLs.')
+print('SEO audit passed: 40 indexable pages, robots policy, unique metadata, sitemap and schema URLs.')
