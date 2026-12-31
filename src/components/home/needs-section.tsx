@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, MonitorCog, Wifi, Cctv, Workflow, AppWindow, UsersRound } from "lucide-react";
+import { ArrowUpRight, MonitorCog, Wifi, Cctv, Workflow, AppWindow, UsersRound, CreditCard, Router, CircleCheck, Activity } from "lucide-react";
 import styles from "@/styles/customer-needs.module.css";
 
 const needs = [
@@ -19,7 +19,19 @@ export function NeedsSection() {
         <h2 id="needs-heading">¿Qué necesitas resolver?</h2>
         <p>Cuéntanos qué está frenando a tu empresa. Te ayudamos a encontrar el servicio o software adecuado.</p>
         <Link href="/contacto/">Solicitar evaluación tecnológica gratuita <ArrowUpRight size={18} aria-hidden="true" /></Link>
-        <div className={styles.visual} aria-hidden="true"><span/><span/><span/><span/><i/></div>
+        <div className={styles.visual} aria-label="Ilustración conceptual de un negocio conectado">
+          <div className={styles.visualTop}><span><i/> OPERACIÓN CONECTADA</span><span>MIAMI · FL</span></div>
+          <svg className={styles.connections} viewBox="0 0 420 190" fill="none" aria-hidden="true">
+            <path className={styles.link} d="M210 94 82 42M210 94 338 42M210 94 82 148M210 94 338 148" />
+            <path className={styles.pulse} d="M210 94 82 42M210 94 338 42M210 94 82 148M210 94 338 148" />
+          </svg>
+          <div className={`${styles.device} ${styles.pos}`}><CreditCard/><span>POS</span><i/></div>
+          <div className={`${styles.device} ${styles.wifi}`}><Router/><span>WiFi</span><i/></div>
+          <div className={`${styles.device} ${styles.camera}`}><Cctv/><span>Cámaras</span><i/></div>
+          <div className={`${styles.device} ${styles.automation}`}><Workflow/><span>Procesos</span><i/></div>
+          <div className={styles.hub}><Activity/><span>NEGOCIO</span><small>en marcha</small></div>
+          <div className={styles.activity}><CircleCheck/><span>Sistemas conectados</span><b/></div>
+        </div>
       </div>
       <div className={styles.list}>
         {needs.map(({ title, hint, href, icon: Icon }) => <Link key={title} href={href} className={styles.need}>
