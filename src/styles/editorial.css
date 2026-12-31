@@ -2447,50 +2447,53 @@ body:has(.operations-hero) .language-switch {
   box-shadow: 0 7px 18px #aeb9c833, 0 -5px 16px #ffffffb8;
 }
 
-.service-card,
-.solution-path-card,
-.industry-card,
-.industry-showcase-card,
-.platform-configurator-card,
-.custom-quote-card,
-.web-deliverables article,
-.lead-magnet__mockup,
-.form {
+.plane-paper .service-card,
+.plane-white .service-card,
+.plane-paper .industry-card,
+.plane-white .industry-card,
+.plane-paper .web-deliverables article,
+.plane-white .web-deliverables article,
+.plane-paper .form,
+.plane-white .form {
   border: 1px solid #ffffffa6;
   border-radius: 20px;
   background: var(--neu-base);
   box-shadow: 8px 8px 18px #c4ccd8a8, -8px -8px 18px #ffffffc9;
 }
 
-.solution-path-card,
-.service-card,
-.web-deliverables article {
+.plane-paper .service-card,
+.plane-white .service-card,
+.plane-paper .web-deliverables article,
+.plane-white .web-deliverables article {
   transition: transform 220ms ease, box-shadow 220ms ease;
 }
 
-.solution-path-card:hover,
-.service-card:hover,
-.web-deliverables article:hover {
+.plane-paper .service-card:hover,
+.plane-white .service-card:hover,
+.plane-paper .web-deliverables article:hover,
+.plane-white .web-deliverables article:hover {
   transform: translateY(-3px);
   box-shadow: 11px 11px 22px #bfc8d4b8, -9px -9px 20px #ffffffd9;
 }
 
-.service-card h3,
-.solution-path-card h3,
-.industry-card h3,
+.plane-paper .service-card h3,
+.plane-white .service-card h3,
+.plane-paper .industry-card h3,
+.plane-white .industry-card h3,
 .web-deliverables h3 {
   color: var(--neu-ink);
 }
 
-.service-card p,
-.solution-path-card p,
-.industry-card p,
+.plane-paper .service-card p,
+.plane-white .service-card p,
+.plane-paper .industry-card p,
+.plane-white .industry-card p,
 .web-deliverables p {
   color: var(--neu-muted);
 }
 
-.service-card__glyph,
-.solution-path-card > svg,
+.plane-paper .service-card__glyph,
+.plane-white .service-card__glyph,
 .web-deliverables svg {
   color: var(--neu-blue);
 }
@@ -2539,8 +2542,8 @@ body:has(.operations-hero) .language-switch {
   accent-color: var(--neu-blue);
 }
 
-.solution-path-card:focus-visible,
-.service-card:focus-visible,
+.plane-paper .service-card:focus-visible,
+.plane-white .service-card:focus-visible,
 .btn-primary:focus-visible,
 .btn-signal:focus-visible,
 .site-header a:focus-visible,
@@ -2550,18 +2553,20 @@ body:has(.operations-hero) .language-switch {
 }
 
 @media (max-width: 700px) {
-  .service-card,
-  .solution-path-card,
-  .industry-card,
-  .form {
+  .plane-paper .service-card,
+  .plane-white .service-card,
+  .plane-paper .industry-card,
+  .plane-white .industry-card,
+  .plane-paper .form,
+  .plane-white .form {
     border-radius: 17px;
     box-shadow: 5px 5px 12px #c4ccd8a8, -5px -5px 12px #ffffffc9;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .solution-path-card,
-  .service-card,
+  .plane-paper .service-card,
+  .plane-white .service-card,
   .web-deliverables article,
   .btn-primary,
   .btn-signal,
